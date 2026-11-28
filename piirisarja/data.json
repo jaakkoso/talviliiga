@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-11-23",
+ "updated": "2026-11-28",
  "source": "Palloliiton tulospalvelu",
  "teams": [
   {
@@ -1640,6 +1640,16 @@
       }
      },
      {
+      "date": "2027-01-06",
+      "time": "15.15",
+      "home": "VIFK/Blå",
+      "away": "SJK-j/musta",
+      "score": null,
+      "d": {
+       "venue": "Veo Arena A"
+      }
+     },
+     {
       "date": "2027-01-09",
       "time": "11.10",
       "home": "VPS J/Musta -16",
@@ -1678,13 +1688,6 @@
       "d": {
        "venue": "Patruuna Areena TN A"
       }
-     },
-     {
-      "date": null,
-      "home": "VIFK/Blå",
-      "away": "SJK-j/musta",
-      "score": null,
-      "ikkuna": "16.11.–24.1."
      },
      {
       "date": null,
