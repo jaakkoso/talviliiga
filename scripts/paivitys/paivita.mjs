@@ -4,7 +4,7 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
-import { palloliittoOttelut, taulukko, torneopalNimike, torneopalOttelu, turvallinen, ottelusivu, csv, omaTurnaus, asetusPaiva, fudisTurnaus, fudisLohkot, veoOsuma, kategorianOttelut } from './jasennys.mjs';
+import { palloliittoOttelut, taulukko, torneopalNimike, torneopalOttelu, turvallinen, ottelusivu, csv, omaTurnaus, asetusPaiva, fudisTurnaus, fudisLohkot, veoOsuma, kategorianOttelut, vpsTurnaus } from './jasennys.mjs';
 
 const JUURI = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const lue = p => JSON.parse(fs.readFileSync(path.join(JUURI, p), 'utf8'));
@@ -331,6 +331,16 @@ async function fudisHaku(url, joukkueet) {
   const t = await r.json();
   return { teams: fudisTurnaus(t, { joukkueet }), groups: fudisLohkot(t, { joukkueet }) };
 }
+/* Turnauksen oma JSON-rajapinta (esim. vpsp2015.fi/api/tournament) */
+async function vpsHaku(tc) {
+  const r = await fetch(tc.api, { headers: { accept: 'application/json' } });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const j = await r.json();
+  return vpsTurnaus(j.data || j, { paiva: tc.paiva, joukkue: tc.joukkue || 'SJK', taso: tc.taso || 'P2015' });
+}
+const turnausHaku = tc => tc.tyyppi === 'vpsapi' ? vpsHaku(tc) : fudisHaku(tc.url, tc.joukkueet);
+const liveTurnaus = t => ['fudisturnaus', 'vpsapi'].includes(t.tyyppi);
+
 // fudisturnaus-tulokset tapahtumaan: joukkueiden ottelut (nimikkeet säilytetään) ja lohkojen taulukot kaikkine otteluineen
 function fudisPaivita(ev, tulos) {
   const vanhat = ev.teams || [];
@@ -356,8 +366,8 @@ async function paivitaTurnaukset() {
         else varoita(`Turnaus ${tc.id}: taulukossa vähemmän pelattuja otteluita kuin sivulla, vanhat säilytetty`);
         continue;
       }
-      if (tc.tyyppi === 'fudisturnaus') {
-        const tulos = await fudisHaku(tc.url, tc.joukkueet);
+      if (liveTurnaus(tc)) {
+        const tulos = await turnausHaku(tc);
         tila.turnaukset[tc.id] = { joukkueet: tulos.teams.length, ottelut: tulos.teams.reduce((n, t) => n + t.matches.length, 0), lohkot: tulos.groups.length };
         if (tulos.teams.length) { fudisPaivita(ev, tulos); ev.link = ev.link || tc.url; }
         continue;
@@ -459,7 +469,7 @@ async function paivitaLive() {
   let turnausMuuttui = false;
   try {
     const td = lue('turnaukset/data.json'), ennen = JSON.stringify(td.events);
-    for (const tc of cfg.turnaukset.filter(t => t.tyyppi === 'fudisturnaus' && t.paiva === nyt.pvm && !t.valmis)) {
+    for (const tc of cfg.turnaukset.filter(t => liveTurnaus(t) && t.paiva === nyt.pvm && !t.valmis)) {
       const ev = td.events.find(e => e.id === tc.id); if (!ev) continue;
       const ajat = (ev.teams || []).flatMap(t => t.matches).map(m => minuutit(m.time)).filter(x => x != null);
       if (!ajat.length) continue;
@@ -467,7 +477,7 @@ async function paivitaLive() {
       if (nyt.min < alku) { seuraava = Math.min(seuraava, Math.max(2, alku - nyt.min)); jatkuu = true; continue; }
       if (nyt.min > loppu) continue;
       jatkuu = true; seuraava = 1;
-      try { fudisPaivita(ev, await fudisHaku(tc.url, tc.joukkueet)); diag['turnaus:' + tc.id] = { klo: nyt.klo, pelatut: ev.teams.flatMap(t => t.matches).filter(m => m.score).length }; }
+      try { fudisPaivita(ev, await turnausHaku(tc)); diag['turnaus:' + tc.id] = { klo: nyt.klo, pelatut: ev.teams.flatMap(t => t.matches).filter(m => m.score).length }; }
       catch (e) { varoita(`Turnaus ${tc.id} live: ${e.message}`); }
     }
     if (JSON.stringify(td.events) !== ennen) { td.updated = tanaan; kirjoita('turnaukset/data.json', td); turnausMuuttui = true; }

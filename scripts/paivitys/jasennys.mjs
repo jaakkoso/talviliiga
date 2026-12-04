@@ -291,3 +291,37 @@ export function kategorianOttelut(rivit, alkuvuosi) {
   }
   return out;
 }
+
+/* VPS P2015 -turnaussivun (vpsp2015.fi/api/tournament) data: teams [{id, division, name}], matches [{division, home, away, time, field, status: scheduled|live|final, h, a}].
+   Palauttaa oman joukkueen ottelut sarjoittain (teams) ja sarjojen taulukot kaikkine otteluineen (groups). Taulukkoon lasketaan vain päättyneet. */
+export function vpsTurnaus(data, { paiva, joukkue = 'SJK', taso = 'P2015' } = {}) {
+  const tiimit = new Map((data.teams || []).map(t => [t.id, t]));
+  const nimi = id => (tiimit.get(id) || {}).name || id;
+  const ms = (data.matches || []).map(m => ({ series: m.division, time: kello(m.time), field: m.field || '', home: nimi(m.home), away: nimi(m.away),
+    hg: m.status === 'scheduled' ? null : luku(m.h), ag: m.status === 'scheduled' ? null : luku(m.a), live: m.status === 'live', tila: m.status === 'final' ? '' : 'kesken' }))
+    .sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+  // Sarjat turnauksen omassa järjestyksessä (joukkuelista: esim. Kilpa ennen Haastetta)
+  const sarjat = [...new Set([...(data.teams || []).map(t => t.division), ...ms.map(m => m.series)])].filter(s => ms.some(m => m.series === s));
+  const pisteet = s => omaSarjataulukko(ms.filter(m => m.series === s && !m.live && m.hg != null).map(m => ({ ...m, tila: '' })), s);
+  const tulos = m => m.hg != null && m.ag != null ? [[m.hg, m.ag]] : null;
+  const groups = sarjat.map(s => ({
+    name: s,
+    rows: pisteet(s).map((r, i) => ({ pos: i + 1, team: r.team, o: r.p, ...vth(ms.filter(m => !m.live), s, r.team), gf: r.gf, ga: r.ga, p: r.pts })),
+    matches: ms.filter(m => m.series === s).map(m => ({ date: paiva, time: m.time, home: m.home, away: m.away, field: m.field || undefined, score: tulos(m) || undefined, ...(m.live ? { live: true } : {}) }))
+  }));
+  // Taulukkoon myös joukkueet, joilla ei vielä ole pelattuja otteluita
+  for (const g of groups) for (const t of (data.teams || []).filter(t => t.division === g.name)) if (!g.rows.some(r => r.team === t.name)) g.rows.push({ pos: g.rows.length + 1, team: t.name, o: 0, v: 0, t: 0, h: 0, gf: 0, ga: 0, p: 0 });
+  const teams = sarjat.filter(s => ms.some(m => m.series === s && (m.home === joukkue || m.away === joukkue))).map(s => ({
+    name: joukkue, label: s, level: `${taso} · ${s}`,
+    matches: ms.filter(m => m.series === s && (m.home === joukkue || m.away === joukkue)).map(m => ({ date: paiva, time: m.time, series: s, home: m.home, away: m.away, score: tulos(m), ...(m.live ? { live: true } : {}), d: m.field ? { venue: m.field } : undefined }))
+  }));
+  return { teams, groups };
+}
+function vth(ms, s, team) {
+  const o = { v: 0, t: 0, h: 0 };
+  for (const m of ms) if (m.series === s && m.hg != null && m.ag != null && (m.home === team || m.away === team)) {
+    const [f, a] = m.home === team ? [m.hg, m.ag] : [m.ag, m.hg];
+    if (f > a) o.v++; else if (f < a) o.h++; else o.t++;
+  }
+  return o;
+}

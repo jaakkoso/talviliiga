@@ -98,3 +98,12 @@ console.log('Karsinta-ottelut -testi OK');
 const KO2 = kategorianOttelut(['LA 12.12.', 'MATCH DETAILS', 'WALLSPORT-AREENA TN A ', 'SJK-j/kulta', '14:10', 'VPS J/Musta', '3.1.2027', 'MATCH DETAILS', 'WALLSPORT-AREENA TN A', 'SJK-j/kulta', '13:00', 'KuRy'], 2026);
 assert.equal(KO2.length, 2); assert.equal(KO2[0].home, 'SJK-j/kulta'); assert.equal(KO2[0].venue, 'Wallsport-Areena TN A'); assert.equal(KO2[0].date, '2026-12-12'); assert.equal(KO2[1].date, '2027-01-03'); assert.equal(KO2[1].time, '13.00');
 console.log('Karsinta-kenttä -testi OK');
+
+import { vpsTurnaus } from './jasennys.mjs';
+{
+  const V = vpsTurnaus({ teams: [{ id: 'a', division: 'Kilpa', name: 'SJK' }, { id: 'b', division: 'Kilpa', name: 'VPS' }, { id: 'c', division: 'Kilpa', name: 'WFA' }],
+    matches: [{ division: 'Kilpa', home: 'b', away: 'a', time: '12:35', field: 'Kenttä 1', status: 'final', h: 1, a: 2 }, { division: 'Kilpa', home: 'a', away: 'c', time: '13:45', field: 'Kenttä 2', status: 'live', h: 0, a: 0 }, { division: 'Kilpa', home: 'b', away: 'c', time: '14:55', status: 'scheduled', h: 0, a: 0 }] }, { paiva: '2026-12-05' });
+  assert.equal(V.teams.length, 1); assert.deepEqual(V.teams[0].matches[0].score, [[1, 2]]); assert.equal(V.teams[0].matches[1].live, true); assert.deepEqual(V.teams[0].matches[1].score, [[0, 0]]);
+  assert.equal(V.groups[0].rows[0].team, 'SJK'); assert.equal(V.groups[0].rows[0].p, 3); assert.equal(V.groups[0].rows.length, 3); assert.equal(V.groups[0].matches[2].score, undefined);
+  console.log('VPS-turnaus -testi OK');
+}

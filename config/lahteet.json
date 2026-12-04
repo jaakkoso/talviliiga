@@ -122,6 +122,15 @@
    "joukkueet": [
     "SJK-j P2015"
    ]
+  },
+  {
+   "id": "vps-talviturnaus-2026",
+   "tyyppi": "vpsapi",
+   "url": "https://vpsp2015.fi/",
+   "api": "https://vpsp2015.fi/api/tournament",
+   "paiva": "2026-12-05",
+   "joukkue": "SJK",
+   "taso": "P2015"
   }
  ],
  "veo": {

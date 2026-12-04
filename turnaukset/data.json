@@ -2,6 +2,334 @@
  "updated": "2026-11-22",
  "events": [
   {
+   "id": "vps-talviturnaus-2026",
+   "name": "VPS P2015 Talviturnaus",
+   "dates": "5.12.2026",
+   "venue": "Escarmat Areena, Vaasa",
+   "link": "https://vpsp2015.fi/",
+   "format": "Kilpa ja haaste · 1 × 30 min · tulokset livenä turnauksen sivulta",
+   "teams": [
+    {
+     "name": "SJK",
+     "label": "Kilpa",
+     "level": "P2015 · Kilpa",
+     "matches": [
+      {
+       "date": "2026-12-05",
+       "time": "12.35",
+       "series": "Kilpa",
+       "home": "VPS Raita",
+       "away": "SJK",
+       "score": null,
+       "d": {
+        "venue": "Kenttä 1"
+       }
+      },
+      {
+       "date": "2026-12-05",
+       "time": "13.45",
+       "series": "Kilpa",
+       "home": "SJK",
+       "away": "KPV",
+       "score": null,
+       "d": {
+        "venue": "Kenttä 2"
+       }
+      },
+      {
+       "date": "2026-12-05",
+       "time": "14.55",
+       "series": "Kilpa",
+       "home": "SJK",
+       "away": "WFA",
+       "score": null,
+       "d": {
+        "venue": "Kenttä 2"
+       }
+      }
+     ]
+    },
+    {
+     "name": "SJK",
+     "label": "Haaste",
+     "level": "P2015 · Haaste",
+     "matches": [
+      {
+       "date": "2026-12-05",
+       "time": "12.00",
+       "series": "Haaste",
+       "home": "VPS Musta",
+       "away": "SJK",
+       "score": null,
+       "d": {
+        "venue": "Kenttä 1"
+       }
+      },
+      {
+       "date": "2026-12-05",
+       "time": "13.10",
+       "series": "Haaste",
+       "home": "SJK",
+       "away": "VPS Valkoinen",
+       "score": null,
+       "d": {
+        "venue": "Kenttä 2"
+       }
+      },
+      {
+       "date": "2026-12-05",
+       "time": "15.30",
+       "series": "Haaste",
+       "home": "SJK",
+       "away": "Laihian Luja",
+       "score": null,
+       "d": {
+        "venue": "Kenttä 2"
+       }
+      },
+      {
+       "date": "2026-12-05",
+       "time": "16.40",
+       "series": "Haaste",
+       "home": "SJK",
+       "away": "WFA",
+       "score": null,
+       "d": {
+        "venue": "Kenttä 1"
+       }
+      }
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "name": "Kilpa",
+     "rows": [
+      {
+       "pos": 1,
+       "team": "VPS Raita",
+       "o": 0,
+       "v": 0,
+       "t": 0,
+       "h": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0
+      },
+      {
+       "pos": 2,
+       "team": "SJK",
+       "o": 0,
+       "v": 0,
+       "t": 0,
+       "h": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0
+      },
+      {
+       "pos": 3,
+       "team": "WFA",
+       "o": 0,
+       "v": 0,
+       "t": 0,
+       "h": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0
+      },
+      {
+       "pos": 4,
+       "team": "KPV",
+       "o": 0,
+       "v": 0,
+       "t": 0,
+       "h": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0
+      }
+     ],
+     "matches": [
+      {
+       "date": "2026-12-05",
+       "time": "12.35",
+       "home": "VPS Raita",
+       "away": "SJK",
+       "field": "Kenttä 1"
+      },
+      {
+       "date": "2026-12-05",
+       "time": "12.35",
+       "home": "WFA",
+       "away": "KPV",
+       "field": "Kenttä 2"
+      },
+      {
+       "date": "2026-12-05",
+       "time": "13.45",
+       "home": "VPS Raita",
+       "away": "WFA",
+       "field": "Kenttä 1"
+      },
+      {
+       "date": "2026-12-05",
+       "time": "13.45",
+       "home": "SJK",
+       "away": "KPV",
+       "field": "Kenttä 2"
+      },
+      {
+       "date": "2026-12-05",
+       "time": "14.55",
+       "home": "VPS Raita",
+       "away": "KPV",
+       "field": "Kenttä 1"
+      },
+      {
+       "date": "2026-12-05",
+       "time": "14.55",
+       "home": "SJK",
+       "away": "WFA",
+       "field": "Kenttä 2"
+      }
+     ]
+    },
+    {
+     "name": "Haaste",
+     "rows": [
+      {
+       "pos": 1,
+       "team": "VPS Musta",
+       "o": 0,
+       "v": 0,
+       "t": 0,
+       "h": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0
+      },
+      {
+       "pos": 2,
+       "team": "SJK",
+       "o": 0,
+       "v": 0,
+       "t": 0,
+       "h": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0
+      },
+      {
+       "pos": 3,
+       "team": "WFA",
+       "o": 0,
+       "v": 0,
+       "t": 0,
+       "h": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0
+      },
+      {
+       "pos": 4,
+       "team": "Laihian Luja",
+       "o": 0,
+       "v": 0,
+       "t": 0,
+       "h": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0
+      },
+      {
+       "pos": 5,
+       "team": "VPS Valkoinen",
+       "o": 0,
+       "v": 0,
+       "t": 0,
+       "h": 0,
+       "gf": 0,
+       "ga": 0,
+       "p": 0
+      }
+     ],
+     "matches": [
+      {
+       "date": "2026-12-05",
+       "time": "12.00",
+       "home": "VPS Musta",
+       "away": "SJK",
+       "field": "Kenttä 1"
+      },
+      {
+       "date": "2026-12-05",
+       "time": "12.00",
+       "home": "WFA",
+       "away": "Laihian Luja",
+       "field": "Kenttä 2"
+      },
+      {
+       "date": "2026-12-05",
+       "time": "13.10",
+       "home": "VPS Musta",
+       "away": "WFA",
+       "field": "Kenttä 1"
+      },
+      {
+       "date": "2026-12-05",
+       "time": "13.10",
+       "home": "SJK",
+       "away": "VPS Valkoinen",
+       "field": "Kenttä 2"
+      },
+      {
+       "date": "2026-12-05",
+       "time": "14.20",
+       "home": "VPS Musta",
+       "away": "Laihian Luja",
+       "field": "Kenttä 1"
+      },
+      {
+       "date": "2026-12-05",
+       "time": "14.20",
+       "home": "WFA",
+       "away": "VPS Valkoinen",
+       "field": "Kenttä 2"
+      },
+      {
+       "date": "2026-12-05",
+       "time": "15.30",
+       "home": "VPS Musta",
+       "away": "VPS Valkoinen",
+       "field": "Kenttä 1"
+      },
+      {
+       "date": "2026-12-05",
+       "time": "15.30",
+       "home": "SJK",
+       "away": "Laihian Luja",
+       "field": "Kenttä 2"
+      },
+      {
+       "date": "2026-12-05",
+       "time": "16.40",
+       "home": "SJK",
+       "away": "WFA",
+       "field": "Kenttä 1"
+      },
+      {
+       "date": "2026-12-05",
+       "time": "16.40",
+       "home": "Laihian Luja",
+       "away": "VPS Valkoinen",
+       "field": "Kenttä 2"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "marrasturnaus-2026",
    "name": "Marrasturnaus",
    "dates": "22.11.2026",
