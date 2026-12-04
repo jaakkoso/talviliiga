@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-22",
+ "updated": "2026-12-04",
  "events": [
   {
    "id": "vps-talviturnaus-2026",
@@ -191,6 +191,20 @@
        "time": "14.55",
        "home": "SJK",
        "away": "WFA",
+       "field": "Kenttä 2"
+      },
+      {
+       "date": "2026-12-05",
+       "time": "16.05",
+       "home": "rank-kilpa-3",
+       "away": "rank-kilpa-4",
+       "field": "Kenttä 1"
+      },
+      {
+       "date": "2026-12-05",
+       "time": "16.05",
+       "home": "rank-kilpa-1",
+       "away": "rank-kilpa-2",
        "field": "Kenttä 2"
       }
      ]
