@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "events": [
   {
    "id": "vps-talviturnaus-2026",
@@ -60,7 +60,13 @@
        "series": "Haaste",
        "home": "VPS Musta",
        "away": "SJK",
-       "score": null,
+       "score": [
+        [
+         0,
+         0
+        ]
+       ],
+       "live": true,
        "d": {
         "venue": "Kenttä 1"
        },
@@ -275,14 +281,28 @@
        "time": "12.00",
        "home": "VPS Musta",
        "away": "SJK",
-       "field": "Kenttä 1"
+       "field": "Kenttä 1",
+       "score": [
+        [
+         0,
+         0
+        ]
+       ],
+       "live": true
       },
       {
        "date": "2026-12-05",
        "time": "12.00",
        "home": "WFA",
        "away": "Laihian Luja",
-       "field": "Kenttä 2"
+       "field": "Kenttä 2",
+       "score": [
+        [
+         0,
+         0
+        ]
+       ],
+       "live": true
       },
       {
        "date": "2026-12-05",
