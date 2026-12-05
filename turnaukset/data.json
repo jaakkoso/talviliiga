@@ -56,13 +56,24 @@
        "score": [
         [
          0,
-         0
+         3
         ]
        ],
-       "live": true,
        "d": {
         "venue": "Kenttä 2"
        }
+      },
+      {
+       "date": "2026-12-05",
+       "time": "16.05",
+       "series": "Kilpa",
+       "home": "VPS Raita",
+       "away": "SJK",
+       "score": null,
+       "d": {
+        "venue": "Kenttä 1"
+       },
+       "veo": "https://live.veo.co/matches/e00b9ce6-05d0-4de5-9fa5-ef7f0ddfe7f7@1796466837316"
       }
      ]
     },
@@ -147,6 +158,17 @@
       },
       {
        "pos": 2,
+       "team": "WFA",
+       "o": 3,
+       "v": 2,
+       "t": 0,
+       "h": 1,
+       "gf": 7,
+       "ga": 4,
+       "p": 6
+      },
+      {
+       "pos": 3,
        "team": "VPS Raita",
        "o": 3,
        "v": 2,
@@ -157,25 +179,14 @@
        "p": 6
       },
       {
-       "pos": 3,
-       "team": "WFA",
-       "o": 2,
-       "v": 1,
-       "t": 0,
-       "h": 1,
-       "gf": 4,
-       "ga": 4,
-       "p": 3
-      },
-      {
        "pos": 4,
        "team": "SJK",
-       "o": 2,
+       "o": 3,
        "v": 0,
        "t": 0,
-       "h": 2,
+       "h": 3,
        "gf": 4,
-       "ga": 6,
+       "ga": 9,
        "p": 0
       }
      ],
@@ -254,23 +265,22 @@
        "score": [
         [
          0,
-         0
+         3
         ]
-       ],
-       "live": true
+       ]
       },
       {
        "date": "2026-12-05",
        "time": "16.05",
-       "home": "rank-kilpa-3",
-       "away": "rank-kilpa-4",
+       "home": "VPS Raita",
+       "away": "SJK",
        "field": "Kenttä 1"
       },
       {
        "date": "2026-12-05",
        "time": "16.05",
-       "home": "rank-kilpa-1",
-       "away": "rank-kilpa-2",
+       "home": "KPV",
+       "away": "WFA",
        "field": "Kenttä 2"
       }
      ]
