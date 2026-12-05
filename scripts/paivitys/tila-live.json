@@ -2,12 +2,7 @@
  "piirisarjat": {},
  "huuhkajaliiga": {},
  "turnaukset": {},
- "live": {
-  "turnaus:vps-talviturnaus-2026": {
-   "klo": "18.10",
-   "pelatut": 8
-  }
- },
+ "live": {},
  "varoitukset": [],
  "diagnoosi": {}
 }
