@@ -286,7 +286,14 @@
        "time": "16.05",
        "home": "KPV",
        "away": "WFA",
-       "field": "Kenttä 2"
+       "field": "Kenttä 2",
+       "score": [
+        [
+         0,
+         0
+        ]
+       ],
+       "live": true
       }
      ]
     },
