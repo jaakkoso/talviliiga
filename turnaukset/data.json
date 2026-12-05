@@ -82,7 +82,13 @@
        "series": "Haaste",
        "home": "SJK",
        "away": "VPS Valkoinen",
-       "score": null,
+       "score": [
+        [
+         0,
+         0
+        ]
+       ],
+       "live": true,
        "d": {
         "venue": "Kenttä 2"
        }
@@ -323,14 +329,28 @@
        "time": "13.10",
        "home": "VPS Musta",
        "away": "WFA",
-       "field": "Kenttä 1"
+       "field": "Kenttä 1",
+       "score": [
+        [
+         0,
+         0
+        ]
+       ],
+       "live": true
       },
       {
        "date": "2026-12-05",
        "time": "13.10",
        "home": "SJK",
        "away": "VPS Valkoinen",
-       "field": "Kenttä 2"
+       "field": "Kenttä 2",
+       "score": [
+        [
+         0,
+         0
+        ]
+       ],
+       "live": true
       },
       {
        "date": "2026-12-05",
