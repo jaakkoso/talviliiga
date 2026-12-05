@@ -344,7 +344,7 @@ const liveTurnaus = t => ['fudisturnaus', 'vpsapi'].includes(t.tyyppi);
 // fudisturnaus-tulokset tapahtumaan: joukkueiden ottelut (nimikkeet säilytetään) ja lohkojen taulukot kaikkine otteluineen
 function fudisPaivita(ev, tulos) {
   const vanhat = ev.teams || [];
-  const uudet = tulos.teams.map(t => { const v = vanhat.find(x => x.label.toLowerCase() === t.label.toLowerCase()); return { ...t, label: v?.label || t.label, level: v?.level || t.level, place: t.place || v?.place, matches: t.matches.map(m => { const vm = (v?.matches || []).find(x => x.date === m.date && x.home === m.home && x.away === m.away); return vm && vm.veo ? { ...m, veo: vm.veo } : m; }) }; });
+  const uudet = tulos.teams.map(t => { const v = vanhat.find(x => x.label.toLowerCase() === t.label.toLowerCase()); return { ...t, label: v?.label || t.label, level: v?.level || t.level, place: t.place || v?.place, matches: t.matches.map(m => { const vm = (v?.matches || []).find(x => x.date === m.date && x.home === m.home && x.away === m.away && (!x.time || !m.time || x.time === m.time)); return vm && vm.veo ? { ...m, veo: vm.veo } : m; }) }; });
   if (!turvallinen(vanhat.flatMap(t => t.matches), uudet.flatMap(t => t.matches))) { varoita(`Turnaus ${ev.id}: haku palautti vähemmän pelattuja otteluita kuin ennen, vanhat säilytetty`); return false; }
   ev.teams = uudet; if (tulos.groups.length) ev.groups = tulos.groups;
   return true;
