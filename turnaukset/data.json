@@ -122,7 +122,13 @@
        "series": "Haaste",
        "home": "SJK",
        "away": "Laihian Luja",
-       "score": null,
+       "score": [
+        [
+         0,
+         0
+        ]
+       ],
+       "live": true,
        "d": {
         "venue": "Kenttä 2"
        }
@@ -442,7 +448,14 @@
        "time": "15.30",
        "home": "SJK",
        "away": "Laihian Luja",
-       "field": "Kenttä 2"
+       "field": "Kenttä 2",
+       "score": [
+        [
+         0,
+         0
+        ]
+       ],
+       "live": true
       },
       {
        "date": "2026-12-05",
