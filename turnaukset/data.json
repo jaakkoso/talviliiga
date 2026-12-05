@@ -428,7 +428,14 @@
        "time": "15.30",
        "home": "VPS Musta",
        "away": "VPS Valkoinen",
-       "field": "Kenttä 1"
+       "field": "Kenttä 1",
+       "score": [
+        [
+         0,
+         0
+        ]
+       ],
+       "live": true
       },
       {
        "date": "2026-12-05",
