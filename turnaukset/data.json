@@ -373,14 +373,28 @@
        "time": "14.20",
        "home": "VPS Musta",
        "away": "Laihian Luja",
-       "field": "Kenttä 1"
+       "field": "Kenttä 1",
+       "score": [
+        [
+         0,
+         0
+        ]
+       ],
+       "live": true
       },
       {
        "date": "2026-12-05",
        "time": "14.20",
        "home": "WFA",
        "away": "VPS Valkoinen",
-       "field": "Kenttä 2"
+       "field": "Kenttä 2",
+       "score": [
+        [
+         0,
+         0
+        ]
+       ],
+       "live": true
       },
       {
        "date": "2026-12-05",
