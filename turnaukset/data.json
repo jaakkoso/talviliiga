@@ -169,7 +169,14 @@
        "time": "12.35",
        "home": "WFA",
        "away": "KPV",
-       "field": "Kenttä 2"
+       "field": "Kenttä 2",
+       "score": [
+        [
+         0,
+         0
+        ]
+       ],
+       "live": true
       },
       {
        "date": "2026-12-05",
