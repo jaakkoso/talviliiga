@@ -37,7 +37,13 @@
        "series": "Kilpa",
        "home": "SJK",
        "away": "KPV",
-       "score": null,
+       "score": [
+        [
+         0,
+         0
+        ]
+       ],
+       "live": true,
        "d": {
         "venue": "Kenttä 2"
        }
@@ -200,14 +206,28 @@
        "time": "13.45",
        "home": "VPS Raita",
        "away": "WFA",
-       "field": "Kenttä 1"
+       "field": "Kenttä 1",
+       "score": [
+        [
+         0,
+         0
+        ]
+       ],
+       "live": true
       },
       {
        "date": "2026-12-05",
        "time": "13.45",
        "home": "SJK",
        "away": "KPV",
-       "field": "Kenttä 2"
+       "field": "Kenttä 2",
+       "score": [
+        [
+         0,
+         0
+        ]
+       ],
+       "live": true
       },
       {
        "date": "2026-12-05",
