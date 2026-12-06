@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-11-28",
+ "updated": "2026-12-06",
  "source": "Palloliiton tulospalvelu",
  "teams": [
   {
@@ -1544,39 +1544,17 @@
     "rows": [
      {
       "pos": 1,
-      "team": "SJK-j/musta",
-      "o": 0,
-      "v": 0,
+      "team": "WFA 2016 YJ3",
+      "o": 1,
+      "v": 1,
       "t": 0,
       "h": 0,
-      "gf": 0,
+      "gf": 7,
       "ga": 0,
-      "p": 0
+      "p": 3
      },
      {
       "pos": 2,
-      "team": "VIFK/Blå",
-      "o": 0,
-      "v": 0,
-      "t": 0,
-      "h": 0,
-      "gf": 0,
-      "ga": 0,
-      "p": 0
-     },
-     {
-      "pos": 3,
-      "team": "VPS J/Musta -16",
-      "o": 0,
-      "v": 0,
-      "t": 0,
-      "h": 0,
-      "gf": 0,
-      "ga": 0,
-      "p": 0
-     },
-     {
-      "pos": 4,
       "team": "Virkiä/valkoinen",
       "o": 0,
       "v": 0,
@@ -1587,14 +1565,36 @@
       "p": 0
      },
      {
-      "pos": 5,
-      "team": "WFA 2016 YJ3",
+      "pos": 3,
+      "team": "VIFK/Blå",
       "o": 0,
       "v": 0,
       "t": 0,
       "h": 0,
       "gf": 0,
       "ga": 0,
+      "p": 0
+     },
+     {
+      "pos": 4,
+      "team": "VPS J/Musta -16",
+      "o": 0,
+      "v": 0,
+      "t": 0,
+      "h": 0,
+      "gf": 0,
+      "ga": 0,
+      "p": 0
+     },
+     {
+      "pos": 5,
+      "team": "SJK-j/musta",
+      "o": 1,
+      "v": 0,
+      "t": 0,
+      "h": 1,
+      "gf": 0,
+      "ga": 7,
       "p": 0
      }
     ],
@@ -1611,45 +1611,7 @@
        ]
       ],
       "d": {
-       "venue": "Wallsport-Areena TN A",
-       "goals": [
-        {
-         "min": 7,
-         "side": "a",
-         "no": 7
-        },
-        {
-         "min": 15,
-         "side": "a",
-         "no": 6
-        },
-        {
-         "min": 20,
-         "side": "a",
-         "no": 7
-        },
-        {
-         "min": 24,
-         "side": "a",
-         "no": 7
-        },
-        {
-         "min": 53,
-         "side": "a",
-         "no": 7
-        },
-        {
-         "min": 54,
-         "side": "a",
-         "no": 7
-        },
-        {
-         "min": 58,
-         "side": "a",
-         "no": 9
-        }
-       ],
-       "ht": "0–4"
+       "venue": "Wallsport-Areena TN A"
       },
       "pid": "4416481"
      },
