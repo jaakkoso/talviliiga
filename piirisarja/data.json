@@ -1611,15 +1611,47 @@
        ]
       ],
       "d": {
-       "venue": "Wallsport-Areena TN A"
+       "venue": "Wallsport-Areena TN A",
+       "goals": [
+        {
+         "min": 7,
+         "side": "a",
+         "no": 7
+        },
+        {
+         "min": 15,
+         "side": "a",
+         "no": 6
+        },
+        {
+         "min": 20,
+         "side": "a",
+         "no": 7
+        },
+        {
+         "min": 24,
+         "side": "a",
+         "no": 7
+        },
+        {
+         "min": 53,
+         "side": "a",
+         "no": 7
+        },
+        {
+         "min": 54,
+         "side": "a",
+         "no": 7
+        },
+        {
+         "min": 58,
+         "side": "a",
+         "no": 9
+        }
+       ],
+       "ht": "0–4"
       },
-      "pid": "4416481",
-      "live": "12.10",
-      "liveClock": {
-       "s": 3592,
-       "at": 1796559000722,
-       "on": true
-      }
+      "pid": "4416481"
      },
      {
       "date": "2026-12-09",
