@@ -10,8 +10,9 @@ const TK = (() => {
   const today = () => ymd(new Date());
   const pvm = s => { const d = P15.parseDate(s); return `${WD[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.`; };
   const lyh = n => P15.isOwn(n) ? String(n).replace(/^SJK-j\//, 'SJK ') : n;
-  // SJK = logo, muut = lyhenne ympyrässä (ei vieraiden seurojen logoja)
+  // SJK = oma logo, vastustaja = logo kirjastosta (P15.vLogo) tai lyhenne ympyrässä
   const tunnus = n => P15.isOwn(n) ? `<img src="${LOGO}" alt="" width="48" height="48">`
+    : P15.vLogo(n) ? `<img src="${P15.vLogo(n)}" alt="" width="48" height="48" loading="lazy">`
     : `<span class="g-mono">${E((String(n).replace(/[^A-Za-zÅÄÖåäö0-9 ]/g, ' ').trim().split(/\s+/)[0] || '?').slice(0, 3).toUpperCase())}</span>`;
   const mi = (m, own, link) => (P15.matchHTML(m, { own, link }).match(/data-mi="(\d+)"/) || [])[1];
   const venue = m => (m.d && m.d.venue) || m.field || '';

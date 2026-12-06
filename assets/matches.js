@@ -8,7 +8,9 @@ const P15 = (() => {
   // SJK-logo oman joukkueen nimen eteen, jotta omat pelit erottuvat listoista
   const LOGO = new URL('logo-180.png', (document.currentScript && document.currentScript.src) || location.href).href;
   // lyhyt = näytetään oma joukkue pelkkänä "SJK" (sivuilla, joilla on vain yksi oma joukkue)
-  const nimi = (n, lyhyt) => isOwn(n) ? `<img class="tlogo" src="${LOGO}" alt="" width="18" height="18"><span title="${esc(n)}">${lyhyt && n !== 'SJK-15' ? 'SJK' : esc(n)}</span>` : esc(n);
+  // Vastustajan logo kirjastosta (assets/logot/logot.js → window.P15_LOGOT), tyhjä jos ei ole
+  const vLogo = n => { const id = !isOwn(n) && window.P15_LOGOT && window.P15_LOGOT[String(n || '').trim()]; return id ? new URL('logot/' + id + '.png', LOGO).href : ''; };
+  const nimi = (n, lyhyt) => !isOwn(n) && vLogo(n) ? `<img class="tlogo" src="${vLogo(n)}" alt="" width="18" height="18" loading="lazy">${esc(n)}` : isOwn(n) ? `<img class="tlogo" src="${LOGO}" alt="" width="18" height="18"><span title="${esc(n)}">${lyhyt && n !== 'SJK-15' ? 'SJK' : esc(n)}</span>` : esc(n);
   const parseDate = s => { if (!s) return new Date(NaN); const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 
   // Tulos oman joukkueen näkökulmasta. own = oman joukkueen nimi; tyhjä = kumpi tahansa SJK-j.
@@ -39,9 +41,10 @@ const P15 = (() => {
     if (c) { let s = c.s + (c.on ? Math.max(0, (Date.now() - c.at) / 1000) : 0); if (c.max) s = Math.min(s, c.max); t += (t ? ' ' : '') + (c.max && s >= c.max ? 'päättyi' : (Math.floor(s / 60) + 1) + "'"); }
     return t;
   }
-  // Uusi ilme: joukkueen tunnus. SJK = logo, muut = lyhenne ympyrässä (ei vieraiden seurojen logoja).
+  // Uusi ilme: joukkueen tunnus. SJK = oma logo, vastustaja = logo kirjastosta tai lyhenne ympyrässä.
   const badge = n => {
     if (isOwn(n)) return `<img class="g-logo" src="${LOGO}" alt="" width="40" height="40">`;
+    if (vLogo(n)) return `<img class="g-logo" src="${vLogo(n)}" alt="" width="40" height="40" loading="lazy">`;
     const w = String(n || '').replace(/[^A-Za-zÅÄÖåäö0-9 ]/g, ' ').trim().split(/\s+/)[0] || '?';
     return `<span class="g-mono" aria-hidden="true">${esc(w.slice(0, 3).toUpperCase())}</span>`;
   };
@@ -171,5 +174,5 @@ const P15 = (() => {
     </div>`;
   }
   async function load(url) { const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); return r.json(); }
-  return { teamDialog, nimi, liveText, esc, results, summary, summaryHTML, matchHTML, listHTML, tableHTML, store, load, isOwn, parseDate, openDialog };
+  return { teamDialog, nimi, vLogo, liveText, esc, results, summary, summaryHTML, matchHTML, listHTML, tableHTML, store, load, isOwn, parseDate, openDialog };
 })();

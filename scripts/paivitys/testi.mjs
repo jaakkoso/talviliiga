@@ -123,3 +123,26 @@ import { vpsTurnaus } from './jasennys.mjs';
   assert.equal(V.groups[0].rows[0].team, 'SJK'); assert.equal(V.groups[0].rows[0].p, 3); assert.equal(V.groups[0].rows.length, 3); assert.equal(V.groups[0].matches[2].score, undefined);
   console.log('VPS-turnaus -testi OK');
 }
+
+// Vastustajien logot: nimi → Palloliiton seura
+{
+  const { avain, seuraIndeksi, ratkaise, vastustajat } = await import('./logot.mjs');
+  const seurat = [
+    { club_id: '3114', name: 'Jalkapalloseura Sepsi -78', abbrevation: 'Sepsi-78', crest: 'x' },
+    { club_id: '5350', name: 'Wasa Fotbollsakademi', abbrevation: 'WFA', crest: 'x' },
+    { club_id: '3112', name: 'Seinäjoen Sisu', abbrevation: 'Sisu', crest: 'x', region: 'spllansi' },
+    { club_id: '3714', name: 'Siuntion Sisu', abbrevation: 'Sisu', crest: 'x', region: 'spletela' },
+    { club_id: '3098', name: 'Kauhavan Kanuunat', abbrevation: 'KANU', crest: 'x' },
+    { club_id: '9', name: 'Logoton', abbrevation: 'LOGO', crest: '' },
+  ];
+  const o = { ix: seuraIndeksi(seurat), seurat, alue: 'spllansi', joukkueet: new Map([[avain('Pallo/Musta'), '77']]) };
+  assert.equal(ratkaise('Sepsi-78/Sininen', o), '3114');
+  assert.equal(ratkaise('WFA 2016 YJ3', o), '5350');
+  assert.equal(ratkaise('Sisu/punainen', o), '3112');
+  assert.equal(ratkaise('Kanuunat', o), '3098');
+  assert.equal(ratkaise('Pallo/Musta', o), '77');
+  assert.equal(ratkaise('LOGO', o), null);
+  assert.equal(ratkaise('Harku United FC', o), null);
+  assert.deepEqual([...vastustajat([{ m: [{ home: 'SJK-j/musta', away: 'WFA' }], rows: [{ team: 'SJK-15' }, { team: 'Sisu' }] }])], ['WFA', 'Sisu']);
+  console.log('Logot -testi OK');
+}

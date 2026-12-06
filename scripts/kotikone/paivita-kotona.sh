@@ -10,8 +10,8 @@ node testi.mjs >/dev/null || { echo "Jäsennystesti epäonnistui, haku ohitetaan
 PAIVITA=palloliitto node paivita.mjs
 cd ../..
 rm -f scripts/paivitys/varoitukset.txt
-if [ -n "$(git status --porcelain piirisarja eerikkila scripts/paivitys/tila-palloliitto.json)" ]; then
-  git add piirisarja eerikkila scripts/paivitys/tila-palloliitto.json
+if [ -n "$(git status --porcelain piirisarja eerikkila assets/logot scripts/paivitys/tila-palloliitto.json)" ]; then
+  git add piirisarja eerikkila assets/logot scripts/paivitys/tila-palloliitto.json
   git -c user.name="Tulospäivitys (kotikone)" -c user.email="tulospaivitys@users.noreply.github.com" \
     commit -q -m "Palloliiton tulokset päivitetty $(date '+%-d.%-m.%Y klo %H.%M')"
   for i in 1 2 3; do git push -q && { echo "Viety sivustolle."; break; }; git pull -q --rebase -X theirs || { git rebase --abort; git pull -q --rebase; }; sleep 5; done

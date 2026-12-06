@@ -5,6 +5,7 @@ import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 import { palloliittoOttelut, taulukko, torneopalNimike, torneopalOttelu, turvallinen, ottelusivu, csv, omaTurnaus, asetusPaiva, fudisTurnaus, fudisLohkot, veoOsuma, vastustajanKanavat, veoVastustajalta, kategorianOttelut, vpsTurnaus } from './jasennys.mjs';
+import { kuuntele as logoKuuntele, paivitaLogot } from './logot.mjs';
 
 const JUURI = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const lue = p => JSON.parse(fs.readFileSync(path.join(JUURI, p), 'utf8'));
@@ -30,6 +31,8 @@ const selain = MITA === 'veo' ? null : await chromium.launch(process.env.SELAIN 
 const sivu = selain && await selain.newPage({ locale: 'en-US', viewport: { width: 1300, height: 1000 },
   ...(process.env.SELAIN ? {} : { userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36' }) });
 sivu?.setDefaultTimeout(30000);
+// Vastustajien logot: Palloliiton sivujen seuralista ja joukkueiden nimet talteen (scripts/paivitys/logot.mjs)
+const logoKeruu = logoKuuntele(sivu);
 
 /* ---------- Palloliiton tulospalvelu ---------- */
 // Palloliiton sivun taustakutsut (JSON) talteen: luotettavampi lähde kuin sivun teksti
@@ -613,6 +616,7 @@ try {
     const hh = await paivitaPiirisarjat();
     await paivitaHuuhkajaliiga(hh);
     await paivitaOttelutiedot();
+    try { await paivitaLogot(JUURI, logoKeruu, varoita); } catch (e) { varoita('Logojen päivitys epäonnistui: ' + e.message); }
   }
   if (MITA !== 'palloliitto' && MITA !== 'live' && MITA !== 'veo') await paivitaTurnaukset();
   if (MITA !== 'veo' && MITA !== 'live') await paivitaVeo(MITA === 'turnaukset' ? ['turnaukset/data.json'] : MITA === 'palloliitto' ? ['eerikkila/data.json', 'piirisarja/data.json'] : ['eerikkila/data.json', 'piirisarja/data.json', 'turnaukset/data.json']);
