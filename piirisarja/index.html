@@ -39,57 +39,81 @@
   const pos = (rows, team) => { const r = (rows || []).find(x => x.team === team); return r ? `${r.pos}./${rows.length}` : ''; };
   const alkanut = rows => (rows || []).some(r => r.o > 0);
 
+  // Sarjat: kauden 2026 sarjat otteluiden sarjatiedosta, taulukot yhdistetään nimen alun perusteella
+  const avain = n => String(n || '').toLowerCase().replace(/[^a-zäöå0-9]+/g, ' ').trim();
+  const slug = n => avain(n).replace(/ /g, '-');
+  const SARJAT = (() => {
+    const m = new Map();
+    for (const t of data.teams) for (const x of t.matches) {
+      const k = avain(x.series); if (!k) continue;
+      if (!m.has(k)) m.set(k, { id: slug(x.series), nimi: title(x.series), items: [], joukkueet: new Set(), taulukot: [] });
+      const r = m.get(k); r.items.push({ m: x, own: t.name, cap: [TK.lyh(t.name), TK.venue(x)].filter(Boolean).join(' · ') }); r.joukkueet.add(t.name);
+    }
+    for (const r of m.values()) {
+      const seen = new Set();
+      for (const t of data.teams) for (const x of t.tables || []) if (avain(x.name).startsWith(avain(r.nimi)) && !seen.has(x.name)) { seen.add(x.name); r.taulukot.push(x); }
+      const pv = r.items.map(x => x.m.date).filter(Boolean).sort(); r.alku = pv[0] || ''; r.loppu = pv[pv.length - 1] || '';
+    }
+    return [...m.values()].sort((a, b) => b.loppu.localeCompare(a.loppu) || a.nimi.localeCompare(b.nimi));
+  })();
+  const jakso = r => { if (!r.alku) return ''; const a = P15.parseDate(r.alku), l = P15.parseDate(r.loppu);
+    return `${a.getDate()}.${a.getMonth() + 1}.${a.getFullYear() !== l.getFullYear() ? a.getFullYear() : ''}–${l.getDate()}.${l.getMonth() + 1}.${l.getFullYear()}`; };
+  const omaSija = (r, team) => { for (const x of r.taulukot) { const p = pos(x.rows, team); if (p) return p; } return ''; };
+
   function lista() {
     let html = '';
-    if (K) html += `<h3 class="kb-dh">Kausi ${E(K.season)} <span>· ${E(K.name)}</span></h3><div class="kb-evlist">` + K.groups.map((g, i) => {
-      const ms = omat(g), st = TK.state(ms.filter(m => m.date)), nx = ms.filter(m => !m.score && m.date && m.date >= TK.today()).sort(ord)[0];
-      const chips = [nx ? `<span class="kb-pill gold">Seuraava ${TK.pvm(nx.date)}${nx.time ? ' klo ' + E(nx.time) : ''}</span>` : '', alkanut(g.rows) ? `<span class="kb-pill">Sija ${pos(g.rows, g.team)}</span>` : '<span class="kb-pill">Ei vielä alkanut</span>'];
-      return TK.evCard({ href: '#k' + i, state: st === 'past' ? '' : st, d1: 'Kausi', d2: K.season, tag: TK.stateTag(st), name: TK.lyh(g.team), sub: `${K.name} · ${g.name}`, chips: chips.filter(Boolean) });
-    }).join('') + '</div>';
-    html += `<h3 class="kb-dh">Kausi ${E(data.season)} <span>· piirisarjat</span></h3><div class="kb-evlist">` + data.teams.map(t => {
-      const chips = [].concat((t.tables || []).filter(x => pos(x.rows, t.name)).map(x => `<span class="kb-pill">${E(x.name)} · ${pos(x.rows, t.name)}</span>`));
-      return TK.evCard({ href: '#t' + t.id, d1: 'Kausi', d2: data.season, name: TK.lyh(t.name), sub: t.level, chips });
-    }).join('') + '</div>';
-    view.innerHTML = html + '<p class="kb-note">Avaa joukkue, niin näet ottelut ja sarjataulukot.</p>';
+    if (K) {
+      const ms = K.groups.flatMap(omat), st = TK.state(ms.filter(m => m.date)), nx = ms.filter(m => !m.score && m.date && m.date >= TK.today()).sort(ord)[0];
+      const chips = K.groups.map(g => `<span class="kb-pill">${E(TK.lyh(g.team))} · ${E(g.name)}${alkanut(g.rows) ? ' · ' + pos(g.rows, g.team) : ''}</span>`);
+      if (nx) chips.unshift(`<span class="kb-pill gold">Seuraava ${TK.pvm(nx.date)}${nx.time ? ' klo ' + E(nx.time) : ''}</span>`);
+      html += `<h3 class="kb-dh">Kausi ${E(K.season)}</h3><div class="kb-evlist">` + TK.evCard({ href: '#karsinta', state: st === 'past' ? '' : st, d1: 'Kausi', d2: K.season, tag: TK.stateTag(st),
+        name: K.name, sub: `${K.groups.length} lohkoa · ${K.groups.map(g => TK.lyh(g.team)).join(' ja ')}`, chips }) + '</div>';
+    }
+    html += `<h3 class="kb-dh">Kausi ${E(data.season)}</h3><div class="kb-evlist">` + SARJAT.map(r => TK.evCard({ href: '#' + r.id, d1: 'Kausi', d2: (r.loppu || '').slice(0, 4) || data.season,
+      name: r.nimi, sub: jakso(r), chips: [...r.joukkueet].map(t => `<span class="kb-pill">${E(TK.lyh(t))}${omaSija(r, t) ? ' · ' + omaSija(r, t) : ''}</span>`) })).join('') + '</div>';
+    view.innerHTML = html + '<p class="kb-note">Avaa sarja, niin näet sarjataulukot ja ottelut.</p>';
   }
   const tcap = (team, extra) => `<p class="kb-tcap">${TK.tunnus(team)}<span>${E(TK.lyh(team))}</span>${extra ? `<small>${E(extra)}</small>` : ''}</p>`;
   const withCap = (html, team, extra) => html.replace('<div class="tbl-head">', tcap(team, extra) + '<div class="tbl-head">');
-  const hero = (back, tag, name, meta, links) => `<a class="kb-back" href="#"><span aria-hidden="true">‹</span> ${back}</a>
+  const hero = (tag, name, meta, links) => `<a class="kb-back" href="#"><span aria-hidden="true">‹</span> Kaikki sarjat</a>
     <div class="kb-dhero">${tag ? `<span class="kb-evtag">${tag}</span>` : ''}<h2>${E(name)}</h2><div class="kb-dmeta">${meta}</div><div class="kb-dlinks">${links}</div></div>`;
 
-  function karsinta(g) {
-    const ms = omat(g).sort(ord), muut = g.matches.filter(m => !ms.includes(m)).sort(ord), st = TK.state(ms.filter(m => m.date));
-    const items = ms.map(m => ({ m, own: g.team, cap: TK.venue(m) }));
-    const avoimet = ms.filter(m => !m.date).length;
-    view.innerHTML = hero('Kaikki sarjat', TK.stateTag(st), TK.lyh(g.team), `<b>${E(K.name)} · ${E(g.name)}</b><br>Kausi ${E(K.season)}`,
-        `<a class="kb-btn2 gold" href="${g.url}" target="_blank" rel="noopener">Palloliitto ↗</a>`)
-      + TK.kausi(ms.map(m => ({ m, own: g.team })))
-      + `<div class="kb-sech"><h3>Ottelut</h3></div>${TK.byDay(items, 'Otteluohjelma julkaistaan myöhemmin.')}`
-      + (avoimet ? `<p class="kb-note">Pelipäiviä ei ole vielä sovittu (${avoimet} ottelua). Päivä, aika ja tulokset päivittyvät tähän automaattisesti.</p>` : '')
-      + `<div class="kb-sech"><h3>Sarjataulukko</h3></div>` + withCap(P15.tableHTML({ name: `${K.name} · ${g.name}`, url: g.url, rows: g.rows }, { teamClick: true }), g.team, 'kausi ' + K.season)
-      + '<p class="kb-note">Paina joukkuetta, niin näet sen kaikki ottelut.</p>'
-      + (muut.length ? `<details class="kars-muut"><summary>Lohkon muut ottelut (${muut.length})</summary>${TK.byDay(muut.map(m => ({ m, own: g.team, cap: TK.venue(m) })))}</details>` : '');
+  function karsinta() {
+    const all = K.groups.flatMap(g => omat(g).map(m => ({ m, own: g.team }))), st = TK.state(all.map(x => x.m).filter(m => m.date));
+    view.innerHTML = hero(TK.stateTag(st), K.name, `Kausi ${E(K.season)} · ${K.groups.map(g => `${E(g.name)}: ${E(TK.lyh(g.team))}`).join(' · ')}`,
+        `<a class="kb-btn2 gold" href="${K.url}" target="_blank" rel="noopener">Palloliitto ↗</a>`)
+      + TK.kausi(all)
+      + K.groups.map(g => {
+        const ms = omat(g).sort(ord), muut = g.matches.filter(m => !ms.includes(m)).sort(ord), avoimet = ms.filter(m => !m.date).length;
+        return `<div class="kb-sech"><h3>${E(g.name)} · ${E(TK.lyh(g.team))}</h3></div>`
+          + withCap(P15.tableHTML({ name: `${K.name} · ${g.name}`, url: g.url, rows: g.rows }, { teamClick: true }), g.team, 'kausi ' + K.season)
+          + `<div data-group="${K.groups.indexOf(g)}"></div>`
+          + TK.byDay(ms.map(m => ({ m, own: g.team, cap: TK.venue(m) })), 'Otteluohjelma julkaistaan myöhemmin.')
+          + (avoimet ? `<p class="kb-note">Pelipäiviä ei ole vielä sovittu (${avoimet} ottelua). Ne päivittyvät tähän automaattisesti.</p>` : '')
+          + (muut.length ? `<details class="kars-muut"><summary>Lohkon muut ottelut (${muut.length})</summary>${TK.byDay(muut.map(m => ({ m, own: g.team, cap: TK.venue(m) })))}</details>` : '');
+      }).join('') + '<p class="kb-note">Paina joukkuetta taulukossa, niin näet sen kaikki ottelut.</p>';
   }
-  function joukkue(t) {
-    const items = [...t.matches].sort((a, b) => ord(b, a)).map(m => ({ m, own: t.name, cap: [title(m.series), TK.venue(m)].filter(Boolean).join(' · ') }));
-    view.innerHTML = hero('Kaikki sarjat', '', TK.lyh(t.name), `<b>${E(t.level)}</b><br>Kausi ${E(data.season)}`,
-        `<a class="kb-btn2 gold" href="${t.taso}" target="_blank" rel="noopener">Palloliiton sivu ↗</a>`)
-      + TK.kausi(t.matches.map(m => ({ m, own: t.name })))
-      + (t.tables && t.tables.length ? `<div class="kb-sech"><h3>Sarjataulukot</h3></div>` + t.tables.map(x => withCap(P15.tableHTML(x), t.name, 'kausi ' + data.season)).join('') : `<p class="kb-note">${E(data.noTables || '')}</p>`)
+  function sarja(r) {
+    const links = [...r.joukkueet].map(n => data.teams.find(t => t.name === n)).filter(t => t && t.taso).map(t => `<a class="kb-btn2${r.joukkueet.size === 1 ? ' gold' : ''}" href="${t.taso}" target="_blank" rel="noopener">${E(TK.lyh(t.name))} Palloliitossa ↗</a>`).join('');
+    const items = [...r.items].sort((a, b) => ord(b.m, a.m));
+    view.innerHTML = hero('', r.nimi, `Kausi ${E(data.season)} · ${E(jakso(r))}<br>Mukana: ${[...r.joukkueet].map(t => E(TK.lyh(t))).join(', ')}`, links)
+      + TK.kausi(r.items)
+      + (r.taulukot.length ? `<div class="kb-sech"><h3>Sarjataulukko${r.taulukot.length > 1 ? 't' : ''}</h3></div>` + r.taulukot.map(x => withCap(P15.tableHTML(x), [...r.joukkueet].find(t => pos(x.rows, t)) || [...r.joukkueet][0], 'kausi ' + data.season)).join('')
+        : `<p class="kb-note">${E(data.noTables || 'Tällä tasolla ei julkaista sarjataulukkoa.')}</p>`)
       + `<div class="kb-sech"><h3>Ottelut</h3><span class="kb-pill">uusin ensin</span></div>${TK.byDay(items, 'Ei otteluita.')}`;
   }
   let nyt = '';
   function render(id) {
     nyt = id;
-    const g = K && /^k\d+$/.test(id) ? K.groups[+id.slice(1)] : null, t = /^t/.test(id) ? data.teams.find(x => 't' + x.id === id) : null;
-    if (g) { karsinta(g); document.title = `${TK.lyh(g.team)} · ${K.name} · SJK P2015`; }
-    else if (t) { joukkue(t); document.title = `${TK.lyh(t.name)} · Sarjat · SJK P2015`; }
+    const r = SARJAT.find(x => x.id === id);
+    if (K && id === 'karsinta') { karsinta(); document.title = `${K.name} · SJK P2015`; }
+    else if (r) { sarja(r); document.title = `${r.nimi} · Sarjat · SJK P2015`; }
     else { lista(); document.title = 'Sarjat · SJK P2015'; }
   }
   TK.router(render);
   view.addEventListener('click', e => {
-    const r = e.target.closest('tr[data-team]'); if (!r || !K || !/^k\d+$/.test(nyt)) return;
-    P15.teamDialog(r.dataset.team, K.groups[+nyt.slice(1)].matches, 'Tulos joukkueen näkökulmasta. Pelipäivät päivittyvät, kun ne sovitaan.');
+    const r = e.target.closest('tr[data-team]'); if (!r || !K || nyt !== 'karsinta') return;
+    const g = K.groups.find(g => g.rows.some(x => x.team === r.dataset.team)); if (g) P15.teamDialog(r.dataset.team, g.matches, 'Tulos joukkueen näkökulmasta. Pelipäivät päivittyvät, kun ne sovitaan.');
   });
 })();
 </script>
