@@ -10,7 +10,7 @@
     sarjat: '<path d="M5.5 20v-8M10 20V5M14.5 20v-6M19 20V9"/>',
     somekuva: '<path d="M4 8.5h3.2L9 6h6l1.8 2.5H20V19H4z"/><circle cx="12" cy="13.5" r="3.3"/>'
   };
-  var LYHYT = { huuhkajaliiga: 'Huuhkajat' };
+  var LYHYT = { huuhkajaliiga: 'H-liiga' };
   var nav = document.createElement('nav');
   nav.className = 'tabbar';
   nav.setAttribute('aria-label', 'Päävalikko');
