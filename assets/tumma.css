@@ -318,3 +318,37 @@ body.kb-glow .kb-dh:first-of-type{color:var(--gold)}
 /* Veo-nappi yläpalkissa: kultainen kuvake */
 .kb-veo-ic{color:var(--gold) !important;box-shadow:inset 0 0 0 1px rgba(217,198,58,.35)}
 .kb-veo-ic svg path{fill:currentColor}
+/* Yläpalkin Päivitä-nappi */
+button.kb-ic{border:0;cursor:pointer;color:var(--ink);padding:0}
+.kb-ic.pyorii svg{animation:kbspin .8s linear infinite}
+@keyframes kbspin{to{transform:rotate(360deg)}}
+/* Kapea puhelin: alasivuilla (pitkä otsikko) kuvausteksti piiloon, jotta kuvakkeet mahtuvat */
+@media (max-width:440px){.kb-top h1~.kb-sub{display:none}.kb-actions{gap:8px}}
+@media (max-width:370px){.kb-sub{display:none}}
+
+/* Pallot: keltainen rengas kaikissa, tulevissa ja tämän päivän palloissa lisäksi hehku */
+.kb-ring{background:linear-gradient(135deg,#f0dc4e,#b3a32a 55%,#7d711a)}
+.kb-story.past .kb-ring{background:linear-gradient(135deg,#d9c63a,#8a7d12);opacity:.9}
+.kb-story.next .kb-ring,.kb-story.today .kb-ring{background:linear-gradient(135deg,#fff08a,#e8d649 40%,#a99a22);box-shadow:0 0 16px rgba(217,198,58,.45)}
+.kb-story.live .kb-ring{background:#e0262b;box-shadow:0 0 16px rgba(224,38,43,.5)}
+
+/* Alavalikko: liquid glass (läpikuultava lasi, kirkas yläreuna, lasinen kultainen valinta) */
+@media (max-width:760px){
+  .kb .tabbar{border-radius:32px;padding:6px;overflow:hidden;
+    background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 55%,rgba(255,255,255,.08));
+    -webkit-backdrop-filter:blur(26px) saturate(1.9) brightness(1.08);backdrop-filter:blur(26px) saturate(1.9) brightness(1.08);
+    border:1px solid rgba(255,255,255,.2);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),inset 0 0 0 .5px rgba(255,255,255,.06),0 14px 40px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.35)}
+  .kb .tabbar::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:radial-gradient(120% 90% at 20% -20%,rgba(255,255,255,.22),transparent 55%),radial-gradient(80% 70% at 100% 120%,rgba(217,198,58,.12),transparent 60%)}
+  .kb .tabbar a{color:rgba(255,255,255,.72);border-radius:26px;position:relative;z-index:1}
+  .kb .tabbar a[aria-current="page"]{color:#fff2a0;
+    background:linear-gradient(180deg,rgba(217,198,58,.38),rgba(217,198,58,.14));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,240,150,.22),0 4px 16px rgba(217,198,58,.28)}
+  .kb .tabbar a:active{transform:scale(.96)}
+}
+.kb-top{gap:10px}
+@media (max-width:410px){.kb-sub{font-size:.6rem;letter-spacing:.03em;padding-left:8px;margin-left:2px}.kb-brand{gap:7px}}
+/* iPhone: yläosa hieman alemmas, ettei se jää Safarin sumean yläreunan alle */
+.kb-top{padding-top:calc(22px + env(safe-area-inset-top,0px))}
+.kb-tabs{top:env(safe-area-inset-top,0px)}

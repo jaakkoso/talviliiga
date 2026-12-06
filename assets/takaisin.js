@@ -3,6 +3,8 @@
 (function () {
   var app = window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
   if (!app) return;
+  // Uuden ilmeen sivuilla Päivitä on yläpalkissa ja liikkuminen alavalikossa, joten kelluvia nappeja ei tarvita
+  if (document.body && document.body.classList.contains('kb')) return;
   var p = location.pathname;
   var etusivu = /^\/(index\.html)?$/.test(p);
   var historia = history.length > 1 && document.referrer.indexOf(location.origin) === 0;

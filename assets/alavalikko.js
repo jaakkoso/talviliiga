@@ -33,3 +33,9 @@
     });
   }).observe(menu, { childList: true, subtree: true });
 })();
+/* Yläpalkin Päivitä-nappi: lataa sivun ja sen uusimman version (uusi osoite ohittaa puhelimen välimuistin) */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-paivita]'); if (!b) return;
+  b.classList.add('pyorii');
+  location.replace(location.pathname + '?p=' + Date.now() + location.hash);
+});
