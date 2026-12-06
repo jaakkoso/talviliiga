@@ -252,6 +252,30 @@ export function veoOsuma(tallenteet, m, oma = /^SJK/) {
   return ehd.length ? `https://app.veo.co/matches/${ehd[0].r.slug}/` : null;
 }
 
+/* ---------- Vastustajan Veo-kamera (kirjasto config/lahteet.json: veo.vastustajat) ----------
+   Käytetään vain, jos omalta kanavalta ei löydy tallennetta. Oma tallenne korvaa vastustajan linkin myöhemmin.
+   Kirjaston rivi: { "nimet": ["VPS"], "kanavat": [{ "seura": "<seura>", "joukkue": "<joukkue>" }] } */
+const nimiAvain = n => String(n || '').toLowerCase().replace(/^(fc|ff|fk|ac|if)\s+/, '').replace(/[^a-zäöå0-9]/g, '');
+export function vastustajanKanavat(kirjasto, vastustaja) {
+  const v = nimiAvain(vastustaja);
+  if (!v) return [];
+  return (kirjasto || []).filter(x => (x.nimet || []).some(n => nimiAvain(n) && v.startsWith(nimiAvain(n)))).flatMap(x => x.kanavat || []);
+}
+// Vastustajan tallenteista se, jonka otsikossa on SJK ja jonka alku on lähellä ottelun alkua (±75 min)
+export function veoVastustajalta(tallenteet, m) {
+  const mm = (String(m.time || '').match(/(\d{1,2})[.:](\d{2})/) || []).slice(1).map(Number);
+  const aika = mm.length ? mm[0] * 60 + mm[1] : null;
+  const ehd = (tallenteet || []).filter(r => r.privacy === 'public' && r.start && r.slug && /\bSJK\b/i.test(String(r.title || ''))).map(r => ({ r, a: hkiAika(r.start) }))
+    .filter(x => x.a.pvm === m.date && (aika == null || Math.abs(x.a.min - aika) <= 75))
+    .sort((x, y) => Math.abs(x.a.min - (aika ?? x.a.min)) - Math.abs(y.a.min - (aika ?? y.a.min)));
+  return ehd.length ? `https://app.veo.co/matches/${ehd[0].r.slug}/` : null;
+}
+// Kanavan osoitteesta seura ja joukkue: app.veo.co/clubs/<seura>/teams/<joukkue>/ (myös live.veo.co/web-app/…)
+export function veoKanavaOsoitteesta(url) {
+  const m = String(url || '').match(/\/clubs\/([a-z0-9-]+)\/teams\/([a-z0-9-]+)/i);
+  return m ? { seura: m[1], joukkue: m[2] } : null;
+}
+
 /* fudisturnaus.com: oman seuran lohkojen sarjataulukot ja kaikki lohkon ottelut (myös muiden keskinäiset) */
 export function fudisLohkot(t, { seura = /^SJK/, joukkueet } = {}) {
   const omaSeura = new Set((t.clubs || []).filter(c => seura.test(c.name)).map(c => c.id));

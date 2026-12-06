@@ -53,7 +53,7 @@ const P15 = (() => {
       <span class="date">${m.date ? `${WD[d.getDay()]}<b>${d.getDate()}.${d.getMonth() + 1}.</b>` : 'päivä<b>avoin</b>'}</span>
       <span class="tm">${sub ? `<span class="ser">${esc(sub)}</span>` : ''}
         <span class="${isOwn(m.home) ? 'me' : ''}">${nimi(m.home)}</span>
-        <span class="${isOwn(m.away) ? 'me' : ''}">${nimi(m.away)}</span>${m.veo ? '<span class="veo-tag"><b>▶</b> Video</span>' : ''}</span>
+        <span class="${isOwn(m.away) ? 'me' : ''}">${nimi(m.away)}</span>${m.veo ? `<span class="veo-tag"><b>▶</b> Video${m.veoVastustaja ? ' · vastustajan kamera' : ''}</span>` : ''}</span>
       <span class="res">${right}</span></button>`;
   }
 
@@ -97,7 +97,7 @@ const P15 = (() => {
         <span class="t a ${isOwn(m.away) ? 'me' : ''}">${nimi(m.away)}</span>
       </div>
       <div class="mdlg-sub">${[det && det.ht ? 'Puoliaika ' + esc(det.ht) : '', m.note ? esc(m.note) : '', verdict].filter(Boolean).join(' · ')}</div>
-      ${m.veo ? `<a class="veo-big" href="${esc(m.veo)}" target="_blank" rel="noopener"><span>▶</span>Katso ottelu Veosta</a>` : ''}
+      ${m.veo ? `<a class="veo-big" href="${esc(m.veo)}" target="_blank" rel="noopener"><span>▶</span>Katso ottelu Veosta${m.veoVastustaja ? ' (vastustajan kamera)' : ''}</a>` : ''}
       ${goals}
       ${m.pid && (m.score || m.live) ? `<div class="pl-embed"><button type="button" class="btn pl-open" data-pid="${esc(m.pid)}">Maalintekijät ja kokoonpanot (Palloliitto)</button></div>` : ''}
       <div class="btns">${link ? `<a class="btn" href="${link}" target="_blank" rel="noopener">Lähde ↗</a>` : ''}</div>

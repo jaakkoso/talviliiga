@@ -80,6 +80,22 @@ assert.equal(veoOsuma(VR, { date: '2026-09-19', time: '12.10', home: 'FC Lahti',
 assert.equal(veoOsuma(VR, { date: '2026-09-28', time: '12.00', home: 'SJK', away: 'APV' }), null, 'aika liian kaukana');
 console.log('Veo-testi OK');
 
+import { vastustajanKanavat, veoVastustajalta, veoKanavaOsoitteesta } from './jasennys.mjs';
+const KIRJ = [{ nimet: ['VPS'], kanavat: [{ seura: 'vps', joukkue: 'vps-p2015' }, { seura: 'vps', joukkue: 'vps-p2015-2' }] }, { nimet: ['FC Lahti'], kanavat: [{ seura: 'fcl', joukkue: 'p15' }] }];
+assert.equal(vastustajanKanavat(KIRJ, 'VPS J/Musta').length, 2, 'nimen alku riittää');
+assert.equal(vastustajanKanavat(KIRJ, 'Lahti/4')[0].seura, 'fcl', 'FC-etuliite ei haittaa');
+assert.equal(vastustajanKanavat(KIRJ, 'KPV').length, 0, 'tuntematon vastustaja');
+assert.equal(vastustajanKanavat(undefined, 'VPS').length, 0, 'tyhjä kirjasto');
+const VV = [{ slug: 'v1', title: 'VPS P2015 vs SJK', start: '2026-12-05T12:40:00+02:00', privacy: 'public' }, { slug: 'v2', title: 'VPS P2015 vs KPV', start: '2026-12-05T12:40:00+02:00', privacy: 'public' }, { slug: 'v3', title: 'VPS - SJK-j/musta', start: '2026-12-05T15:00:00+02:00', privacy: 'private' }];
+assert.equal(veoVastustajalta(VV, { date: '2026-12-05', time: '12.35', home: 'VPS Raita', away: 'SJK' }), 'https://app.veo.co/matches/v1/');
+assert.equal(veoVastustajalta(VV, { date: '2026-12-05', time: '15.00', home: 'VPS', away: 'SJK' }), null, 'yksityinen tallenne ei kelpaa');
+assert.equal(veoVastustajalta(VV, { date: '2026-12-05', time: '16.30', home: 'VPS', away: 'SJK' }), null, 'aika liian kaukana');
+assert.equal(veoVastustajalta(VV, { date: '2026-12-06', time: '12.35', home: 'VPS', away: 'SJK' }), null, 'eri päivä');
+assert.deepEqual(veoKanavaOsoitteesta('https://app.veo.co/clubs/vps-ry/teams/vps-p2015/recordings/'), { seura: 'vps-ry', joukkue: 'vps-p2015' });
+assert.deepEqual(veoKanavaOsoitteesta('https://live.veo.co/web-app/clubs/a-b/teams/c-d/'), { seura: 'a-b', joukkue: 'c-d' });
+assert.equal(veoKanavaOsoitteesta('https://app.veo.co/matches/x/'), null);
+console.log('Vastustajan Veo -testi OK');
+
 assert.equal(palloliittoOttelut(['MA 2.11.', 'MATCH DETAILS', 'P11 HUUHKAJALIIGA', 'JJK/YJ', "17'"], 2026).length, 0, 'käynnissä olevan ottelun minuutti ei ole joukkue');
 console.log('Live-kortti -testi OK');
 

@@ -4,7 +4,7 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
-import { palloliittoOttelut, taulukko, torneopalNimike, torneopalOttelu, turvallinen, ottelusivu, csv, omaTurnaus, asetusPaiva, fudisTurnaus, fudisLohkot, veoOsuma, kategorianOttelut, vpsTurnaus } from './jasennys.mjs';
+import { palloliittoOttelut, taulukko, torneopalNimike, torneopalOttelu, turvallinen, ottelusivu, csv, omaTurnaus, asetusPaiva, fudisTurnaus, fudisLohkot, veoOsuma, vastustajanKanavat, veoVastustajalta, kategorianOttelut, vpsTurnaus } from './jasennys.mjs';
 
 const JUURI = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const lue = p => JSON.parse(fs.readFileSync(path.join(JUURI, p), 'utf8'));
@@ -485,29 +485,33 @@ async function paivitaLive() {
 
   // Veo-linkki: etsitään 5 min ennen alkua – 15 min alun jälkeen (lähetys tai tallenne kanavalla). Myöhemmin ilmestyvät tallenteet liittää 15 min välein ajettava GitHub-tarkistus.
   if (cfg.veo) {
-    const etsittavat = d.events.flatMap(e => e.matches).filter(m => m.date === nyt.pvm && !m.veo && minuutit(m.time) != null && nyt.min >= minuutit(m.time) - 5 && nyt.min <= minuutit(m.time) + 15);
+    const etsittavat = d.events.flatMap(e => e.matches).filter(m => m.date === nyt.pvm && (!m.veo || m.veoVastustaja) && minuutit(m.time) != null && nyt.min >= minuutit(m.time) - 5 && nyt.min <= minuutit(m.time) + 15);
     if (etsittavat.length) {
       diag.veo = { etsitaan: etsittavat.map(m => `${m.time} ${m.home}–${m.away}`) };
       try {
         const r = await fetch(`https://app.veo.co/api/app/clubs/${cfg.veo.seura}/recordings/?team=${cfg.veo.joukkue}`, { headers: { accept: 'application/json' } });
         const lista = r.ok ? await r.json() : [];
-        for (const m of etsittavat) { const u = veoOsuma(lista, m); if (u) m.veo = u; }
+        for (const m of etsittavat) { const u = veoOsuma(lista, m); if (u) { m.veo = u; delete m.veoVastustaja; } }
       } catch (e) { diag.veo.virhe = e.message; }
       // Kanavan julkinen sivu: live-lähetykset näkyvät siellä ennen kuin tallenne on listalla
-      if (etsittavat.some(m => !m.veo) && cfg.veo.kanava) {
+      if (etsittavat.some(m => !m.veo || m.veoVastustaja) && cfg.veo.kanava) {
         try {
           await sivu.goto(cfg.veo.kanava, { waitUntil: 'domcontentloaded' }); await sivu.waitForTimeout(5000);
           const linkit = await sivu.evaluate(() => [...document.querySelectorAll('a[href]')].map(a => ({ href: a.href, t: a.innerText.replace(/\s+/g, ' ').trim().slice(0, 120) })).filter(x => /\/matches\/|\/live\/|stream/i.test(x.href)));
           diag.veo.kanava = { url: sivu.url(), linkit: linkit.slice(0, 15) };
           const y4 = n => String(n || '').toLowerCase().replace(/^(fc|ff|fk|ac|if)\s+/, '').replace(/[^a-zäöå0-9]/g, '').slice(0, 4);
-          for (const m of etsittavat.filter(m => !m.veo)) {
+          for (const m of etsittavat.filter(m => !m.veo || m.veoVastustaja)) {
             const vast = /^SJK/.test(m.home) ? m.away : m.home;
             const l = linkit.find(x => y4((x.t.split(/\bvs\.?\s*/i)[1] || '')) === y4(vast) && (x.href.includes(m.date.replace(/-/g, '')) || /live/i.test(x.t + x.href)));
-            if (l) m.veo = l.href;
+            if (l) { m.veo = l.href; delete m.veoVastustaja; }
           }
         } catch (e) { diag.veo.kanavaVirhe = e.message; }
       }
-      diag.veo.loydetty = etsittavat.filter(m => m.veo).map(m => m.veo);
+      // Ei omaa kameraa: vastustajan julkiselta kanavalta (kirjasto veo.vastustajat)
+      for (const m of etsittavat.filter(m => !m.veo)) {
+        try { const u = await veoVastustajan(m); if (u) { m.veo = u; m.veoVastustaja = true; } } catch (e) { diag.veo.vastustajaVirhe = e.message; }
+      }
+      diag.veo.loydetty = etsittavat.filter(m => m.veo).map(m => m.veo + (m.veoVastustaja ? ' (vastustaja)' : ''));
     }
   }
   d.updated = tanaan;
@@ -520,6 +524,20 @@ async function paivitaLive() {
   tila.live = diag;
   try { fs.writeFileSync('/tmp/p2015-live-seuraava', String(seuraava)); fs.writeFileSync('/tmp/p2015-live-julkaise', julkaise ? '1' : '0'); } catch { }
   return jatkuu;
+}
+
+/* Vastustajan Veo-kanavat: julkinen tallennelista kanavaa kohden, haetaan kerran ajossa */
+const veoListat = new Map();
+function veoLista(seura, joukkue) {
+  const k = seura + '/' + joukkue;
+  if (!veoListat.has(k)) veoListat.set(k, fetch(`https://app.veo.co/api/app/clubs/${seura}/recordings/?team=${joukkue}`, { headers: { accept: 'application/json' } })
+    .then(r => r.ok ? r.json() : []).catch(() => []));
+  return veoListat.get(k);
+}
+async function veoVastustajan(m) {
+  const vast = /^SJK/.test(m.home) ? m.away : m.home;
+  for (const k of vastustajanKanavat(cfg.veo?.vastustajat, vast)) { const u = veoVastustajalta(await veoLista(k.seura, k.joukkue), m); if (u) return u; }
+  return null;
 }
 
 /* Veo-tallenteiden linkit otteluihin (julkinen lista, ei kirjautumista). Kotikone päivittää sarjat ja Huuhkajaliigan, GitHub turnaukset. */
@@ -536,7 +554,13 @@ async function paivitaVeo(tiedostot, vainTuoreet = false) {
     const d = lue(p);
     const ottelut = p.startsWith('piirisarja') ? d.teams.flatMap(t => t.matches) : p.startsWith('eerikkila') ? d.events.flatMap(e => e.matches) : d.events.flatMap(e => e.teams.flatMap(t => t.matches));
     const raja = new Date(Date.now() - 5 * 864e5).toISOString().slice(0, 10);
-    for (const m of ottelut) { if (m.veo || (vainTuoreet && (m.date < raja || m.date > tanaan))) continue; const u = veoOsuma(lista, m); if (u) { m.veo = u; tila.veo.liitetty++; } }
+    for (const m of ottelut) {
+      // Käsin lisätty tai oma linkki säilyy; vastustajan linkki korvautuu omalla, kun se ilmestyy
+      if ((m.veo && !m.veoVastustaja) || (vainTuoreet && (m.date < raja || m.date > tanaan))) continue;
+      const u = veoOsuma(lista, m);
+      if (u) { m.veo = u; delete m.veoVastustaja; tila.veo.liitetty++; }
+      else if (!m.veo && m.date && m.date <= tanaan && cfg.veo.vastustajat?.length) { const v = await veoVastustajan(m); if (v) { m.veo = v; m.veoVastustaja = true; tila.veo.vastustajalta = (tila.veo.vastustajalta || 0) + 1; } }
+    }
     kirjoita(p, d);
   }
 }
