@@ -62,7 +62,9 @@
         <span class="kb-board-foot"><span><b>${E(ser[0])}</b>${E([ser.slice(1).join(' · '), venue].filter(Boolean).join(' · ')) ? ' · ' + E([ser.slice(1).join(' · '), venue].filter(Boolean).join(' · ')) : ''}</span><span class="kb-chev" aria-hidden="true">›</span></span>
       </a>`;
   }
-  hero(); if (heroX && !heroX.m.score) setInterval(hero, 30000);
+  hero(); if (heroX && (!heroX.m.score || heroX.m.live)) setInterval(hero, 30000);
+  // Live- tai pelattu peli: nostokortti avaa ottelun tiedot (maalit minuutteineen pelinumeroina), tuleva peli avaa sarjan sivun
+  $('hero').addEventListener('click', e => { if (!heroX || !(heroX.m.live || heroX.m.score) || !P15.showMatch) return; e.preventDefault(); P15.showMatch(heroX.m, { own: heroX.own }); });
 
   const TYYPPI = { sarja: 'sarja', turnaus: 'turnaus', liiga: 'Huuhkajaliiga' };
   const ball = s => { const d = P15.parseDate(s.d);

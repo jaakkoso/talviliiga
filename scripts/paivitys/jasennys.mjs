@@ -82,7 +82,8 @@ export function ottelusivu(txt) {
   const out = { time: null, venue: null, ht: null, goals: [], tupla: false };
   const hdr = L.findIndex(l => /^\d{1,2}:\d{2} \|/.test(l));
   if (hdr >= 0) { const m = L[hdr].match(/^(\d{1,2}):(\d{2})/); out.time = `${m[1]}.${m[2]}`; out.venue = (L[hdr + 1] || '').split(',')[0].trim() || null; }
-  const i = L.findIndex(l => /^(PÄÄTTYNYT|ENDED|FINISHED|FULL TIME)$/i.test(l));
+  // Päättynyt tai käynnissä oleva ottelu (live-sivulla tilarivi on esim. "2. PUOLIAIKA"; kotijoukkueen jälkeen tulee pelikello)
+  const i = L.findIndex(l => /^(PÄÄTTYNYT|ENDED|FINISHED|FULL TIME|\d\. PUOLIAIKA|PUOLIAIKA|TAUKO|HALF TIME|\d(ST|ND) HALF)$/i.test(l));
   if (i < 0) return out;
   let j = i + 2; const hg = [];
   while (j < L.length && !/^\d+ – \d+$/.test(L[j])) hg.push(L[j++]);
@@ -91,7 +92,7 @@ export function ottelusivu(txt) {
   if (/^\(\d+–\d+\)$/.test(L[j] || '')) { out.ht = L[j].replace(/[()]/g, ''); j++; }
   j++;
   const ag = [];
-  while (j < L.length && !/^(KOKOONPANOT|LINEUPS)/i.test(L[j])) ag.push(L[j++]);
+  while (j < L.length && !/(KOKOONPANOT|LINEUPS)/i.test(L[j])) ag.push(L[j++]);
   const sec = L.indexOf('1 PUOLIAIKA'), so = L.lastIndexOf('SHOTOFFTARGET');
   const kokoonpano = (a, b) => L.slice(a, b).filter(l => /^#\d+ /.test(l)).map(l => { const m = l.match(/^#(\d+) (.+)$/); return { no: +m[1], name: m[2] }; });
   const hl = kokoonpano(j, sec > 0 ? sec : j + 40), al = so > 0 ? kokoonpano(so + 1, so + 40) : [];

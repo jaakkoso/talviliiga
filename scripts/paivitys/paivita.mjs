@@ -439,7 +439,13 @@ async function liveOttelu(m, nyt, diag) {
       // Pelikello: sivu laskee minuutin itse tästä (ei tarvitse julkaista joka minuutti)
       m.liveClock = mm ? { s: +mm[1] * 60 + +mm[2], at: Date.now(), on: j.live_timer_on === '1', max: (+j.period_min || 0) * 60 || undefined } : undefined;
     }
-  return JSON.stringify([m.score, m.live && 1]) !== JSON.stringify([JSON.parse(ennen)[0], JSON.parse(ennen)[1] && 1]);
+  // Maalit minuutteineen ja pelinumeroina (nimiä ei tallenneta) sekä puoliaikatulos ottelun ikkunaan
+  const maalitEnnen = JSON.stringify((m.d && m.d.goals) || []);
+  try {
+    const o = ottelusivu(L.join('\n'));
+    if (!o.tupla && o.goals.length) m.d = { ...(m.d || {}), goals: o.goals, ...(o.ht ? { ht: o.ht } : {}) };
+  } catch { }
+  return JSON.stringify([m.score, m.live && 1]) !== JSON.stringify([JSON.parse(ennen)[0], JSON.parse(ennen)[1] && 1]) || JSON.stringify((m.d && m.d.goals) || []) !== maalitEnnen;
 }
 
 async function paivitaLive() {

@@ -174,5 +174,7 @@ const P15 = (() => {
     </div>`;
   }
   async function load(url) { const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); return r.json(); }
-  return { teamDialog, nimi, vLogo, liveText, esc, results, summary, summaryHTML, matchHTML, listHTML, tableHTML, store, load, isOwn, parseDate, openDialog };
+  // Ottelun ikkuna mistä tahansa (esim. etusivun nostokortti): rekisteröi ottelu ja avaa
+  function showMatch(m, opt = {}) { openMatch(REG.push({ m, opt }) - 1); }
+  return { showMatch, teamDialog, nimi, vLogo, liveText, esc, results, summary, summaryHTML, matchHTML, listHTML, tableHTML, store, load, isOwn, parseDate, openDialog };
 })();
