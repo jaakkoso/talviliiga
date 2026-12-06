@@ -1604,9 +1604,21 @@
       "time": "13.00",
       "home": "SJK-j/musta",
       "away": "WFA 2016 YJ3",
-      "score": null,
+      "score": [
+       [
+        0,
+        4
+       ]
+      ],
       "d": {
        "venue": "Wallsport-Areena TN A"
+      },
+      "pid": "4416481",
+      "live": "11.59",
+      "liveClock": {
+       "s": 2966,
+       "at": 1796558377284,
+       "on": true
       }
      },
      {
