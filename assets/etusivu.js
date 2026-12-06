@@ -40,6 +40,8 @@
   const last = [...played].sort((a, b) => byTime(b, a))[0];
   const heroX = live[0] || future[0] || last;
   const tunnus = TK.tunnus, lyh = TK.lyh;
+  // Pitkä nimi (esim. WFA 2016 YJ3) pienemmällä ja enintään kahdelle riville
+  const bn = n => { const t = lyh(n); return `<b${t.length > 10 ? ' class="pitka"' : ''}>${E(t)}</b>`; };
   function hero() {
     if (!heroX) { $('hero').hidden = true; return; }
     const m = heroX.m, isLive = !!m.live, isNext = !isLive && !m.score;
@@ -56,7 +58,7 @@
     const ser = String(m.series || '').split(' · ');
     $('hero').innerHTML = `<a class="kb-board" href="${page(heroX)}">
         <span class="kb-board-top">${tag}<span>${when}</span></span>
-        <span class="kb-board-row"><span class="kb-bt">${tunnus(m.home)}<b>${E(lyh(m.home))}</b></span><span class="kb-bmid">${mid}</span><span class="kb-bt">${tunnus(m.away)}<b>${E(lyh(m.away))}</b></span></span>
+        <span class="kb-board-row"><span class="kb-bt">${tunnus(m.home)}${bn(m.home)}</span><span class="kb-bmid">${mid}</span><span class="kb-bt">${tunnus(m.away)}${bn(m.away)}</span></span>
         <span class="kb-board-foot"><span><b>${E(ser[0])}</b>${E([ser.slice(1).join(' · '), venue].filter(Boolean).join(' · ')) ? ' · ' + E([ser.slice(1).join(' · '), venue].filter(Boolean).join(' · ')) : ''}</span><span class="kb-chev" aria-hidden="true">›</span></span>
       </a>`;
   }

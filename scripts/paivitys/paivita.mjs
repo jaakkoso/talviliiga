@@ -140,7 +140,11 @@ async function paivitaKarsinta(d) {
     }
     // Aiemmin tunnetut säilyvät, jos haku palautti vähemmän (esim. sivu ei latautunut); kellonaika muistetaan
     // (joukkueen nimi voi muuttua, esim. KuRy/-16 → KuRy: vanhaa paria ei pidetä, jos se ei ole enää lohkossa)
-    for (const v of ennen.matches || []) { if (!jj.has(v.home) || !jj.has(v.away)) continue; const u = uudet.get(pari(v)); if (!u) uudet.set(pari(v), v); else if (!u.time && v.time && u.date === v.date) u.time = v.time; }
+    for (const v of ennen.matches || []) { if (!jj.has(v.home) || !jj.has(v.away)) continue; const u = uudet.get(pari(v)); if (!u) { uudet.set(pari(v), v); continue; }
+      if (!u.time && v.time && u.date === v.date) u.time = v.time;
+      if (v.pid && !u.pid) u.pid = v.pid; if (v.veo && !u.veo) u.veo = v.veo;
+      // Live-silmukan tilanne säilyy, kunnes tulossivulla on lopputulos
+      if (v.live && !u.score) { u.score = v.score; u.live = v.live; if (v.liveClock) u.liveClock = v.liveClock; } }
     const matches = [...uudet.values()].sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999') || (a.time || '99').localeCompare(b.time || '99'));
     groups.push({ name: l.nimi, team: l.joukkue, url, rows, matches });
     tila.piirisarjat[`Karsinta ${l.nimi}`] = { ottelut: matches.length, pelatut: matches.filter(m => m.score).length, taulukko: rows.length };
@@ -403,6 +407,38 @@ async function ottelukortit(id) {
   }
   return kortit;
 }
+/* Yhden ottelun livetilanne Palloliiton ottelusivulta (tulos, käynnissä/päättynyt, pelikello). Palauttaa true, jos tulos tai tila muuttui. */
+async function liveOttelu(m, nyt, diag) {
+    viimeisinOttelu = null;
+    const L = (await palloliittoTeksti(`https://tulospalvelu.palloliitto.fi/match/${m.pid}/shotmap`, m.away)).map(x => x.trim()).filter(Boolean);
+    for (let i = 0; i < 10 && !viimeisinOttelu; i++) await sivu.waitForTimeout(300);
+    const j = (viimeisinOttelu && viimeisinOttelu.match) || {};
+    const loppu = L.findIndex(x => /KOKOONPANOT|LINEUPS|^1 PUOLIAIKA$/i.test(x));
+    const yla = L.slice(0, loppu > 0 ? loppu : 40);
+    // Yläosan otsikko: koti, kello, pelien tulokset ("–" = peli ei vielä alkanut), vieras. Tuplapelissä kaksi tulosta.
+    const iH = yla.indexOf(m.home), iA = iH >= 0 ? yla.indexOf(m.away, iH + 1) : -1;
+    const otsake = iH >= 0 && iA > iH ? yla.slice(iH + 1, iA) : yla;
+    const tulokset = otsake.filter(x => /^\d+\s*[–-]\s*\d+$/.test(x)).map(x => x.split(/\s*[–-]\s*/).map(Number)).slice(0, 2);
+    const ohi = /^(played|finished|ended|final)/i.test(j.status || '') || yla.some(x => /^(PÄÄTTYNYT|ENDED|FINISHED|FULL TIME)$/i.test(x));
+    const alkanut = ohi || tulokset.length > 0 || /live|playing|started|ongoing|progress/i.test(j.status || '') || !!j.p1_start_time;
+    diag[m.pid] = { klo: nyt.klo, status: j.status || null, fs: [j.fs_A ?? null, j.fs_B ?? null], tulokset, ohi, alkanut,
+      kentat: Object.fromEntries(Object.entries(j).filter(([k, v]) => typeof v !== 'object' && v !== '' && /status|fs_|ps_|p\d_|minute|period|live|winner|elapsed/i.test(k))), yla: yla.slice(0, 30) };
+    const ennen = JSON.stringify([m.score, m.live]);
+    if (ohi && tulokset.length) { m.score = tulokset; delete m.live; delete m.liveInfo; delete m.liveClock; }
+    else if (alkanut) {
+      // Pelin aikana näytetään vain alkaneet pelit (tuplapelin 1. pelin aikana sivulla näkyy jo 0–0 toiselle pelille)
+      const alkaneet = Math.max(1, +j.live_period || 1);
+      m.score = tulokset.length ? tulokset.slice(0, alkaneet) : [[+j.fs_A || 0, +j.fs_B || 0]]; m.live = nyt.klo;
+      // Tuplapelissä jakso = peli (2 × 20 min). Näytetään meneillään oleva peli ja minuutti, kun kello käy.
+      // Pelikello sivun otsikosta (sivu laskee sen itse aloitushetkestä); taustadatan live_time on viimeisimmän tapahtuman aika
+      const jakso = +j.live_period || 0, mm = /^(\d+):(\d{2})$/.exec(otsake.find(x => /^\d{1,3}:\d{2}$/.test(x)) || j.live_time_mmss || '');
+      m.liveInfo = jakso ? (+j.period_count === 2 && +j.period_min <= 25 ? `${jakso}. peli` : `${jakso}. jakso`) : undefined;
+      // Pelikello: sivu laskee minuutin itse tästä (ei tarvitse julkaista joka minuutti)
+      m.liveClock = mm ? { s: +mm[1] * 60 + +mm[2], at: Date.now(), on: j.live_timer_on === '1', max: (+j.period_min || 0) * 60 || undefined } : undefined;
+    }
+  return JSON.stringify([m.score, m.live && 1]) !== JSON.stringify([JSON.parse(ennen)[0], JSON.parse(ennen)[1] && 1]);
+}
+
 async function paivitaLive() {
   const d = lue('eerikkila/data.json'), nyt = helsinki(), diag = {};
   let jatkuu = false, seuraava = 60; // minuutteja seuraavaan hakuun (silmukka nukkuu tämän ajan)
@@ -429,41 +465,35 @@ async function paivitaLive() {
     if (aktiiviset.length) seuraava = 1; else if (tulevat.length) seuraava = Math.min(seuraava, Math.max(2, Math.min(...tulevat)));
     jatkuu = jatkuu || aktiiviset.length > 0 || tulevat.length > 0;
     let muuttui = false;
-    for (const m of aktiiviset.filter(m => m.pid)) {
-      viimeisinOttelu = null;
-      const L = (await palloliittoTeksti(`https://tulospalvelu.palloliitto.fi/match/${m.pid}/shotmap`, m.away)).map(x => x.trim()).filter(Boolean);
-      for (let i = 0; i < 10 && !viimeisinOttelu; i++) await sivu.waitForTimeout(300);
-      const j = (viimeisinOttelu && viimeisinOttelu.match) || {};
-      const loppu = L.findIndex(x => /KOKOONPANOT|LINEUPS|^1 PUOLIAIKA$/i.test(x));
-      const yla = L.slice(0, loppu > 0 ? loppu : 40);
-      // Yläosan otsikko: koti, kello, pelien tulokset ("–" = peli ei vielä alkanut), vieras. Tuplapelissä kaksi tulosta.
-      const iH = yla.indexOf(m.home), iA = iH >= 0 ? yla.indexOf(m.away, iH + 1) : -1;
-      const otsake = iH >= 0 && iA > iH ? yla.slice(iH + 1, iA) : yla;
-      const tulokset = otsake.filter(x => /^\d+\s*[–-]\s*\d+$/.test(x)).map(x => x.split(/\s*[–-]\s*/).map(Number)).slice(0, 2);
-      const ohi = /^(played|finished|ended|final)/i.test(j.status || '') || yla.some(x => /^(PÄÄTTYNYT|ENDED|FINISHED|FULL TIME)$/i.test(x));
-      const alkanut = ohi || tulokset.length > 0 || /live|playing|started|ongoing|progress/i.test(j.status || '') || !!j.p1_start_time;
-      diag[m.pid] = { klo: nyt.klo, status: j.status || null, fs: [j.fs_A ?? null, j.fs_B ?? null], tulokset, ohi, alkanut,
-        kentat: Object.fromEntries(Object.entries(j).filter(([k, v]) => typeof v !== 'object' && v !== '' && /status|fs_|ps_|p\d_|minute|period|live|winner|elapsed/i.test(k))), yla: yla.slice(0, 30) };
-      const ennen = JSON.stringify([m.score, m.live]);
-      if (ohi && tulokset.length) { m.score = tulokset; delete m.live; delete m.liveInfo; delete m.liveClock; }
-      else if (alkanut) {
-        // Pelin aikana näytetään vain alkaneet pelit (tuplapelin 1. pelin aikana sivulla näkyy jo 0–0 toiselle pelille)
-        const alkaneet = Math.max(1, +j.live_period || 1);
-        m.score = tulokset.length ? tulokset.slice(0, alkaneet) : [[+j.fs_A || 0, +j.fs_B || 0]]; m.live = nyt.klo;
-        // Tuplapelissä jakso = peli (2 × 20 min). Näytetään meneillään oleva peli ja minuutti, kun kello käy.
-        // Pelikello sivun otsikosta (sivu laskee sen itse aloitushetkestä); taustadatan live_time on viimeisimmän tapahtuman aika
-        const jakso = +j.live_period || 0, mm = /^(\d+):(\d{2})$/.exec(otsake.find(x => /^\d{1,3}:\d{2}$/.test(x)) || j.live_time_mmss || '');
-        m.liveInfo = jakso ? (+j.period_count === 2 && +j.period_min <= 25 ? `${jakso}. peli` : `${jakso}. jakso`) : undefined;
-        // Pelikello: sivu laskee minuutin itse tästä (ei tarvitse julkaista joka minuutti)
-        m.liveClock = mm ? { s: +mm[1] * 60 + +mm[2], at: Date.now(), on: j.live_timer_on === '1', max: (+j.period_min || 0) * 60 || undefined } : undefined;
-      }
-      if (JSON.stringify([m.score, m.live && 1]) !== JSON.stringify([JSON.parse(ennen)[0], JSON.parse(ennen)[1] && 1])) muuttui = true;
-    }
+    for (const m of aktiiviset.filter(m => m.pid)) if (await liveOttelu(m, nyt, diag)) muuttui = true;
     // Sarjataulukko: päivitetään pelien aikana ja kun tulos muuttui
     // Sarjataulukko ja lohkon muut ottelut: tulosmuutoksen jälkeen ja muuten 15 min välein päiväsaikaan
     let edellinen = 0; try { edellinen = fs.statSync('/tmp/p2015-lohko-haettu').mtimeMs; } catch { }
     if (muuttui || Date.now() - edellinen > 14 * 60000) { if (await paivitaLohko(h, ev)) try { fs.writeFileSync('/tmp/p2015-lohko-haettu', nyt.klo); } catch { } }
     if (nyt.min >= 8 * 60 && nyt.min < 22 * 60) { seuraava = Math.min(seuraava, 15); jatkuu = true; }
+  }
+  // Karsinta: oman joukkueen ottelut livenä Palloliiton ottelusivulta pelipäivänä (tulos, kello), julkaisu piirisarja/data.json
+  let piiriMuuttui = false;
+  if (cfg.karsinta) {
+    try {
+      const pd = lue('piirisarja/data.json'), ennenP = JSON.stringify(pd.karsinta);
+      for (const g of (pd.karsinta && pd.karsinta.groups) || []) {
+        const lohko = cfg.karsinta.lohkot.find(l => l.nimi === g.name) || {};
+        const valmis = m => m.score && !m.live;
+        const ikkuna = m => nyt.min >= minuutit(m.time) - 5 && nyt.min <= minuutit(m.time) + 120;
+        const omat = g.matches.filter(m => m.date === nyt.pvm && minuutit(m.time) != null && (m.home === g.team || m.away === g.team));
+        const akt = omat.filter(m => !valmis(m) && ikkuna(m));
+        const tulevat = omat.filter(m => !valmis(m) && nyt.min < minuutit(m.time) - 5).map(m => minuutit(m.time) - 5 - nyt.min);
+        if (akt.some(m => !m.pid) && lohko.joukkueId) {
+          const kortit = await ottelukortit(lohko.joukkueId);
+          for (const m of akt.filter(m => !m.pid)) { const k = kortit.find(k => k.id && k.L.includes(m.home) && k.L.includes(m.away)); if (k) m.pid = k.id; }
+        }
+        if (akt.length) seuraava = 1; else if (tulevat.length) seuraava = Math.min(seuraava, Math.max(2, Math.min(...tulevat)));
+        jatkuu = jatkuu || akt.length > 0 || tulevat.length > 0;
+        for (const m of akt.filter(m => m.pid)) if (await liveOttelu(m, nyt, diag)) piiriMuuttui = true;
+      }
+      if (JSON.stringify(pd.karsinta) !== ennenP) { pd.updated = tanaan; kirjoita('piirisarja/data.json', pd); }
+    } catch (e) { varoita(`Karsinnan live: ${e.message}`); }
   }
   // Turnaukset (fudisturnaus) pelipäivänä: tulokset ja taulukot minuutin välein otteluiden aikana
   let turnausMuuttui = false;
@@ -519,7 +549,7 @@ async function paivitaLive() {
   const ilmanKelloa = o => JSON.stringify(o, (k, v) => k === 'updated' ? undefined : k === 'live' && typeof v === 'string' ? true : k === 'liveClock' && v ? { on: v.on, alku: Math.round((v.at / 1000 - v.s) / 120) } : v);
   let vanha = null; try { vanha = lue('eerikkila/data.json'); } catch { }
   let julkaistu = 0; try { julkaistu = fs.statSync('/tmp/p2015-live-julkaistu').mtimeMs; } catch { }
-  const julkaise = turnausMuuttui || !vanha || ilmanKelloa(vanha) !== ilmanKelloa(d) || Date.now() - julkaistu > 2 * 60000;
+  const julkaise = turnausMuuttui || piiriMuuttui || !vanha || ilmanKelloa(vanha) !== ilmanKelloa(d) || Date.now() - julkaistu > 2 * 60000;
   kirjoita('eerikkila/data.json', d);
   tila.live = diag;
   try { fs.writeFileSync('/tmp/p2015-live-seuraava', String(seuraava)); fs.writeFileSync('/tmp/p2015-live-julkaise', julkaise ? '1' : '0'); } catch { }

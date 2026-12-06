@@ -151,12 +151,14 @@
    {
     "nimi": "Lohko C2",
     "ryhma": 2,
-    "joukkue": "SJK-j/kulta"
+    "joukkue": "SJK-j/kulta",
+    "joukkueId": "35138119"
    },
    {
     "nimi": "Lohko C3",
     "ryhma": 3,
-    "joukkue": "SJK-j/musta"
+    "joukkue": "SJK-j/musta",
+    "joukkueId": "35138118"
    }
   ]
  }
