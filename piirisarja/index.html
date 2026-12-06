@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="../assets/uusi-ilme.css?v=4">
 <link rel="stylesheet" href="../assets/tumma.css?v=6">
 </head>
-<body class="kb">
+<body class="kb kb-glow">
 <header class="kb-top">
   <a class="kb-brand" href="../" aria-label="Etusivulle"><img src="../assets/logo-180.png" alt="" width="34" height="34"><h1>Sarjat</h1><small class="kb-sub">SJK P2015<br>tulospalvelu</small></a>
   <div class="kb-actions"><a class="kb-ic kb-veo-ic" href="https://app.veo.co/clubs/sjk-juniorit-ry-2/teams/sjk-p2015/recordings/" target="_blank" rel="noopener" aria-label="Joukkueen Veo-videot (avautuu uuteen välilehteen)" title="Veo-videot"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></a><a class="kb-ic" href="../ohje/" aria-label="Lisää kotinäytölle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M6 11v8h12v-8"/></svg></a><button type="button" class="kb-ic" data-paivita aria-label="Päivitä sivu" title="Päivitä"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button></div>
@@ -60,6 +60,9 @@
     return `${a.getDate()}.${a.getMonth() + 1}.${a.getFullYear() !== l.getFullYear() ? a.getFullYear() : ''}–${l.getDate()}.${l.getMonth() + 1}.${l.getFullYear()}`; };
   const omaSija = (r, team) => { for (const x of r.taulukot) { const p = pos(x.rows, team); if (p) return p; } return ''; };
 
+  // Ensimmäinen kortti nostetaan isoksi kultaiseksi kortiksi (kuten Turnaukset ja H-liiga); pelatussa tagina Viimeisin
+  const feat = h => { h = h.replace('<a class="kb-ev', '<a class="kb-ev feat'); const a = h.indexOf('kb-ev feat'), e = h.indexOf('</a>', a);
+    return /kb-evtag/.test(h.slice(a, e)) ? h : h.slice(0, a) + h.slice(a, e).replace('<span class="kb-evm">', '<span class="kb-evm"><span class="kb-evtag">Viimeisin</span>') + h.slice(e); };
   function lista() {
     let html = '';
     if (K) {
@@ -71,7 +74,7 @@
     }
     html += `<h3 class="kb-dh">Kausi ${E(data.season)}</h3><div class="kb-evlist">` + SARJAT.map(r => TK.evCard({ href: '#' + r.id, d1: 'Kausi', d2: (r.loppu || '').slice(0, 4) || data.season,
       name: r.nimi, sub: jakso(r), chips: [...r.joukkueet].map(t => `<span class="kb-pill">${E(TK.lyh(t))}${omaSija(r, t) ? ' · ' + omaSija(r, t) : ''}</span>`) })).join('') + '</div>';
-    view.innerHTML = html + '<p class="kb-note">Avaa sarja, niin näet sarjataulukot ja ottelut.</p>';
+    view.innerHTML = feat(html) + '<p class="kb-note">Avaa sarja, niin näet sarjataulukot ja ottelut.</p>';
   }
   const tcap = (team, extra) => `<p class="kb-tcap">${TK.tunnus(team)}<span>${E(TK.lyh(team))}</span>${extra ? `<small>${E(extra)}</small>` : ''}</p>`;
   const withCap = (html, team, extra) => html.replace('<div class="tbl-head">', tcap(team, extra) + '<div class="tbl-head">');
