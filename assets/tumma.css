@@ -352,3 +352,6 @@ button.kb-ic{border:0;cursor:pointer;color:var(--ink);padding:0}
 /* iPhone: yläosa hieman alemmas, ettei se jää Safarin sumean yläreunan alle */
 .kb-top{padding-top:calc(22px + env(safe-area-inset-top,0px))}
 .kb-tabs{top:env(safe-area-inset-top,0px)}
+/* Etusivun välilehdet: otsikon yläpuolelle jää tilaa tarttuvan välilehtirivin alle, pehmeä vieritys */
+.kb-sec,.kb-first{scroll-margin-top:calc(84px + env(safe-area-inset-top,0px))}
+@media (prefers-reduced-motion:no-preference){html:has(body.kb){scroll-behavior:smooth}}
