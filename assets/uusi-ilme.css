@@ -1,0 +1,168 @@
+/* Uusi ilme, vaihe 1: vaalea urheilusovellustyyli (mallina NBA-sovelluksen Games-näkymä, SJK:n värein).
+   Ladataan site.css:n jälkeen. Muuttaa vain värit, pinnat, otsikot ja välilehdet; rakenne ja JS ennallaan. */
+:root{
+  --bg:#f2f2f5; --surface:#ffffff; --surface2:#f4f4f6; --ink:#111111; --muted:#6e6e73; --line:#e3e3e8;
+  --gold:#d9c63a; --gold-deep:#bdb03a; --head:#111111; --head-ink:#ffffff;
+  --win:#16803c; --win-bg:#e3f4e9; --draw:#7a6a12; --draw-bg:#f5f0d6; --loss:#c0261d; --loss-bg:#fbe5e3;
+  --body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Figtree",system-ui,sans-serif;
+  --glass:#fff; --glass-strong:#fff; --glass-edge:transparent;
+  --glass-shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
+  --r:16px;
+}
+body{background:var(--bg)}
+
+/* Yläpalkki: joukkueen värinen otsikkopalkki, nimi vasemmalla, logo oikealla */
+.top{background:var(--head)}
+.top-in{flex-direction:row-reverse;justify-content:space-between;padding-block:18px 18px}
+.top h1{font-size:2.1rem;letter-spacing:.005em}
+.eyebrow{color:var(--gold)}
+
+/* Ylävalikko: valkoinen, tekstivälilehdet ja kultainen alleviivaus */
+.menu{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:0;border-bottom:1px solid var(--line)}
+.menu a{color:var(--muted);font-weight:600}
+.menu a:hover{color:var(--ink)}
+.menu a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--gold)}
+
+/* Otsikot: isot kapeat versaalit */
+h2{font-size:1.65rem;letter-spacing:0}
+
+/* Kortit ja pinnat: valkoiset, pyöreät, kevyt varjo, ei reunaa */
+.card,.match,.summary,.tbl,.kpi,.chart,.eteam,.kv-step,.fact{background:var(--surface);border:0;box-shadow:var(--glass-shadow);-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:var(--r)}
+a.card:hover{border:0;box-shadow:0 2px 4px rgba(0,0,0,.06),0 10px 24px rgba(0,0,0,.08)}
+.card .k{color:var(--muted)}
+.card.next{background:var(--head);color:#fff;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.card.next .d{color:#c8c8cc}
+.badge{background:var(--gold);color:var(--ink)}
+.eteam .match{background:transparent;border-top:1px solid var(--line);box-shadow:none}
+
+/* Ottelurivit: tulos isona ja mustana */
+.match{padding:12px 14px}
+.match .sc{font-size:1.7rem;color:var(--ink)}
+.match .ser{color:var(--muted)}
+button.match:hover,button.fact:hover{transform:none;box-shadow:0 2px 4px rgba(0,0,0,.06),0 10px 24px rgba(0,0,0,.08)}
+.eteam button.match:hover{box-shadow:none;background:var(--surface2)}
+
+/* Välilehdet: harmaa segmenttivalitsin, valittu valkoinen */
+.tabs{display:flex;width:max-content;max-width:100%;gap:2px;padding:3px;background:#e6e6eb;border-radius:12px}
+.tabs button,.tabs button:hover{background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--ink);border-radius:9px;padding:7px 16px;font-weight:600;transform:none}
+.tabs button[aria-pressed="true"]{background:#fff;color:var(--ink);border:0;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.tabs button.kulta-tab{background:transparent;border:0;color:var(--ink)}
+.tabs button.kulta-tab::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold-deep);margin-right:7px;vertical-align:1px}
+.tabs button.kulta-tab[aria-pressed="true"]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+
+/* Napit: valkoiset, ohut harmaa reuna */
+.btn{background:#fff;border:1px solid #cfcfd5;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--ink);border-radius:12px;font-weight:600}
+.btn:hover{transform:none;box-shadow:none;border-color:var(--ink)}
+
+/* Lisää-linkit: kultainen ympyränuoli */
+.card .go,.intro-a{display:inline-flex;align-items:center;gap:8px}
+
+/* Taulukot */
+.tbl{padding-top:14px}
+.tbl th{color:var(--muted);border-bottom-color:var(--line)}
+.tbl td{border-bottom-color:#f0f0f3}
+.tbl .pts{font-weight:800}
+.tbl tr.own td{background:rgba(217,198,58,.16)}
+.tbl tr.clickable:hover td,.tbl tr.clickable:focus-visible td{background:var(--surface2)}
+.lohko-list ol{background:#fff;border:0;box-shadow:var(--glass-shadow)}
+.lohko-list li{border-top-color:var(--line)}
+.lohko-list li.oma{background:rgba(217,198,58,.12)}
+
+/* Mitalit */
+.medal-row{background:#fff;border:1px solid var(--line)}
+
+/* Ottelun tiedot -ikkuna: valkoinen arkki */
+.mdlg{background:#fff;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.mdlg::backdrop{background:rgba(0,0,0,.4)}
+.mdlg-x{background:var(--surface2);border:0}
+.mdlg-score .s{font-size:2.8rem}
+
+/* Korjaus v2: koko yläosa valkoinen kuten mallin Games-näkymä (ei mustia palkkeja) */
+.top{background:#fff;color:var(--ink);border-bottom:0}
+.top h1{color:var(--ink)}
+.top .sub{color:var(--muted);opacity:1}
+.eyebrow,.back{color:#8a7d12}
+.menu{border-top:0}
+
+/* Esittely: valkoinen kortti, kultainen korostus */
+.intro{background:#fff;color:var(--ink);border:0;box-shadow:var(--glass-shadow)}
+.intro::after{opacity:.06}
+.intro-k{color:#8a7d12}
+.intro-t{color:var(--muted)}
+.intro-f li{background:var(--surface2);border:0;color:var(--ink)}
+.intro-f svg{stroke:#8a7d12}
+.intro-f li:last-child svg path{fill:#8a7d12;stroke:#8a7d12}
+.intro-a{color:var(--ink)}
+.intro-a span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--ink);font-size:.8rem}
+
+/* Seuraava peli: valkoinen kortti */
+.next-game{background:#fff;color:var(--ink);box-shadow:var(--glass-shadow)}
+.ng-label{color:#8a7d12}
+.ng-when{color:var(--muted)} .ng-when b{color:var(--ink)}
+.ng-row{background:var(--surface2);color:var(--ink)}
+.ng-meta{color:var(--muted)}
+
+/* Korostettu tapahtumakortti: valkoinen, kultainen reunaviiva */
+.card.next{background:#fff;color:var(--ink);box-shadow:inset 4px 0 0 var(--gold),var(--glass-shadow)}
+.card.next .k{color:#8a7d12} .card.next .d{color:var(--muted)}
+
+/* Live: punainen pallo kuten tulostaululla */
+.live-pill{background:#e0262b}
+.live-dot{background:#e0262b}
+
+/* ---------- Vaihe 2: fontit ja ottelukortit (NBA-sovelluksen Games-näkymän tapaan) ---------- */
+:root{--display:"Barlow Condensed","Arial Narrow",sans-serif}
+body{font-family:var(--body);letter-spacing:-.005em}
+h2,.top h1,.intro h2,.card .n,.tbl-head b,.eteam-head b,.jk-h{font-weight:800;letter-spacing:.005em}
+.top h1{font-size:2.3rem}
+h2{font-size:1.8rem}
+
+/* Kortti: otsikkorivi, joukkueet ja tulos, alarivi */
+.match.g,button.match.g{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:12px 14px 14px;text-align:center}
+.g-cap{font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(64px,auto) auto minmax(0,1fr);align-items:center;gap:6px}
+.g-row.no-sc{grid-template-columns:minmax(0,1fr) minmax(90px,auto) minmax(0,1fr)}
+.g-t{display:grid;justify-items:center;gap:5px;min-width:0}
+.g-logo{width:40px;height:40px;object-fit:contain}
+.g-mono{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#ececf0;color:#55555c;font:800 .8rem/1 var(--display);letter-spacing:.04em}
+.g-n{font-size:.8rem;font-weight:500;line-height:1.2;color:var(--ink);max-width:100%;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.g-t.me .g-n{font-weight:700}
+.g-s{display:grid;gap:2px;font:800 2.3rem/1 var(--display);font-variant-numeric:tabular-nums;min-width:1.3em}
+.g-s span+span{font-size:1.5rem;color:var(--muted)}
+.g-mid{display:grid;justify-items:center;gap:3px;min-width:0}
+.g-mid small{font-size:.72rem;color:var(--muted);line-height:1.2}
+.g-fin{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.g-time{font:800 1.7rem/1 var(--display);font-variant-numeric:tabular-nums}
+.g-live{display:inline-flex;align-items:center;gap:5px;font-size:.8rem;font-weight:800;color:var(--ink)}
+.g-live i{width:7px;height:7px;border-radius:50%;background:#e0262b;animation:livepulse 1.6s ease-in-out infinite}
+.g-pips{display:flex;gap:3px}
+.g-pips .pip{width:20px;height:20px;font-size:.7rem}
+.g-foot{display:flex;justify-content:center;border-top:1px solid var(--line);margin:4px -14px -4px;padding-top:9px}
+.g-foot .veo-tag{margin:0;background:transparent;color:var(--ink);padding:0}
+.g-foot .veo-tag b{background:var(--gold);color:var(--ink)}
+.match.g.is-live{box-shadow:inset 0 3px 0 #e0262b,var(--glass-shadow)}
+/* Turnauskortin sisällä: ei omaa laattaa */
+.eteam .match.g{padding:12px 2px;border-radius:0}
+.eteam .g-foot{margin-inline:0}
+/* Kotisivun sarakkeet: kortit allekkain */
+.month{gap:10px}
+.month h3{font:700 1rem var(--display);letter-spacing:.08em;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.g-live i{animation:none}}
+
+/* ---------- Vaihe 3: kelluva alavalikko (puhelin) ---------- */
+.tabbar{display:none}
+@media (max-width:760px){
+  .menu{display:none}
+  .tabbar{position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(440px,calc(100% - 24px));display:flex;gap:2px;padding:6px;border-radius:28px;
+    background:rgba(250,250,252,.86);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:0 10px 30px rgba(0,0,0,.16),0 0 0 1px rgba(0,0,0,.06)}
+  .tabbar a{flex:1;min-width:0;position:relative;display:grid;justify-items:center;gap:4px;padding:8px 2px 7px;border-radius:22px;color:#3a3a3c;text-decoration:none;font:600 10.5px/1 var(--body);-webkit-tap-highlight-color:transparent}
+  .tabbar a span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .tabbar a[aria-current="page"]{background:rgba(217,198,58,.24);color:#111}
+  .tabbar a[aria-current="page"] svg{stroke-width:2.2}
+  .tabbar .live-dot{position:absolute;top:6px;right:calc(50% - 18px);width:8px;height:8px}
+  body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+  /* Kotinäytön sovellustilan Takaisin/Päivitä-napit alavalikon yläpuolelle */
+  .p15-back,.p15-reload{bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}
+  footer{padding-bottom:16px}
+}

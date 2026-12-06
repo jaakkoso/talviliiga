@@ -1,0 +1,320 @@
+/* Etusivu B: NBA-sovelluksen Home/Games-rakenne, tumma pohja. Ladataan site.css:n ja uusi-ilme.css:n jälkeen.
+   Tiivis: ei isoja kortteja, rivit erotetaan ohuin viivoin, kultaa vain korostuksiin. */
+body.kb{
+  --bg:#0b0b0d; --surface:#17171b; --surface2:#1f1f24; --ink:#f5f5f7; --muted:#8e8e96; --line:#26262c;
+  --gold:#d9c63a; --gold-deep:#bdb03a;
+  --win:#3ccf72; --win-bg:rgba(60,207,114,.16); --draw:#e3cf4a; --draw-bg:rgba(227,207,74,.16); --loss:#ff5a4f; --loss-bg:rgba(255,90,79,.16);
+  --glass-shadow:none;
+  --pad:max(16px,env(safe-area-inset-left,0px));
+  background:var(--bg);color:var(--ink)}
+.kb a{color:inherit}
+
+/* Yläosa */
+.kb-top{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) var(--pad) 4px;max-width:880px;margin:0 auto}
+.kb-brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none}
+.kb-brand img{width:34px;height:34px}
+.kb-brand span{font:800 1.9rem/1 var(--display);letter-spacing:.01em}
+.kb-actions{display:flex;gap:10px}
+.kb-ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--surface2)}
+.kb-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* Ylävalikko leveällä näytöllä */
+.kb .menu{background:var(--bg);border-bottom:1px solid var(--line)}
+.kb .menu a{color:var(--muted)}
+.kb .menu a:hover,.kb .menu a[aria-current="page"]{color:var(--ink)}
+@media (min-width:761px){.kb .menu{position:static}}
+
+/* Tekstivälilehdet */
+.kb-tabs{position:sticky;top:0;z-index:20;display:flex;gap:24px;overflow-x:auto;scrollbar-width:none;padding:0 var(--pad);background:rgba(11,11,13,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);max-width:880px;margin:0 auto}
+.kb-tabs::-webkit-scrollbar{display:none}
+.kb-tabs a{flex:none;padding:12px 0 9px;font-weight:600;font-size:.98rem;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent}
+.kb-tabs a[aria-current]{color:var(--ink);border-bottom-color:var(--gold)}
+
+.kb-main{max-width:880px;margin:0 auto;display:grid;gap:30px;padding:14px 0 32px}
+.kb-first{display:grid;gap:16px;scroll-margin-top:50px}
+.kb-sec{display:grid;gap:4px;padding:0 var(--pad);min-width:0;scroll-margin-top:50px}
+
+/* Tapahtumapallot */
+.kb-stories{overflow-x:auto;scrollbar-width:none}
+.kb-stories::-webkit-scrollbar{display:none}
+.kb-stories-in{display:flex;gap:14px;padding:2px var(--pad) 2px;width:max-content}
+.kb-story{position:relative;display:grid;justify-items:center;gap:7px;width:74px;text-decoration:none}
+.kb-ring{width:70px;height:70px;border-radius:50%;padding:2.5px;background:#3a3a40}
+.kb-story.next .kb-ring,.kb-story.today .kb-ring{background:linear-gradient(135deg,#f0dc4e,#a99a22)}
+.kb-story.live .kb-ring{background:#e0262b}
+.kb-dot{width:100%;height:100%;border-radius:50%;background:var(--surface);border:3px solid var(--bg);display:grid;place-content:center;text-align:center;line-height:1}
+.kb-dot small{font:700 .64rem var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.kb-dot b{font:800 1.3rem/1 var(--display);margin-top:3px}
+.kb-story.past .kb-dot b{color:#7c7c84}
+.kb-live{position:absolute;top:57px;background:#e0262b;color:#fff;font:800 .6rem/1 var(--body);letter-spacing:.07em;padding:3px 6px;border-radius:5px}
+.kb-live.today{background:var(--gold);color:#111}
+.kb-lbl{font-size:.7rem;font-weight:600;text-align:center;line-height:1.2;color:#c7c7cc;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Nostokortti: tulostaulu */
+.kb-hero{margin:0 var(--pad)}
+.kb-board{display:grid;gap:14px;padding:14px 16px 0;border-radius:18px;text-decoration:none;color:#fff;
+  background:radial-gradient(420px 200px at 100% 0%,rgba(217,198,58,.22),transparent 70%),linear-gradient(180deg,#1c1c21,#141417);border:1px solid #2a2a30}
+.kb-board-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.8rem;color:#b5b5bc}
+.kb-tag{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#111;font:800 .68rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:6px}
+.kb-tag.live{background:#e0262b;color:#fff}
+.kb-tag i,.kb-hm i{width:7px;height:7px;border-radius:50%;background:#fff;display:inline-block}
+.kb-hm i{background:#e0262b;margin-right:5px}
+.kb-board-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+.kb-bt{display:grid;justify-items:center;gap:7px;text-align:center;min-width:0}
+.kb-bt img{width:48px;height:48px;object-fit:contain}
+.kb-bt .g-mono{width:48px;height:48px;font-size:.9rem}
+.kb-bt b{font-size:.84rem;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.kb-bmid{display:flex;align-items:center;gap:12px}
+.kb-hs{font:800 3.1rem/1 var(--display);font-variant-numeric:tabular-nums}
+.kb-hm{font-size:.76rem;font-weight:700;color:#b5b5bc;text-transform:uppercase;letter-spacing:.05em;display:inline-flex;align-items:center}
+.kb-hm.big{font:800 2.9rem/1 var(--display);color:#fff;letter-spacing:0;font-variant-numeric:tabular-nums}
+.kb-board-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #2a2a30;margin:0 -16px;padding:11px 16px;font-size:.82rem;color:#b5b5bc}
+.kb-board-foot b{color:#fff;font-weight:600}
+.kb-chev{font-size:1.3rem;line-height:1;color:var(--gold)}
+
+/* Otsikkorivit */
+.kb-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:2px}
+.kb-head h2{font-size:1.7rem;margin:0}
+.kb-more{font-weight:600;font-size:.9rem;color:var(--gold) !important;text-decoration:none;white-space:nowrap}
+.kb-more span{font-size:1.1rem;margin-left:2px}
+.kb-dh{font:700 .74rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 0;padding-bottom:8px}
+.kb-none{color:var(--muted);margin:6px 0}
+
+/* Ottelurivit: tiivis tulostaulurivi, ohut erotinviiva */
+.kb-day{border-top:1px solid var(--line)}
+.kb .match.g{background:transparent;border-radius:0;box-shadow:none;border-bottom:1px solid var(--line);padding:11px 0 12px;gap:7px;color:var(--ink);width:100%}
+.kb .match.g:hover{background:rgba(255,255,255,.03);box-shadow:none}
+.kb .match.g.is-live{box-shadow:inset 3px 0 0 #e0262b;padding-left:10px}
+.kb .g-cap{font-size:.68rem;color:var(--muted)}
+.kb .g-row{grid-template-columns:minmax(0,1fr) auto minmax(58px,auto) auto minmax(0,1fr);gap:8px}
+.kb .g-row.no-sc{grid-template-columns:minmax(0,1fr) minmax(70px,auto) minmax(0,1fr)}
+.kb .g-t{display:flex;align-items:center;gap:9px;justify-items:start}
+.kb .g-t.a{flex-direction:row-reverse}
+.kb .g-t.a .g-n{text-align:right}
+.kb .g-logo,.kb .g-mono{width:30px;height:30px;flex:none}
+.kb .g-mono{background:#2a2a30;color:#c7c7cc;font-size:.62rem}
+.kb .g-n{font-size:.88rem;-webkit-line-clamp:2}
+.kb .g-t.me .g-n{font-weight:700}
+.kb .g-s{font-size:1.8rem;min-width:1.1em}
+.kb .g-s span+span{font-size:1.15rem}
+.kb .g-time{font-size:1.45rem}
+.kb .g-fin{font-size:.66rem}
+.kb .g-pips .pip{width:17px;height:17px;font-size:.62rem}
+.kb .g-foot{border-top:0;margin:0;padding-top:0}
+.kb .g-foot .veo-tag{color:var(--muted);font-size:.78rem}
+
+/* Joukkue */
+.kb-kausi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:6px 0 10px}
+.kb-kausi div{display:grid;justify-items:center;gap:3px;padding:12px 4px}
+.kb-kausi div+div{border-left:1px solid var(--line)}
+.kb-kausi b{font:800 1.7rem/1 var(--display);font-variant-numeric:tabular-nums}
+.kb-kausi small{font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kb .tbl{background:transparent;box-shadow:none;border-radius:0;padding:10px 0 4px;border-top:1px solid var(--line)}
+.kb .tbl td{border-bottom-color:var(--line)}
+.kb .tbl tr.own td{background:rgba(217,198,58,.14)}
+.kb-links{display:grid;margin-top:10px;border-top:1px solid var(--line)}
+.kb-links a{display:flex;justify-content:space-between;align-items:center;padding:14px 2px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600}
+.kb-links a span{color:var(--gold);font-size:1.3rem;line-height:1}
+
+.kb footer{text-align:center;color:var(--muted)}
+
+/* Alavalikko ja ottelun tiedot -ikkuna tummina */
+@media (max-width:760px){
+  .kb .tabbar{background:rgba(28,28,32,.88);border:1px solid #2e2e34;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .kb .tabbar a{color:#a1a1a8}
+  .kb .tabbar a[aria-current="page"]{background:rgba(217,198,58,.2);color:var(--gold)}
+}
+.kb .mdlg{background:#18181c;color:var(--ink);border:1px solid #2a2a30}
+.kb .mdlg-x{background:var(--surface2);color:var(--ink);border:0}
+.kb .mdlg::backdrop{background:rgba(0,0,0,.6)}
+.kb-dh span{color:#c7c7cc}
+.kb .g-row.no-sc .g-mid small{display:none}
+.kb-kausi b{font-size:1.45rem}
+
+/* Pallot kahdessa otsikoidussa ryhmässä: Tulossa | Viimeisimmät */
+.kb-stories-in{gap:0}
+.kb-sgrp{display:grid;gap:8px;align-content:start}
+.kb-sgrp+.kb-sgrp{border-left:1px solid var(--line);margin-left:14px;padding-left:14px}
+.kb-sh{font:700 .68rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0}
+.kb-sgrp.up .kb-sh{color:var(--gold)}
+.kb-srow{display:flex;gap:14px}
+.kb-typ{font-size:.62rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-top:-4px}
+
+/* Tulevat pelit: päivä | oma joukkue vs vastustaja | klo */
+.kb .match.kb-up{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 0;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;color:var(--ink);width:100%;font:inherit;cursor:pointer}
+.kb .match.kb-up:hover{background:rgba(255,255,255,.03)}
+.kb-ud{display:grid;justify-items:center;line-height:1;border-right:1px solid var(--line);padding-right:10px}
+.kb-ud small{font:700 .66rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kb-ud b{font:800 1.35rem/1 var(--display);margin-top:3px;font-variant-numeric:tabular-nums}
+.kb-um{display:grid;gap:4px;min-width:0}
+.kb-uv{display:flex;align-items:center;gap:8px;min-width:0}
+.kb-uv b{font-weight:600;font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kb-vs{font-size:.78rem;color:var(--muted)}
+.kb-um small{font-size:.74rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kb-chip{flex:none;font:800 .7rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:6px}
+.kb-chip.kulta{background:var(--gold);color:#111}
+.kb-chip.musta{background:#000;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+.kb-chip.sjk{background:var(--surface2);color:var(--ink);text-transform:none;letter-spacing:0}
+.kb-ut{font:800 1.45rem/1 var(--display);font-variant-numeric:tabular-nums}
+/* Tulevat pelit v2: koti ylempänä, vieras alempana, SJK:lla logo */
+.kb-um{gap:6px}
+.kb-tr{display:flex;align-items:center;gap:9px;min-width:0;font-size:.95rem;color:#d1d1d6}
+.kb-tr img{width:24px;height:24px;object-fit:contain;flex:none}
+.kb-tr .g-mono{width:24px;height:24px;font-size:.52rem;flex:none}
+.kb-tr span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kb-tr.me{color:var(--ink);font-weight:700}
+.kb-um small{margin-top:1px}
+.kb .match.kb-up{grid-template-columns:60px minmax(0,1fr) auto}
+
+/* Tulokset: lasikortit, hienoinen tulosväri vasemmasta reunasta */
+.kb-day.glass{border-top:0;display:grid;gap:8px;padding-top:2px}
+.kb .match.kb-res{--glow:255,255,255;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;padding:12px 14px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;
+  border-radius:16px;border:1px solid rgba(255,255,255,.08);
+  background:radial-gradient(130% 160% at 0% 50%,rgba(var(--glow),.13),rgba(var(--glow),.03) 40%,transparent 65%),linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 .5px rgba(var(--glow),.12),0 8px 24px rgba(0,0,0,.35);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);transition:background-color .2s}
+.kb .match.kb-res.W{--glow:60,207,114}
+.kb .match.kb-res.L{--glow:255,82,72}
+.kb .match.kb-res.D{--glow:232,208,72}
+.kb .match.kb-res:hover{border-color:rgba(var(--glow),.3)}
+.kb-rt2{display:grid;gap:7px;min-width:0}
+.kb-rr{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:9px;color:#8e8e96}
+.kb-rr img{width:24px;height:24px;object-fit:contain}
+.kb-rr .g-mono{width:24px;height:24px;font-size:.52rem}
+.kb-rn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.95rem}
+.kb-rr.me .kb-rn{font-weight:700}
+.kb-rs{display:flex;gap:10px}
+.kb-rs b{font:800 1.45rem/1 var(--display);font-variant-numeric:tabular-nums;min-width:.7em;text-align:right}
+.kb-rr.win{color:var(--ink)}
+.kb-rx{display:grid;justify-items:end;gap:6px;border-left:1px solid rgba(255,255,255,.08);padding-left:12px;min-width:64px}
+.kb-rx small{font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:right}
+.kb-veo{font-size:.74rem;font-weight:600;color:var(--gold);white-space:nowrap}
+/* Sarjataulukoiden otsikot: oma joukkue + sarja, taso ja lohko */
+.kb-tcap{display:flex;align-items:center;gap:8px;margin:4px 0 6px;font-weight:700;font-size:.95rem}
+.kb-tcap img,.kb-tcap .g-mono{width:22px;height:22px}
+.kb-tcap small{margin-left:auto;font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kb .tbl-head b{font-size:1.05rem;color:var(--gold)}
+.kb-sgrp.past:first-child{border-left:0;margin-left:0;padding-left:0}
+/* Seuraava peli: päivä isolla kellonajan yläpuolella */
+.kb-hwhen{display:grid;justify-items:center;gap:6px}
+.kb-hday{font:800 1.35rem/1 var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.kb-hday small{font:inherit;color:#fff;margin-left:4px}
+
+/* Otsikon perässä lyhyt kuvaus: mistä sovelluksessa on kyse */
+.kb-sub{align-self:center;margin-left:4px;padding-left:10px;border-left:1px solid #3a3a40;font:600 .72rem/1.25 var(--body);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+
+/* ================= Alasivut (Turnaukset, Huuhkajaliiga, Sarjat, Somekuva) ================= */
+.kb-page{max-width:880px;margin:0 auto;padding:10px var(--pad) 40px;display:grid;gap:6px;min-width:0}
+.kb-top h1{font:800 1.9rem/1 var(--display);margin:0;letter-spacing:.01em}
+
+/* Tapahtumakortti listassa: päivä | nimi ja tiedot | nuoli */
+.kb-evlist{display:grid;gap:8px}
+.kb-ev{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 14px;border-radius:16px;text-decoration:none;color:var(--ink);
+  border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 8px 24px rgba(0,0,0,.3)}
+.kb-ev:hover{border-color:rgba(255,255,255,.18)}
+.kb-ev.next,.kb-ev.today{border-color:rgba(217,198,58,.45);background:radial-gradient(130% 160% at 0% 50%,rgba(217,198,58,.14),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02))}
+.kb-ev.live{border-color:rgba(224,38,43,.55);background:radial-gradient(130% 160% at 0% 50%,rgba(224,38,43,.16),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02))}
+.kb-evd{display:grid;justify-items:center;line-height:1;border-right:1px solid var(--line);padding-right:10px;text-align:center}
+.kb-evd small{font:700 .66rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kb-evd b{font:800 1.2rem/1.05 var(--display);margin-top:3px;font-variant-numeric:tabular-nums}
+.kb-evm{display:grid;gap:4px;min-width:0}
+.kb-evm>b{font:800 1.25rem/1.1 var(--display);letter-spacing:.01em}
+.kb-evm>small{font-size:.8rem;color:var(--muted);line-height:1.35}
+.kb-evtag{justify-self:start;display:inline-flex;align-items:center;gap:6px;font:800 .62rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:#111;background:var(--gold);padding:4px 7px;border-radius:5px}
+.kb-ev.live .kb-evtag{background:#e0262b;color:#fff}
+.kb-ld{width:6px;height:6px;border-radius:50%;background:#fff;display:inline-block}
+.kb-evc{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}
+.kb-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);font-size:.74rem;font-weight:600;color:#e5e5ea;white-space:nowrap}
+.kb-pill b{font-variant-numeric:tabular-nums}
+.kb-pill.gold{border-color:rgba(217,198,58,.5);color:var(--gold)}
+.kb-pill svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kb-ev .kb-chev{font-size:1.5rem}
+
+/* Tietonäkymä: paluulinkki ja otsikko */
+.kb-back{justify-self:start;display:inline-flex;align-items:center;gap:4px;margin:2px 0 4px;color:var(--gold) !important;text-decoration:none;font-weight:600;font-size:.92rem}
+.kb-back span{font-size:1.4rem;line-height:1;margin-top:-2px}
+.kb-dhero{display:grid;gap:8px;padding:4px 0 14px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.kb-dhero h2{font-size:2.1rem;line-height:1;margin:0}
+.kb-dmeta{font-size:.88rem;color:#c7c7cc;line-height:1.45}
+.kb-dmeta b{color:var(--ink)}
+.kb-dlinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.kb-btn2{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--ink) !important;text-decoration:none;font:600 .85rem var(--body);cursor:pointer}
+.kb-btn2:hover{border-color:var(--gold)}
+.kb-btn2.gold{border-color:rgba(217,198,58,.55);color:var(--gold) !important}
+.kb-sech{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 0}
+.kb-sech h3{font:800 1.35rem/1 var(--display);margin:0;letter-spacing:.01em}
+.kb-sech .kb-pill{font-size:.72rem}
+.kb-note{font-size:.8rem;color:var(--muted);margin:8px 0 0;line-height:1.45}
+.kb-subtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:4px 0 6px}
+.kb-subtabs::-webkit-scrollbar{display:none}
+.kb-subtabs button{flex:none;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:transparent;color:#c7c7cc;font:600 .84rem var(--body);cursor:pointer}
+.kb-subtabs button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#111}
+
+/* Vanhat komponentit tummina */
+.kb .note{color:var(--muted)}
+.kb .tbl{background:transparent;box-shadow:none;border-radius:0;padding:10px 0 4px;border-top:1px solid var(--line)}
+.kb .tbl-head b{color:var(--gold)}
+.kb .tbl-head a{color:var(--muted)}
+.kb .tbl td{border-bottom-color:var(--line);color:var(--ink)}
+.kb .tbl th{border-bottom-color:var(--line)}
+.kb .tbl tr.own td{background:rgba(217,198,58,.14)}
+.kb .tbl tr.clickable:hover td{background:rgba(255,255,255,.04)}
+.kb .tn-more{color:var(--gold)}
+.kb .btn{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:var(--ink)}
+.kb .btn:hover{border-color:var(--gold)}
+.kb .refresh-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:var(--muted)}
+.kb .now-tag{color:#ff6b62}
+.kb .lohko-list ol{background:rgba(255,255,255,.03);border:1px solid var(--line);box-shadow:none}
+.kb .lohko-list h3{color:var(--muted)}
+.kb .lohko-list li{border-top-color:var(--line);color:var(--ink)}
+.kb .lohko-list li.oma{background:rgba(217,198,58,.12)}
+.kb .jk-list li{border-color:var(--line);color:var(--ink)}
+.kb .jk-list li.oma{background:rgba(217,198,58,.12)}
+.kb .mdlg,.kb .mdlg-in{color:var(--ink)}
+.kb .mdlg-ser,.kb .mdlg-meta,.kb .mdlg-sub{color:var(--muted)}
+.kb .mdlg .btn{background:rgba(255,255,255,.06)}
+.kb .medal{background:var(--gold);color:#111}
+.kb details.kars-muut summary{color:var(--gold);cursor:pointer;font-weight:600;padding:10px 0}
+/* Somekuva */
+.kb .kv-step{background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.kb .kv-field{color:#c7c7cc}
+.kb .kv-field input,.kb .kv-field select{background:#1a1a1f;color:var(--ink);border:1px solid #2e2e34}
+.kb .kv-pick{background:var(--gold);color:#111}
+.kb .tabs{background:#1f1f24}
+.kb .tabs button,.kb .tabs button:hover{color:#c7c7cc}
+.kb .tabs button[aria-pressed="true"]{background:#3a3a40;color:#fff;box-shadow:none}
+.kb-tcap{display:flex;align-items:center;gap:8px;margin:10px 0 4px;font-weight:700;font-size:.95rem}
+.kb-tcap img,.kb-tcap .g-mono{width:22px;height:22px}
+.kb-tcap small{margin-left:auto;font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kb .lohko-list h3{font:700 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase;margin:12px 0 6px}
+/* Joukkueen ottelut -ikkuna: ei V/T/H-merkkejä, tulos hienoisella tulosvärillä */
+.kb .jk-s .pip{display:none}
+.kb .jk-s{display:inline-block;padding:3px 9px;border-radius:8px;font-weight:700;font-variant-numeric:tabular-nums;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04)}
+.kb .jk-s:has(.pip.W){background:linear-gradient(90deg,rgba(60,207,114,.22),rgba(60,207,114,.04));border-color:rgba(60,207,114,.25)}
+.kb .jk-s:has(.pip.L){background:linear-gradient(90deg,rgba(255,82,72,.22),rgba(255,82,72,.04));border-color:rgba(255,82,72,.25)}
+.kb .jk-s:has(.pip.D){background:linear-gradient(90deg,rgba(232,208,72,.22),rgba(232,208,72,.04));border-color:rgba(232,208,72,.25)}
+.kb .jk-s.tuleva{background:transparent;border-color:transparent;font-weight:600;color:var(--muted)}
+.kb .jk-s+.jk-s{margin-left:4px}
+.kb .kuva{margin:0 auto;padding:10px var(--pad) 40px}
+.kb .kv-actions button{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:var(--ink)}
+.kb .kv-actions button.main{background:var(--gold);border-color:var(--gold);color:#111}
+.kb .kv-stage{border:1px solid var(--line)}
+
+/* Kultainen hehku sivun yläosaan (Turnaukset, Huuhkajaliiga) */
+body.kb-glow{background:
+  radial-gradient(700px 380px at 90% -60px,rgba(217,198,58,.36),transparent 72%),
+  radial-gradient(560px 320px at -10% 60px,rgba(217,198,58,.14),transparent 70%),
+  var(--bg);background-repeat:no-repeat}
+body.kb-glow .kb-dh:first-of-type{color:var(--gold)}
+/* Nostokortti: listan ensimmäinen, isompi ja kultainen */
+.kb-ev.feat{padding:20px 16px;grid-template-columns:72px minmax(0,1fr) auto;border:1px solid rgba(217,198,58,.6);
+  background:radial-gradient(140% 180% at 100% 0%,rgba(217,198,58,.30),rgba(217,198,58,.06) 45%,transparent 70%),linear-gradient(180deg,#1d1c17,#141412);
+  box-shadow:inset 0 1px 0 rgba(255,240,150,.18),0 0 0 1px rgba(217,198,58,.08),0 14px 40px rgba(217,198,58,.12),0 10px 30px rgba(0,0,0,.45)}
+.kb-ev.feat .kb-evm>b{font-size:1.65rem}
+.kb-ev.feat .kb-evd b{font-size:1.5rem;color:var(--gold)}
+.kb-ev.feat .kb-evd{border-right-color:rgba(217,198,58,.3)}
+.kb-ev.feat .kb-chev{color:var(--gold)}
+.kb-ev.feat.live{border-color:rgba(224,38,43,.7)}
+/* Veo-nappi yläpalkissa: kultainen kuvake */
+.kb-veo-ic{color:var(--gold) !important;box-shadow:inset 0 0 0 1px rgba(217,198,58,.35)}
+.kb-veo-ic svg path{fill:currentColor}

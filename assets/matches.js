@@ -39,22 +39,32 @@ const P15 = (() => {
     if (c) { let s = c.s + (c.on ? Math.max(0, (Date.now() - c.at) / 1000) : 0); if (c.max) s = Math.min(s, c.max); t += (t ? ' ' : '') + (c.max && s >= c.max ? 'päättyi' : (Math.floor(s / 60) + 1) + "'"); }
     return t;
   }
+  // Uusi ilme: joukkueen tunnus. SJK = logo, muut = lyhenne ympyrässä (ei vieraiden seurojen logoja).
+  const badge = n => {
+    if (isOwn(n)) return `<img class="g-logo" src="${LOGO}" alt="" width="40" height="40">`;
+    const w = String(n || '').replace(/[^A-Za-zÅÄÖåäö0-9 ]/g, ' ').trim().split(/\s+/)[0] || '?';
+    return `<span class="g-mono" aria-hidden="true">${esc(w.slice(0, 3).toUpperCase())}</span>`;
+  };
+  const shortName = n => isOwn(n) && /^SJK-j\//.test(n) ? n.replace(/^SJK-j\//, 'SJK ') : n;
+  // Ottelukortti tulostaulun tapaan: koti vasemmalla, tulos keskellä, vieras oikealla
   function matchHTML(m, opt = {}) {
     const d = parseDate(m.date);
     const rs = results(m, opt.own);
-    const right = m.live
-      ? `<div class="sc">${(m.score || [[0, 0]]).map(([h, a]) => `<span>${h}–${a}</span>`).join('')}</div><span class="live-pill" title="Tilanne klo ${esc(m.live)}">LIVE${liveText(m) ? ' · ' + esc(liveText(m)) : ''}</span>`
+    const pv = m.date ? `${WD[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.` : 'päivä avoin';
+    const sc = m.live ? (m.score || [[0, 0]]) : m.score;
+    const col = i => sc ? `<span class="g-s">${sc.map(x => `<span>${x[i]}</span>`).join('')}</span>` : '';
+    const mid = m.live
+      ? `<span class="g-live"><i></i>LIVE</span>${liveText(m) ? `<small>${esc(liveText(m))}</small>` : ''}`
       : m.score
-      ? `<div class="sc">${m.score.map(([h, a]) => `<span>${h}–${a}</span>`).join('')}${m.note ? `<small class="rp">${esc(m.note)}</small>` : ''}</div><div class="pips">${rs.map(x => `<span class="pip ${x.r}">${LETTER[x.r]}</span>`).join('')}</div>`
-      : `<span class="tbd">${m.time ? 'klo ' + esc(m.time) : !m.date && m.ikkuna ? 'pelataan<br>' + esc(m.ikkuna) : 'tulossa'}</span>`;
-    const sub = [opt.showSeries !== false ? m.series : '', opt.showTeam ? (opt.teamLabel || '') : ''].filter(Boolean).join(' · ');
+      ? `<span class="g-fin">Loppu</span>${rs.length ? `<span class="g-pips">${rs.map(x => `<span class="pip ${x.r}">${LETTER[x.r]}</span>`).join('')}</span>` : ''}${m.note ? `<small>${esc(m.note)}</small>` : ''}`
+      : `<span class="g-time">${m.time ? esc(m.time) : !m.date && m.ikkuna ? 'avoin' : '–'}</span><small>${!m.date && m.ikkuna ? 'pelataan ' + esc(m.ikkuna) : esc(pv)}</small>`;
+    const sub = [m.score || m.live ? pv : '', opt.showSeries !== false ? m.series : '', opt.showTeam ? (opt.teamLabel || '') : ''].filter(Boolean).join(' · ');
     const mi = REG.push({ m, opt }) - 1;
-    return `<button type="button" class="match" data-mi="${mi}" aria-label="Ottelun tiedot: ${esc(m.home)} – ${esc(m.away)}">
-      <span class="date">${m.date ? `${WD[d.getDay()]}<b>${d.getDate()}.${d.getMonth() + 1}.</b>` : 'päivä<b>avoin</b>'}</span>
-      <span class="tm">${sub ? `<span class="ser">${esc(sub)}</span>` : ''}
-        <span class="${isOwn(m.home) ? 'me' : ''}">${nimi(m.home)}</span>
-        <span class="${isOwn(m.away) ? 'me' : ''}">${nimi(m.away)}</span>${m.veo ? `<span class="veo-tag"><b>▶</b> Video${m.veoVastustaja ? ' · vastustajan kamera' : ''}</span>` : ''}</span>
-      <span class="res">${right}</span></button>`;
+    const team = (n, side) => `<span class="g-t ${side}${isOwn(n) ? ' me' : ''}">${badge(n)}<span class="g-n" title="${esc(n)}">${esc(shortName(n))}</span></span>`;
+    return `<button type="button" class="match g${m.live ? ' is-live' : ''}" data-mi="${mi}" aria-label="Ottelun tiedot: ${esc(m.home)} – ${esc(m.away)}">
+      ${sub ? `<span class="g-cap">${esc(sub)}</span>` : ''}
+      <span class="g-row${sc ? '' : ' no-sc'}">${team(m.home, 'h')}${col(0)}<span class="g-mid">${mid}</span>${col(1)}${team(m.away, 'a')}</span>
+      ${m.veo ? `<span class="g-foot"><span class="veo-tag"><b>▶</b> Video${m.veoVastustaja ? ' · vastustajan kamera' : ''}</span></span>` : ''}</button>`;
   }
 
   /* ---------- Ottelun tiedot -ikkuna ---------- */
