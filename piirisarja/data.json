@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "source": "Palloliiton tulospalvelu",
  "teams": [
   {
@@ -1555,6 +1555,17 @@
      },
      {
       "pos": 2,
+      "team": "SJK-j/musta",
+      "o": 1,
+      "v": 0,
+      "t": 0,
+      "h": 1,
+      "gf": 0,
+      "ga": 7,
+      "p": 0
+     },
+     {
+      "pos": 3,
       "team": "Virkiä/valkoinen",
       "o": 0,
       "v": 0,
@@ -1565,7 +1576,7 @@
       "p": 0
      },
      {
-      "pos": 3,
+      "pos": 4,
       "team": "VIFK/Blå",
       "o": 0,
       "v": 0,
@@ -1576,7 +1587,7 @@
       "p": 0
      },
      {
-      "pos": 4,
+      "pos": 5,
       "team": "VPS J/Musta -16",
       "o": 0,
       "v": 0,
@@ -1584,17 +1595,6 @@
       "h": 0,
       "gf": 0,
       "ga": 0,
-      "p": 0
-     },
-     {
-      "pos": 5,
-      "team": "SJK-j/musta",
-      "o": 1,
-      "v": 0,
-      "t": 0,
-      "h": 1,
-      "gf": 0,
-      "ga": 7,
       "p": 0
      }
     ],
