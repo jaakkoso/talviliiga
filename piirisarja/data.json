@@ -1646,6 +1646,16 @@
       }
      },
      {
+      "date": "2027-01-02",
+      "time": "17.15",
+      "home": "VIFK/Blå",
+      "away": "WFA 2016 YJ3",
+      "score": null,
+      "d": {
+       "venue": "Veo Arena A"
+      }
+     },
+     {
       "date": "2027-01-06",
       "time": "15.15",
       "home": "VIFK/Blå",
@@ -1694,13 +1704,6 @@
       "d": {
        "venue": "Patruuna Areena TN A"
       }
-     },
-     {
-      "date": null,
-      "home": "VIFK/Blå",
-      "away": "WFA 2016 YJ3",
-      "score": null,
-      "ikkuna": "16.11.–24.1."
      }
     ]
    }
