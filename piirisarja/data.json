@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-07",
+ "updated": "2026-12-09",
  "source": "Palloliiton tulospalvelu",
  "teams": [
   {
@@ -1545,27 +1545,16 @@
      {
       "pos": 1,
       "team": "WFA 2016 YJ3",
-      "o": 1,
-      "v": 1,
+      "o": 2,
+      "v": 2,
       "t": 0,
       "h": 0,
-      "gf": 7,
-      "ga": 0,
-      "p": 3
+      "gf": 30,
+      "ga": 2,
+      "p": 6
      },
      {
       "pos": 2,
-      "team": "SJK-j/musta",
-      "o": 1,
-      "v": 0,
-      "t": 0,
-      "h": 1,
-      "gf": 0,
-      "ga": 7,
-      "p": 0
-     },
-     {
-      "pos": 3,
       "team": "Virkiä/valkoinen",
       "o": 0,
       "v": 0,
@@ -1576,7 +1565,7 @@
       "p": 0
      },
      {
-      "pos": 4,
+      "pos": 3,
       "team": "VIFK/Blå",
       "o": 0,
       "v": 0,
@@ -1587,14 +1576,25 @@
       "p": 0
      },
      {
-      "pos": 5,
-      "team": "VPS J/Musta -16",
-      "o": 0,
+      "pos": 4,
+      "team": "SJK-j/musta",
+      "o": 1,
       "v": 0,
       "t": 0,
-      "h": 0,
+      "h": 1,
       "gf": 0,
-      "ga": 0,
+      "ga": 7,
+      "p": 0
+     },
+     {
+      "pos": 5,
+      "team": "VPS J/Musta -16",
+      "o": 1,
+      "v": 0,
+      "t": 0,
+      "h": 1,
+      "gf": 2,
+      "ga": 23,
       "p": 0
      }
     ],
@@ -1620,7 +1620,12 @@
       "time": "16.45",
       "home": "WFA 2016 YJ3",
       "away": "VPS J/Musta -16",
-      "score": null,
+      "score": [
+       [
+        23,
+        2
+       ]
+      ],
       "d": {
        "venue": "Veo Arena A"
       }
