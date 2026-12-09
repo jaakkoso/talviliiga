@@ -1,25 +1,5 @@
 {
  "piirisarjat": {
-  "SJK-j/musta -15": {
-   "ottelut": 4,
-   "pelatut": 1,
-   "taulukot": 3
-  },
-  "SJK-j/kulta": {
-   "ottelut": 4,
-   "pelatut": 0,
-   "taulukot": 0
-  },
-  "SJK-j/valkoinen": {
-   "ottelut": 20,
-   "pelatut": 20,
-   "taulukot": 0
-  },
-  "SJK-j/oranssi": {
-   "ottelut": 20,
-   "pelatut": 20,
-   "taulukot": 0
-  },
   "Karsinta Lohko C2": {
    "ottelut": 10,
    "pelatut": 0,
@@ -55,65 +35,19 @@
   "liitetty": 0
  },
  "varoitukset": [
-  "SJK-j/musta -15: haku palautti vähemmän pelattuja otteluita kuin ennen, vanhat säilytetty",
-  "SJK-j/kulta: haku palautti vähemmän pelattuja otteluita kuin ennen, vanhat säilytetty"
+  "SJK-j/musta -15: page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://tulospalvelu.palloliitto.fi/team/35138118/results\", waiting until \"domcontentloaded\"\n",
+  "P12 Kolmonen, syksy: page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://tulospalvelu.palloliitto.fi/category/P123!lanjp26/group/15/\", waiting until \"domcontentloaded\"\n",
+  "P12 Kakkonen, kevät: page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://tulospalvelu.palloliitto.fi/category/P122!lanjp26/group/2/\", waiting until \"domcontentloaded\"\n",
+  "P12 Karsinta Ykköseen: page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://tulospalvelu.palloliitto.fi/category/P12K!lanjp26/group/4/\", waiting until \"domcontentloaded\"\n",
+  "SJK-j/kulta: page.goto: net::ERR_NAME_NOT_RESOLVED at https://tulospalvelu.palloliitto.fi/team/35138119/results\nCall log:\n  - navigating to \"https://tulospalvelu.palloliitto.fi/team/35138119/results\", waiting until \"domcontentloaded\"\n",
+  "SJK-j/valkoinen: page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://tulospalvelu.palloliitto.fi/team/35140758/results\", waiting until \"domcontentloaded\"\n",
+  "SJK-j/oranssi: page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://tulospalvelu.palloliitto.fi/team/35138117/results\", waiting until \"domcontentloaded\"\n",
+  "Karsinta results: page.goto: net::ERR_NAME_NOT_RESOLVED at https://tulospalvelu.palloliitto.fi/category/P12K!lanjp27/results\nCall log:\n  - navigating to \"https://tulospalvelu.palloliitto.fi/category/P12K!lanjp27/results\", waiting until \"domcontentloaded\"\n",
+  "Karsinta fixture: page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://tulospalvelu.palloliitto.fi/category/P12K!lanjp27/fixture\", waiting until \"domcontentloaded\"\n",
+  "Karsinta Lohko C2: page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://tulospalvelu.palloliitto.fi/category/P12K!lanjp27/group/2/\", waiting until \"domcontentloaded\"\n",
+  "Karsinta Lohko C3: page.goto: Navigation to \"https://tulospalvelu.palloliitto.fi/category/P12K!lanjp27/group/3/\" is interrupted by another navigation to \"chrome-error://chromewebdata/\"\nCall log:\n  - navigating to \"https://tulospalvelu.palloliitto.fi/category/P12K!lanjp27/group/3/\", waiting until \"domcontentloaded\"\n",
+  "Huuhkajaliiga syksy-2026 taulukko/lohko: page.goto: Navigation to \"https://tulospalvelu.palloliitto.fi/category/P11HL!spljphhl26/group/4/\" is interrupted by another navigation to \"https://tulospalvelu.palloliitto.fi/category/P12K!lanjp27/group/3/\"\nCall log:\n  - navigating to \"https://tulospalvelu.palloliitto.fi/category/P11HL!spljphhl26/group/4/\", waiting until \"domcontentloaded\"\n",
+  "Huuhkajaliiga kevat-2026 taulukko/lohko: page.goto: Navigation to \"https://tulospalvelu.palloliitto.fi/category/P11HL!spljphhl26/group/1/\" is interrupted by another navigation to \"https://tulospalvelu.palloliitto.fi/category/P11HL!spljphhl26/group/4/\"\nCall log:\n  - navigating to \"https://tulospalvelu.palloliitto.fi/category/P11HL!spljphhl26/group/1/\", waiting until \"domcontentloaded\"\n"
  ],
- "diagnoosi": {
-  "35138119": {
-   "url": "https://tulospalvelu.palloliitto.fi/team/35138119/results",
-   "otsikko": "SJK-j/kulta",
-   "main": true,
-   "teksti": "This website uses cookies We use cookies to personalise content and ads, to provide social media features and to analyse our traffic. We also share information about your use of our site with our social media, advertising and analytics partners who may combine it with other information that you’ve provided to them or that they’ve collected from your use of their services. Show details Allow all Customize Deny KAUPPA TULOSPALVELU OTTELUT SARJAT SEURAT KUNNAT KENTÄT KALENTERI TURNAUKSET KAUDET SUO",
-   "rest": [
-    {
-     "url": "https://spl.torneopal.net/taso/rest/getSite?hash=…",
-     "status": 200,
-     "koko": 15658,
-     "alku": "{\"call\":{\"parameters\":{},\"logged_in\":false,\"method\":\"getSite\",\"status\":\"ok\",\"stamp\":\"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwIiwiZXhwIjoxNzk2ODg3OTU1fQ.KqCOK1iQbWt9V5Fnhs-XXrX229nE8KNqVgSF-O00yl0\",\"result_time\":0.167,\"apilevel\":\"1\",\"time_stamp\":1796801555},\"ads\":[{\"ad_id\":\"156448\",\"ad_place"
-    },
-    {
-     "url": "https://spl.torneopal.net/taso/rest/getCities?hash=…",
-     "status": 200,
-     "koko": 49437,
-     "alku": "{\"call\":{\"parameters\":{},\"logged_in\":false,\"method\":\"getCities\",\"status\":\"ok\",\"result_time\":0.27,\"apilevel\":\"1\",\"time_stamp\":1796801442},\"cities\":[{\"city_id\":\"20\",\"name\":\"Akaa\",\"area\":\"spllansi\",\"area_name\":\"L\\u00e4ntinen\",\"pitch_count\":{\"grass\":\"3\",\"artificial\":\"2\",\"gravel\":\"1\",\"indoorvenue\":\"0\",\"f"
-    },
-    {
-     "url": "https://spl.torneopal.net/taso/rest/getNewsItem?news_id=flash&hash=…",
-     "status": 200,
-     "koko": 143,
-     "alku": "{\"call\":{\"parameters\":{},\"logged_in\":false,\"method\":\"getNewsItem\",\"status\":\"error\",\"result_time\":0.084,\"apilevel\":\"1\",\"time_stamp\":1796801546}}"
-    },
-    {
-     "url": "https://spl.torneopal.net/taso/rest/getCategories?season_id=2026-27,2027&hash=…",
-     "status": 200,
-     "koko": 3491577,
-     "alku": "{\"call\":{\"parameters\":{\"season_id\":\"2026-27,2027\"},\"logged_in\":false,\"method\":\"getCategories\",\"status\":\"ok\",\"result_count\":1462,\"result_time\":0.873,\"apilevel\":\"1\",\"time_stamp\":1796801416},\"categories\":[{\"competition_id\":\"maafs2026-2027\",\"competition_name\":\"Maaottelut Futsal 2026-2027\",\"season_id\":\"2"
-    },
-    {
-     "url": "https://spl.torneopal.net/taso/rest/getMatches?team_id=35138119&hash=…",
-     "status": 200,
-     "koko": 466022,
-     "alku": "{\"call\":{\"parameters\":{\"team\":\"35138119\"},\"logged_in\":false,\"method\":\"getMatches\",\"status\":\"ok\",\"per_page\":0,\"page\":1,\"total_result_count\":68,\"result_count\":68,\"result_time\":0.2,\"apilevel\":\"1\",\"time_stamp\":1796801594},\"matches\":[{\"match_id\":\"2975316\",\"last_modified\":\"2024-07-03 09:55:50\",\"match_numb"
-    },
-    {
-     "url": "https://spl.torneopal.net/taso/rest/getTeam?team_id=35138119&hash=…",
-     "status": 200,
-     "koko": 64710,
-     "alku": "{\"call\":{\"method\":\"getTeam\",\"parameters\":{\"team_id\":\"35138119\"},\"my_team\":false,\"status\":\"ok\",\"result_time\":0.358,\"apilevel\":\"1\",\"time_stamp\":1796801594},\"team\":{\"team_id\":\"35138119\",\"sport_id\":\"football\",\"team_name\":\"SJK-j\\/kulta\",\"team_officiality\":\"official\",\"ticket_url\":\"\",\"info\":[],\"club_id\":\"3"
-    },
-    {
-     "url": "https://spl.torneopal.net/taso/rest/getClubs?hash=…",
-     "status": 200,
-     "koko": 1802171,
-     "alku": "{\"call\":{\"parameters\":{},\"logged_in\":false,\"method\":\"getClubs\",\"status\":\"ok\",\"result_count\":2434,\"result_time\":0.9,\"apilevel\":\"1\",\"time_stamp\":1796801595},\"clubs\":[{\"club_id\":\"5432\",\"club_sport_id\":\"Aallon Maalarit\",\"name\":\"Aallon Maalarit\",\"abbrevation\":\"Aallon Maalarit\",\"www\":\"\",\"club_country\":\"FI"
-    },
-    {
-     "url": "https://spl.torneopal.net/taso/rest/getLocations?hash=…",
-     "status": 200,
-     "koko": 8214104,
-     "alku": "{\"call\":{\"parameters\":{},\"logged_in\":false,\"method\":\"getLocations\",\"status\":\"ok\",\"result_count\":1556,\"result_time\":0.887,\"apilevel\":\"1\",\"time_stamp\":1796801595},\"locations\":[{\"location_id\":\"3048\",\"location_name\":\"Aaltopuisto\",\"location_address\":\"Aaltopuisto\",\"location_zipcode\":\"65320\",\"location_city"
-    }
-   ]
-  }
- }
+ "diagnoosi": {}
 }
