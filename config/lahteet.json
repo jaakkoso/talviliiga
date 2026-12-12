@@ -138,7 +138,23 @@
   "joukkue": "sjk-p2015",
   "kanava": "https://live.veo.co/web-app/clubs/sjk-juniorit-ry-2/teams/sjk-p2015/",
   "vastustajat": [],
-  "_vastustajat": "Vastustajien Veo-kanavat. Lisää komennolla: node scripts/paivitys/veo-kanava.mjs <kanavan osoite> <nimi tulospalvelussa>. Käytetään vain, jos omalta kanavalta ei löydy tallennetta."
+  "_vastustajat": "Vastustajien Veo-kanavat. Lisää komennolla: node scripts/paivitys/veo-kanava.mjs <kanavan osoite> <nimi tulospalvelussa>. Käytetään vain, jos omalta kanavalta ei löydy tallennetta.",
+  "kamerat": [
+   {
+    "uuid": "1c3f7320-63d0-448c-82f0-0c66c9695bd2",
+    "omistaja": "SJK-juniorit ry (oma kamera)",
+    "oma": true
+   },
+   {
+    "uuid": "e00b9ce6-05d0-4de5-9fa5-ef7f0ddfe7f7",
+    "omistaja": "VPS Juniorit",
+    "nimet": [
+     "VPS"
+    ],
+    "oma": false
+   }
+  ],
+  "_kamerat": "Live-linkkien (live.veo.co/matches/<uuid>@<aika>) kameratunnisteet. Sama uuid toistuu saman seuran kaikissa live-linkeissä. Kun vastustaja on VPS, linkki tulee usein VPS:n kamerasta: merkitse ottelulle veoVastustaja: true. Kun VPS:n Veo-kanavan osoite (app.veo.co/clubs/<seura>/teams/<joukkue>/) on tiedossa, lisää se vastustajiin komennolla node scripts/paivitys/veo-kanava.mjs <osoite> VPS, jolloin tallenne haetaan automaattisesti pelin jälkeen."
  },
  "karsinta": {
   "_ohje": "Uuden kauden karsinta: lohkojen taulukot ja ottelut kategorian sivuilta. Sivun ensimmäinen välilehti.",

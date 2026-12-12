@@ -34,6 +34,13 @@ Lokit: `~/Library/Logs/p2015-tulospaivitys.log` (2 h välein) ja `~/Library/Logs
 - Palloliiton tulospalvelu (Cloudflare) on tavoitettavissa vain Mac miniltä tai Mac minin Chromesta, ei GitHubista eikä pilvestä. Älä kierrä Cloudflarea.
 - Sofor-materiaalia ei käsitellä Mac minillä.
 
+## Veo-kanavat
+
+- **Oma:** SJK-juniorit ry, joukkue sjk-p2015 (`config/lahteet.json` → `veo.kanava`). Live-linkkien kamera-uuid `1c3f7320-…`.
+- **VPS Juniorit:** usein vastustaja, ja silloin kuvataan usein VPS:n kameralla. Live-linkkien kamera-uuid `e00b9ce6-…`. Linkki tältä kameralta → ottelulle `veoVastustaja: true`.
+- Uuden Veo-linkin kuuluvan ottelun voi päätellä linkin aikaleimasta (`@` jälkeen millisekunteina, UTC): se luodaan yleensä pari minuuttia ennen alkua.
+- Lista: `veo.kamerat`. VPS:n kanavan osoite puuttuu vielä vastustajalistasta (`veo.vastustajat`).
+
 ## Rakenne lyhyesti
 
 - `config/lahteet.json`: lähteet (piirisarjat, karsinta, Huuhkajaliiga, turnaukset: `oma`, `fudisturnaus`, `vpsapi` …)
