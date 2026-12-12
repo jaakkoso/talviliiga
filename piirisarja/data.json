@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-09",
+ "updated": "2026-12-12",
  "source": "Palloliiton tulospalvelu",
  "teams": [
   {
@@ -1443,9 +1443,23 @@
       "time": "14.10",
       "home": "SJK-j/kulta",
       "away": "VPS J/Musta",
-      "score": null,
+      "score": [
+       [
+        0,
+        0
+       ]
+      ],
       "d": {
        "venue": "Wallsport-Areena TN A"
+      },
+      "pid": "4416468",
+      "live": "14.05",
+      "liveInfo": "1. jakso",
+      "liveClock": {
+       "s": 0,
+       "at": 1797077164084,
+       "on": false,
+       "max": 2100
       }
      },
      {
@@ -1638,7 +1652,8 @@
       "score": null,
       "d": {
        "venue": "Wallsport-Areena TN B"
-      }
+      },
+      "pid": "4416487"
      },
      {
       "date": "2026-12-19",
