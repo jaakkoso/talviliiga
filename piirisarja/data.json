@@ -1453,11 +1453,11 @@
        "venue": "Wallsport-Areena TN A"
       },
       "pid": "4416468",
-      "live": "14.07",
+      "live": "14.09",
       "liveInfo": "1. jakso",
       "liveClock": {
-       "s": 0,
-       "at": 1797077232881,
+       "s": 59,
+       "at": 1797077364685,
        "on": false,
        "max": 2100
       }
@@ -1659,13 +1659,14 @@
        "venue": "Wallsport-Areena TN B"
       },
       "pid": "4416487",
-      "live": "14.07",
+      "live": "14.09",
       "liveClock": {
        "s": 0,
-       "at": 1797077234062,
+       "at": 1797077365825,
        "on": false,
        "max": 2100
-      }
+      },
+      "liveInfo": "1. jakso"
      },
      {
       "date": "2026-12-19",

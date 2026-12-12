@@ -4,7 +4,7 @@
  "turnaukset": {},
  "live": {
   "4416468": {
-   "klo": "14.07",
+   "klo": "14.09",
    "status": "Live",
    "fs": [
     "0",
@@ -56,7 +56,7 @@
    "yla": [
     "Näin uusit Pelipassin kaudelle 2027 >>",
     "SJK-j/kulta",
-    "00:00",
+    "00:59",
     "0 – 0",
     "VPS J/Musta",
     "Länsi Jalkapallo 2027",
@@ -67,7 +67,7 @@
     "LOHKO C2",
     "1. PUOLIAIKA",
     "SJK-j/kulta",
-    "00:00",
+    "00:59",
     "0 – 0",
     "VPS J/Musta",
     "Ennuste",
@@ -75,8 +75,8 @@
    ]
   },
   "4416487": {
-   "klo": "14.07",
-   "status": "Fixture",
+   "klo": "14.09",
+   "status": "Live",
    "fs": [
     "0",
     "0"
@@ -92,8 +92,8 @@
    "kentat": {
     "competition_status": "published",
     "category_live": "1",
-    "status": "Fixture",
-    "matchcard_status": "Preliminary",
+    "status": "Live",
+    "matchcard_status": "Locked",
     "fs_A": "0",
     "fs_B": "0",
     "can_start_live": 1,
@@ -105,7 +105,10 @@
     "win_period_count": "2",
     "period_count_fixed": "0",
     "period_min": "35",
+    "live_period": "1",
+    "live_time": "00:00:00",
     "live_time_mmss": "00:00",
+    "live_minutes": 0,
     "live_A": "0",
     "live_B": "0",
     "live_timeouts_A": 0,
@@ -115,7 +118,9 @@
     "periods_played": 0,
     "live_fouls_A": 0,
     "live_fouls_B": 0,
-    "live_timer_on": 0,
+    "live_timer_start": "0000-00-00 00:00:00",
+    "live_timer_start_time": "00:00:00",
+    "live_timer_on": "0",
     "lineups_public": 1,
     "lineups_published": 1
    },
