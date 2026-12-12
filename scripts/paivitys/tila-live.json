@@ -4,7 +4,7 @@
  "turnaukset": {},
  "live": {
   "4416468": {
-   "klo": "14.43",
+   "klo": "14.44",
    "status": "Live",
    "fs": [
     "6",
@@ -59,7 +59,7 @@
    "yla": [
     "Näin uusit Pelipassin kaudelle 2027 >>",
     "SJK-j/kulta",
-    "35:03",
+    "35:00",
     "6 – 0",
     "VPS J/Musta",
     "Länsi Jalkapallo 2027",
@@ -68,7 +68,7 @@
     "WallSport-Areena TN A, Seinäjoki",
     "P12 KARSINTA YKKÖSEEN",
     "LOHKO C2",
-    "1. PUOLIAIKA",
+    "TAUKO",
     "SJK-j/kulta",
     "Ylinen-Luopa   6'",
     "Sorvisto   12'",
@@ -76,15 +76,16 @@
     "Oma maali   23'",
     "Mäkinen   30'",
     "Vierunketo   35'",
-    "35:03",
+    "35:00",
     "6 – 0",
+    "(6–0)",
     "VPS J/Musta",
     "Ennuste",
     "-4°C"
    ]
   },
   "4416487": {
-   "klo": "14.43",
+   "klo": "14.44",
    "status": "Live",
    "fs": [
     "4",
@@ -93,7 +94,7 @@
    "tulokset": [
     [
      4,
-     0
+     1
     ]
    ],
    "ohi": false,
@@ -139,8 +140,8 @@
    "yla": [
     "Näin uusit Pelipassin kaudelle 2027 >>",
     "SJK-j/musta",
-    "33:32",
-    "4 – 0",
+    "34:39",
+    "4 – 1",
     "VPS J/Musta -16",
     "Länsi Jalkapallo 2027",
     "Ottelu 11736",
@@ -153,9 +154,10 @@
     "Mukari   1'",
     "Uusi-Laitila   21' 22'",
     "Pirttimäki   31'",
-    "33:32",
-    "4 – 0",
+    "34:39",
+    "4 – 1",
     "VPS J/Musta -16",
+    "Pihlajaniemi   34'",
     "Ennuste",
     "-4°C"
    ]
