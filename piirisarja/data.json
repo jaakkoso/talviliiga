@@ -1445,7 +1445,7 @@
       "away": "VPS J/Musta",
       "score": [
        [
-        6,
+        7,
         0
        ]
       ],
@@ -1481,17 +1481,22 @@
          "min": 35,
          "side": "h",
          "no": 42
+        },
+        {
+         "min": 37,
+         "side": "h",
+         "no": 15
         }
        ],
        "ht": "6–0"
       },
       "pid": "4416468",
-      "live": "14.51",
+      "live": "14.52",
       "liveInfo": "2. jakso",
       "liveClock": {
-       "s": 2123,
-       "at": 1797079868982,
-       "on": false,
+       "s": 2189,
+       "at": 1797079935658,
+       "on": true,
        "max": 2100
       },
       "veo": "https://live.veo.co/matches/e00b9ce6-05d0-4de5-9fa5-ef7f0ddfe7f7@1797077317737",
@@ -1722,11 +1727,11 @@
        "ht": "4–1"
       },
       "pid": "4416487",
-      "live": "14.51",
+      "live": "14.52",
       "liveClock": {
-       "s": 2146,
-       "at": 1797079870335,
-       "on": false,
+       "s": 2212,
+       "at": 1797079936737,
+       "on": true,
        "max": 2100
       },
       "liveInfo": "2. jakso",
