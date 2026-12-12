@@ -4,15 +4,15 @@
  "turnaukset": {},
  "live": {
   "4416468": {
-   "klo": "14.36",
+   "klo": "14.39",
    "status": "Live",
    "fs": [
-    "4",
+    "5",
     "0"
    ],
    "tulokset": [
     [
-     4,
+     5,
      0
     ]
    ],
@@ -23,7 +23,7 @@
     "category_live": "1",
     "status": "Live",
     "matchcard_status": "Locked",
-    "fs_A": "4",
+    "fs_A": "5",
     "fs_B": "0",
     "can_start_live": 1,
     "lineups_filled": 1,
@@ -36,12 +36,12 @@
     "period_count_fixed": "0",
     "period_min": "35",
     "live_period": "1",
-    "live_time": "00:22:29",
-    "live_time_mmss": "22:29",
-    "live_minutes": 22,
-    "live_A": "4",
+    "live_time": "00:29:40",
+    "live_time_mmss": "29:40",
+    "live_minutes": 29,
+    "live_A": "5",
     "live_B": "0",
-    "live_ps_A": "4",
+    "live_ps_A": "5",
     "live_ps_B": "0",
     "live_timeouts_A": 0,
     "live_timeouts_B": 0,
@@ -59,8 +59,8 @@
    "yla": [
     "Näin uusit Pelipassin kaudelle 2027 >>",
     "SJK-j/kulta",
-    "28:26",
-    "4 – 0",
+    "30:38",
+    "5 – 0",
     "VPS J/Musta",
     "Länsi Jalkapallo 2027",
     "Ottelu 11719",
@@ -74,15 +74,16 @@
     "Sorvisto   12'",
     "Paavola   12'",
     "Oma maali   23'",
-    "28:26",
-    "4 – 0",
+    "Mäkinen   30'",
+    "30:38",
+    "5 – 0",
     "VPS J/Musta",
     "Ennuste",
     "-4°C"
    ]
   },
   "4416487": {
-   "klo": "14.36",
+   "klo": "14.39",
    "status": "Live",
    "fs": [
     "3",
@@ -137,7 +138,7 @@
    "yla": [
     "Näin uusit Pelipassin kaudelle 2027 >>",
     "SJK-j/musta",
-    "26:55",
+    "29:07",
     "3 – 0",
     "VPS J/Musta -16",
     "Länsi Jalkapallo 2027",
@@ -150,7 +151,7 @@
     "SJK-j/musta",
     "Mukari   1'",
     "Uusi-Laitila   21' 22'",
-    "26:55",
+    "29:07",
     "3 – 0",
     "VPS J/Musta -16",
     "Ennuste",
