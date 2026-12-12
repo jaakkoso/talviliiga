@@ -4,7 +4,7 @@
  "turnaukset": {},
  "live": {
   "4416468": {
-   "klo": "14.05",
+   "klo": "14.07",
    "status": "Live",
    "fs": [
     "0",
@@ -75,15 +75,20 @@
    ]
   },
   "4416487": {
-   "klo": "14.05",
+   "klo": "14.07",
    "status": "Fixture",
    "fs": [
     "0",
     "0"
    ],
-   "tulokset": [],
+   "tulokset": [
+    [
+     0,
+     0
+    ]
+   ],
    "ohi": false,
-   "alkanut": false,
+   "alkanut": true,
    "kentat": {
     "competition_status": "published",
     "category_live": "1",
@@ -117,8 +122,8 @@
    "yla": [
     "Näin uusit Pelipassin kaudelle 2027 >>",
     "SJK-j/musta",
-    "la 12.12.",
-    "14:10",
+    "00:00",
+    "0 – 0",
     "VPS J/Musta -16",
     "Länsi Jalkapallo 2027",
     "Ottelu 11736",
@@ -126,9 +131,10 @@
     "WallSport-Areena TN B, Seinäjoki",
     "P12 KARSINTA YKKÖSEEN",
     "LOHKO C3",
-    "KLO",
+    "1. PUOLIAIKA",
     "SJK-j/musta",
-    "14:10",
+    "00:00",
+    "0 – 0",
     "VPS J/Musta -16",
     "Ennuste",
     "-4°C"

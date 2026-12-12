@@ -1453,11 +1453,11 @@
        "venue": "Wallsport-Areena TN A"
       },
       "pid": "4416468",
-      "live": "14.05",
+      "live": "14.07",
       "liveInfo": "1. jakso",
       "liveClock": {
        "s": 0,
-       "at": 1797077164084,
+       "at": 1797077232881,
        "on": false,
        "max": 2100
       }
@@ -1649,11 +1649,23 @@
       "time": "14.10",
       "home": "SJK-j/musta",
       "away": "VPS J/Musta -16",
-      "score": null,
+      "score": [
+       [
+        0,
+        0
+       ]
+      ],
       "d": {
        "venue": "Wallsport-Areena TN B"
       },
-      "pid": "4416487"
+      "pid": "4416487",
+      "live": "14.07",
+      "liveClock": {
+       "s": 0,
+       "at": 1797077234062,
+       "on": false,
+       "max": 2100
+      }
      },
      {
       "date": "2026-12-19",
