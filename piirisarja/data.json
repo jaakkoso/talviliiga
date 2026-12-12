@@ -1453,12 +1453,12 @@
        "venue": "Wallsport-Areena TN A"
       },
       "pid": "4416468",
-      "live": "14.09",
+      "live": "14.11",
       "liveInfo": "1. jakso",
       "liveClock": {
-       "s": 59,
-       "at": 1797077364685,
-       "on": false,
+       "s": 191,
+       "at": 1797077495991,
+       "on": true,
        "max": 2100
       }
      },
@@ -1651,19 +1651,26 @@
       "away": "VPS J/Musta -16",
       "score": [
        [
-        0,
+        1,
         0
        ]
       ],
       "d": {
-       "venue": "Wallsport-Areena TN B"
+       "venue": "Wallsport-Areena TN B",
+       "goals": [
+        {
+         "min": 1,
+         "side": "h",
+         "no": 71
+        }
+       ]
       },
       "pid": "4416487",
-      "live": "14.09",
+      "live": "14.11",
       "liveClock": {
-       "s": 0,
-       "at": 1797077365825,
-       "on": false,
+       "s": 100,
+       "at": 1797077497104,
+       "on": true,
        "max": 2100
       },
       "liveInfo": "1. jakso"
