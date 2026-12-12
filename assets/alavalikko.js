@@ -25,6 +25,24 @@
   });
   document.body.appendChild(nav);
   document.documentElement.classList.add('has-tabbar');
+  // iOS (erityisesti kotinäytön sovellus): position:fixed + bottom voi jäädä vierityksen tai sovellukseen palaamisen jälkeen
+  // keskelle näyttöä. Sijoitetaan valikko näkyvän alueen (visualViewport) alareunaan aina, kun näkymä muuttuu.
+  var koetin = document.createElement('div');
+  koetin.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;padding-bottom:env(safe-area-inset-bottom,0px)';
+  document.body.appendChild(koetin);
+  function kiinnita() {
+    var vv = window.visualViewport; if (!vv || getComputedStyle(nav).display === 'none') return;
+    var turva = parseFloat(getComputedStyle(koetin).paddingBottom) || 0;
+    nav.style.bottom = 'auto';
+    nav.style.top = Math.round(vv.offsetTop + vv.height - nav.offsetHeight - 10 - turva) + 'px';
+  }
+  kiinnita();
+  if (window.visualViewport) { visualViewport.addEventListener('resize', kiinnita); visualViewport.addEventListener('scroll', kiinnita); }
+  window.addEventListener('scroll', kiinnita, { passive: true });
+  window.addEventListener('resize', kiinnita);
+  window.addEventListener('pageshow', kiinnita);
+  window.addEventListener('orientationchange', function () { setTimeout(kiinnita, 300); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) setTimeout(kiinnita, 50); });
   // Live-pallo: etusivun skripti lisää sen ylävalikkoon, peilataan se alavalikkoon
   new MutationObserver(function () {
     [].forEach.call(menu.querySelectorAll('a'), function (a, i) {
