@@ -4,7 +4,7 @@
  "turnaukset": {},
  "live": {
   "4416468": {
-   "klo": "14.40",
+   "klo": "14.42",
    "status": "Live",
    "fs": [
     "5",
@@ -59,7 +59,7 @@
    "yla": [
     "Näin uusit Pelipassin kaudelle 2027 >>",
     "SJK-j/kulta",
-    "31:46",
+    "33:57",
     "5 – 0",
     "VPS J/Musta",
     "Länsi Jalkapallo 2027",
@@ -75,7 +75,7 @@
     "Paavola   12'",
     "Oma maali   23'",
     "Mäkinen   30'",
-    "31:46",
+    "33:57",
     "5 – 0",
     "VPS J/Musta",
     "Ennuste",
@@ -83,10 +83,10 @@
    ]
   },
   "4416487": {
-   "klo": "14.40",
+   "klo": "14.42",
    "status": "Live",
    "fs": [
-    "3",
+    "4",
     "0"
    ],
    "tulokset": [
@@ -102,7 +102,7 @@
     "category_live": "1",
     "status": "Live",
     "matchcard_status": "Locked",
-    "fs_A": "3",
+    "fs_A": "4",
     "fs_B": "0",
     "can_start_live": 1,
     "lineups_filled": 1,
@@ -115,12 +115,12 @@
     "period_count_fixed": "0",
     "period_min": "35",
     "live_period": "1",
-    "live_time": "00:25:41",
-    "live_time_mmss": "25:41",
-    "live_minutes": 25,
-    "live_A": "3",
+    "live_time": "00:30:01",
+    "live_time_mmss": "30:01",
+    "live_minutes": 30,
+    "live_A": "4",
     "live_B": "0",
-    "live_ps_A": "3",
+    "live_ps_A": "4",
     "live_ps_B": "0",
     "live_timeouts_A": 0,
     "live_timeouts_B": 0,
@@ -138,7 +138,7 @@
    "yla": [
     "Näin uusit Pelipassin kaudelle 2027 >>",
     "SJK-j/musta",
-    "30:15",
+    "32:26",
     "4 – 0",
     "VPS J/Musta -16",
     "Länsi Jalkapallo 2027",
@@ -152,7 +152,7 @@
     "Mukari   1'",
     "Uusi-Laitila   21' 22'",
     "Pirttimäki   31'",
-    "30:15",
+    "32:26",
     "4 – 0",
     "VPS J/Musta -16",
     "Ennuste",
