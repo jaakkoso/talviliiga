@@ -4,7 +4,7 @@
  "turnaukset": {},
  "live": {
   "4416468": {
-   "klo": "14.17",
+   "klo": "14.19",
    "status": "Live",
    "fs": [
     "1",
@@ -36,9 +36,9 @@
     "period_count_fixed": "0",
     "period_min": "35",
     "live_period": "1",
-    "live_time": "00:05:13",
-    "live_time_mmss": "05:13",
-    "live_minutes": 5,
+    "live_time": "00:10:17",
+    "live_time_mmss": "10:17",
+    "live_minutes": 10,
     "live_A": "1",
     "live_B": "0",
     "live_ps_A": "1",
@@ -59,7 +59,7 @@
    "yla": [
     "Näin uusit Pelipassin kaudelle 2027 >>",
     "SJK-j/kulta",
-    "08:42",
+    "10:53",
     "1 – 0",
     "VPS J/Musta",
     "Länsi Jalkapallo 2027",
@@ -71,7 +71,7 @@
     "1. PUOLIAIKA",
     "SJK-j/kulta",
     "Ylinen-Luopa   6'",
-    "08:42",
+    "10:53",
     "1 – 0",
     "VPS J/Musta",
     "Ennuste",
@@ -79,7 +79,7 @@
    ]
   },
   "4416487": {
-   "klo": "14.17",
+   "klo": "14.19",
    "status": "Live",
    "fs": [
     "1",
@@ -134,7 +134,7 @@
    "yla": [
     "Näin uusit Pelipassin kaudelle 2027 >>",
     "SJK-j/musta",
-    "07:11",
+    "09:22",
     "1 – 0",
     "VPS J/Musta -16",
     "Länsi Jalkapallo 2027",
@@ -146,7 +146,7 @@
     "1. PUOLIAIKA",
     "SJK-j/musta",
     "Mukari   1'",
-    "07:11",
+    "09:22",
     "1 – 0",
     "VPS J/Musta -16",
     "Ennuste",
