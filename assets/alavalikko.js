@@ -26,17 +26,25 @@
   document.body.appendChild(nav);
   document.documentElement.classList.add('has-tabbar');
   // iOS (erityisesti kotinäytön sovellus): position:fixed + bottom voi jäädä vierityksen tai sovellukseen palaamisen jälkeen
-  // keskelle näyttöä. Sijoitetaan valikko näkyvän alueen (visualViewport) alareunaan aina, kun näkymä muuttuu.
+  // keskelle näyttöä. Valikko pidetään CSS:n bottom-kiinnityksessä, ja vain jos sen todellinen paikka poikkeaa näkyvän
+  // alueen (visualViewport) alareunasta, sitä siirretään translateY:llä erotuksen verran. Ilman vikaa siirto on 0.
   var koetin = document.createElement('div');
   koetin.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;padding-bottom:env(safe-area-inset-bottom,0px)';
   document.body.appendChild(koetin);
+  var dy = 0;
   function kiinnita() {
     var vv = window.visualViewport; if (!vv || getComputedStyle(nav).display === 'none') return;
     var turva = parseFloat(getComputedStyle(koetin).paddingBottom) || 0;
-    nav.style.bottom = 'auto';
-    nav.style.top = Math.round(vv.offsetTop + vv.height - nav.offsetHeight - 10 - turva) + 'px';
+    var r = nav.getBoundingClientRect();
+    var tavoite = vv.offsetTop + vv.height - 10 - turva;
+    var uusi = Math.round(dy + tavoite - r.bottom);
+    // Varmistus: siirto ei koskaan vie valikkoa näkyvän alueen ulkopuolelle
+    if (Math.abs(uusi) > vv.height * 0.8) uusi = 0;
+    if (Math.abs(uusi - dy) < 2) return;
+    dy = uusi;
+    nav.style.transform = dy ? 'translateX(-50%) translateY(' + dy + 'px)' : '';
   }
-  kiinnita();
+  setTimeout(kiinnita, 0);
   if (window.visualViewport) { visualViewport.addEventListener('resize', kiinnita); visualViewport.addEventListener('scroll', kiinnita); }
   window.addEventListener('scroll', kiinnita, { passive: true });
   window.addEventListener('resize', kiinnita);
