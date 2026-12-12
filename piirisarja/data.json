@@ -1445,19 +1445,26 @@
       "away": "VPS J/Musta",
       "score": [
        [
-        0,
+        1,
         0
        ]
       ],
       "d": {
-       "venue": "Wallsport-Areena TN A"
+       "venue": "Wallsport-Areena TN A",
+       "goals": [
+        {
+         "min": 6,
+         "side": "h",
+         "no": 15
+        }
+       ]
       },
       "pid": "4416468",
-      "live": "14.13",
+      "live": "14.14",
       "liveInfo": "1. jakso",
       "liveClock": {
-       "s": 323,
-       "at": 1797077628604,
+       "s": 390,
+       "at": 1797077695225,
        "on": true,
        "max": 2100
       },
@@ -1668,10 +1675,10 @@
        ]
       },
       "pid": "4416487",
-      "live": "14.13",
+      "live": "14.14",
       "liveClock": {
-       "s": 233,
-       "at": 1797077630010,
+       "s": 299,
+       "at": 1797077696301,
        "on": true,
        "max": 2100
       },
