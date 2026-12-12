@@ -1383,29 +1383,29 @@
     "rows": [
      {
       "pos": 1,
-      "team": "KuRy",
-      "o": 0,
-      "v": 0,
+      "team": "SJK-j/kulta",
+      "o": 1,
+      "v": 1,
       "t": 0,
       "h": 0,
-      "gf": 0,
-      "ga": 0,
-      "p": 0
+      "gf": 10,
+      "ga": 1,
+      "p": 3
      },
      {
       "pos": 2,
-      "team": "SJK-j/kulta",
-      "o": 0,
-      "v": 0,
+      "team": "KuRy",
+      "o": 1,
+      "v": 1,
       "t": 0,
       "h": 0,
-      "gf": 0,
+      "gf": 7,
       "ga": 0,
-      "p": 0
+      "p": 3
      },
      {
       "pos": 3,
-      "team": "Sepsi-78/Sininen",
+      "team": "WFA YJ",
       "o": 0,
       "v": 0,
       "t": 0,
@@ -1416,24 +1416,24 @@
      },
      {
       "pos": 4,
-      "team": "VPS J/Musta",
-      "o": 0,
+      "team": "Sepsi-78/Sininen",
+      "o": 1,
       "v": 0,
       "t": 0,
-      "h": 0,
+      "h": 1,
       "gf": 0,
-      "ga": 0,
+      "ga": 7,
       "p": 0
      },
      {
       "pos": 5,
-      "team": "WFA YJ",
-      "o": 0,
+      "team": "VPS J/Musta",
+      "o": 1,
       "v": 0,
       "t": 0,
-      "h": 0,
-      "gf": 0,
-      "ga": 0,
+      "h": 1,
+      "gf": 1,
+      "ga": 10,
       "p": 0
      }
     ],
@@ -1450,76 +1450,22 @@
        ]
       ],
       "d": {
-       "venue": "Wallsport-Areena TN A",
-       "goals": [
-        {
-         "min": 6,
-         "side": "h",
-         "no": 15
-        },
-        {
-         "min": 12,
-         "side": "h",
-         "no": 16
-        },
-        {
-         "min": 12,
-         "side": "h",
-         "no": 52
-        },
-        {
-         "min": 23,
-         "side": "h",
-         "og": true
-        },
-        {
-         "min": 30,
-         "side": "h",
-         "no": 36
-        },
-        {
-         "min": 35,
-         "side": "h",
-         "no": 42
-        },
-        {
-         "min": 37,
-         "side": "h",
-         "no": 15
-        },
-        {
-         "min": 54,
-         "side": "h",
-         "no": 36
-        },
-        {
-         "min": 59,
-         "side": "h",
-         "no": 36
-        },
-        {
-         "min": 61,
-         "side": "h",
-         "no": 17
-        },
-        {
-         "min": 70,
-         "side": "a",
-         "no": 54
-        }
-       ],
-       "ht": "6–0"
+       "venue": "Wallsport-Areena TN A"
       },
       "pid": "4416468",
-      "veo": "https://live.veo.co/matches/e00b9ce6-05d0-4de5-9fa5-ef7f0ddfe7f7@1797077317737",
-      "veoVastustaja": true
+      "veo": "https://live.veo.co/matches/e00b9ce6-05d0-4de5-9fa5-ef7f0ddfe7f7@1797077317737"
      },
      {
       "date": "2026-12-12",
       "time": "15.00",
       "home": "KuRy",
       "away": "Sepsi-78/Sininen",
-      "score": null,
+      "score": [
+       [
+        7,
+        0
+       ]
+      ],
       "d": {
        "venue": "Karhupalloareena TN"
       }
@@ -1622,27 +1568,16 @@
      {
       "pos": 2,
       "team": "SJK-j/musta",
-      "o": 1,
-      "v": 0,
+      "o": 2,
+      "v": 1,
       "t": 0,
       "h": 1,
-      "gf": 0,
-      "ga": 7,
-      "p": 0
+      "gf": 9,
+      "ga": 9,
+      "p": 3
      },
      {
       "pos": 3,
-      "team": "VPS J/Musta -16",
-      "o": 1,
-      "v": 0,
-      "t": 0,
-      "h": 1,
-      "gf": 2,
-      "ga": 23,
-      "p": 0
-     },
-     {
-      "pos": 4,
       "team": "Virkiä/valkoinen",
       "o": 0,
       "v": 0,
@@ -1653,7 +1588,7 @@
       "p": 0
      },
      {
-      "pos": 5,
+      "pos": 4,
       "team": "VIFK/Blå",
       "o": 0,
       "v": 0,
@@ -1661,6 +1596,17 @@
       "h": 0,
       "gf": 0,
       "ga": 0,
+      "p": 0
+     },
+     {
+      "pos": 5,
+      "team": "VPS J/Musta -16",
+      "o": 2,
+      "v": 0,
+      "t": 0,
+      "h": 2,
+      "gf": 4,
+      "ga": 32,
       "p": 0
      }
     ],
@@ -1708,65 +1654,7 @@
        ]
       ],
       "d": {
-       "venue": "Wallsport-Areena TN B",
-       "goals": [
-        {
-         "min": 1,
-         "side": "h",
-         "no": 71
-        },
-        {
-         "min": 21,
-         "side": "h",
-         "no": 91
-        },
-        {
-         "min": 22,
-         "side": "h",
-         "no": 91
-        },
-        {
-         "min": 31,
-         "side": "h",
-         "no": 29
-        },
-        {
-         "min": 34,
-         "side": "a",
-         "no": 34
-        },
-        {
-         "min": 46,
-         "side": "h",
-         "no": 72
-        },
-        {
-         "min": 48,
-         "side": "h",
-         "no": 71
-        },
-        {
-         "min": 52,
-         "side": "a",
-         "no": 15
-        },
-        {
-         "min": 62,
-         "side": "h",
-         "no": 88
-        },
-        {
-         "min": 66,
-         "side": "h",
-         "no": 65
-        },
-        {
-         "min": 68,
-         "side": "h",
-         "no": 23
-        }
-       ],
-       "ht": "4–1"
+       "venue": "Wallsport-Areena TN B"
       },
       "pid": "4416487",
       "veo": "https://live.veo.co/matches/1c3f7320-63d0-448c-82f0-0c66c9695bd2@1797077277897"
