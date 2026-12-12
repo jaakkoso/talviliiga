@@ -4,7 +4,7 @@
  "turnaukset": {},
  "live": {
   "4416468": {
-   "klo": "15.23",
+   "klo": "15.25",
    "status": "Live",
    "fs": [
     "7",
@@ -60,7 +60,7 @@
    "yla": [
     "Näin uusit Pelipassin kaudelle 2027 >>",
     "SJK-j/kulta",
-    "67:15",
+    "69:27",
     "7 – 0",
     "VPS J/Musta",
     "Länsi Jalkapallo 2027",
@@ -77,14 +77,14 @@
     "Oma maali   23'",
     "Mäkinen   30'",
     "Vierunketo   35'",
-    "67:15",
+    "69:27",
     "7 – 0",
     "(6–0)",
     "VPS J/Musta"
    ]
   },
   "4416487": {
-   "klo": "15.23",
+   "klo": "15.25",
    "status": "Live",
    "fs": [
     "9",
@@ -117,9 +117,9 @@
     "period_count_fixed": "0",
     "period_min": "35",
     "live_period": "2",
-    "live_time": "00:32:24",
-    "live_time_mmss": "32:24",
-    "live_minutes": 67,
+    "live_time": "00:34:15",
+    "live_time_mmss": "34:15",
+    "live_minutes": 69,
     "live_A": "9",
     "live_B": "2",
     "live_ps_A": "5",
@@ -140,7 +140,7 @@
    "yla": [
     "Näin uusit Pelipassin kaudelle 2027 >>",
     "SJK-j/musta",
-    "67:38",
+    "69:50",
     "9 – 2",
     "VPS J/Musta -16",
     "Länsi Jalkapallo 2027",
@@ -158,7 +158,7 @@
     "Pajuniemi   62'",
     "Orrenmaa   66'",
     "Hangasluoma   68'",
-    "67:38",
+    "69:50",
     "9 – 2",
     "(4–1)",
     "VPS J/Musta -16",
