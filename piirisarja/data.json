@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "source": "Palloliiton tulospalvelu",
  "teams": [
   {
@@ -1405,17 +1405,6 @@
      },
      {
       "pos": 3,
-      "team": "WFA YJ",
-      "o": 0,
-      "v": 0,
-      "t": 0,
-      "h": 0,
-      "gf": 0,
-      "ga": 0,
-      "p": 0
-     },
-     {
-      "pos": 4,
       "team": "Sepsi-78/Sininen",
       "o": 1,
       "v": 0,
@@ -1426,7 +1415,7 @@
       "p": 0
      },
      {
-      "pos": 5,
+      "pos": 4,
       "team": "VPS J/Musta",
       "o": 1,
       "v": 0,
@@ -1434,6 +1423,17 @@
       "h": 1,
       "gf": 1,
       "ga": 10,
+      "p": 0
+     },
+     {
+      "pos": 5,
+      "team": "WFA YJ",
+      "o": 0,
+      "v": 0,
+      "t": 0,
+      "h": 0,
+      "gf": 0,
+      "ga": 0,
       "p": 0
      }
     ],
