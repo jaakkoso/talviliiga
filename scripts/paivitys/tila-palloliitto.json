@@ -1,8 +1,8 @@
 {
  "piirisarjat": {
   "SJK-j/musta -15": {
-   "ottelut": 4,
-   "pelatut": 2,
+   "ottelut": 2,
+   "pelatut": 0,
    "taulukot": 3
   },
   "SJK-j/kulta": {
@@ -58,5 +58,20 @@
   "SJK-j/musta -15: haku palautti vähemmän pelattuja otteluita kuin ennen, vanhat säilytetty",
   "SJK-j/kulta: haku palautti vähemmän pelattuja otteluita kuin ennen, vanhat säilytetty"
  ],
- "diagnoosi": {}
+ "diagnoosi": {
+  "35138118": {
+   "url": "https://tulospalvelu.palloliitto.fi/team/35138118/results",
+   "otsikko": "Tulospalvelu",
+   "main": true,
+   "teksti": "This website uses cookies We use cookies to personalise content and ads, to provide social media features and to analyse our traffic. We also share information about your use of our site with our social media, advertising and analytics partners who may combine it with other information that you’ve provided to them or that they’ve collected from your use of their services. Show details Allow all Customize Deny KAUPPA TULOSPALVELU OTTELUT SARJAT SEURAT KUNNAT KENTÄT KALENTERI TURNAUKSET KAUDET SUO",
+   "rest": [
+    {
+     "url": "https://spl.torneopal.net/taso/rest/getCities?hash=…",
+     "status": 200,
+     "koko": 49438,
+     "alku": "{\"call\":{\"parameters\":{},\"logged_in\":false,\"method\":\"getCities\",\"status\":\"ok\",\"result_time\":0.379,\"apilevel\":\"1\",\"time_stamp\":1797314234},\"cities\":[{\"city_id\":\"20\",\"name\":\"Akaa\",\"area\":\"spllansi\",\"area_name\":\"L\\u00e4ntinen\",\"pitch_count\":{\"grass\":\"3\",\"artificial\":\"2\",\"gravel\":\"1\",\"indoorvenue\":\"0\",\""
+    }
+   ]
+  }
+ }
 }
