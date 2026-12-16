@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "source": "Palloliiton tulospalvelu",
  "teams": [
   {
@@ -1383,6 +1383,17 @@
     "rows": [
      {
       "pos": 1,
+      "team": "WFA YJ",
+      "o": 1,
+      "v": 1,
+      "t": 0,
+      "h": 0,
+      "gf": 15,
+      "ga": 1,
+      "p": 3
+     },
+     {
+      "pos": 2,
       "team": "SJK-j/kulta",
       "o": 1,
       "v": 1,
@@ -1393,18 +1404,18 @@
       "p": 3
      },
      {
-      "pos": 2,
+      "pos": 3,
       "team": "KuRy",
-      "o": 1,
+      "o": 2,
       "v": 1,
       "t": 0,
-      "h": 0,
-      "gf": 7,
-      "ga": 0,
+      "h": 1,
+      "gf": 8,
+      "ga": 15,
       "p": 3
      },
      {
-      "pos": 3,
+      "pos": 4,
       "team": "Sepsi-78/Sininen",
       "o": 1,
       "v": 0,
@@ -1415,7 +1426,7 @@
       "p": 0
      },
      {
-      "pos": 4,
+      "pos": 5,
       "team": "VPS J/Musta",
       "o": 1,
       "v": 0,
@@ -1423,17 +1434,6 @@
       "h": 1,
       "gf": 1,
       "ga": 10,
-      "p": 0
-     },
-     {
-      "pos": 5,
-      "team": "WFA YJ",
-      "o": 0,
-      "v": 0,
-      "t": 0,
-      "h": 0,
-      "gf": 0,
-      "ga": 0,
       "p": 0
      }
     ],
@@ -1475,7 +1475,12 @@
       "time": "16.45",
       "home": "WFA YJ",
       "away": "KuRy",
-      "score": null,
+      "score": [
+       [
+        15,
+        1
+       ]
+      ],
       "d": {
        "venue": "Veo Arena A"
       }
