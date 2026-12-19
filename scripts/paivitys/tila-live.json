@@ -4,15 +4,15 @@
  "turnaukset": {},
  "live": {
   "4416470": {
-   "klo": "12.56",
+   "klo": "12.57",
    "status": "Live",
    "fs": [
-    "1",
+    "2",
     "0"
    ],
    "tulokset": [
     [
-     1,
+     2,
      0
     ]
    ],
@@ -23,7 +23,7 @@
     "category_live": "1",
     "status": "Live",
     "matchcard_status": "Locked",
-    "fs_A": "1",
+    "fs_A": "2",
     "fs_B": "0",
     "can_start_live": 1,
     "lineups_filled": 1,
@@ -36,12 +36,12 @@
     "period_count_fixed": "0",
     "period_min": "35",
     "live_period": "1",
-    "live_time": "00:09:27",
-    "live_time_mmss": "09:27",
-    "live_minutes": 9,
-    "live_A": "1",
+    "live_time": "00:11:41",
+    "live_time_mmss": "11:41",
+    "live_minutes": 11,
+    "live_A": "2",
     "live_B": "0",
-    "live_ps_A": "1",
+    "live_ps_A": "2",
     "live_ps_B": "0",
     "live_timeouts_A": 0,
     "live_timeouts_B": 0,
@@ -60,7 +60,7 @@
     "Näin uusit Pelipassin kaudelle 2027 >>",
     "WFA YJ",
     "00:00",
-    "1 – 0",
+    "2 – 0",
     "SJK-j/kulta",
     "Länsi Jalkapallo 2027",
     "Ottelu 11721",
@@ -71,8 +71,9 @@
     "1. PUOLIAIKA",
     "WFA YJ",
     "Määttä   4'",
+    "Nikkari   12'",
     "00:00",
-    "1 – 0",
+    "2 – 0",
     "SJK-j/kulta",
     "Ennuste",
     "1°C"
