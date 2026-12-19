@@ -1500,11 +1500,11 @@
        "venue": "Veo Arena A"
       },
       "pid": "4416470",
-      "live": "12.44",
+      "live": "12.46",
       "liveInfo": "1. jakso",
       "liveClock": {
        "s": 0,
-       "at": 1797677066273,
+       "at": 1797677194773,
        "on": false,
        "max": 2100
       }
