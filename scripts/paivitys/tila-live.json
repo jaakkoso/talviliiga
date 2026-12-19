@@ -4,7 +4,7 @@
  "turnaukset": {},
  "live": {
   "4416470": {
-   "klo": "12.46",
+   "klo": "12.48",
    "status": "Live",
    "fs": [
     "0",
@@ -35,9 +35,9 @@
     "period_count_fixed": "0",
     "period_min": "35",
     "live_period": "1",
-    "live_time": "00:00:28",
-    "live_time_mmss": "00:28",
-    "live_minutes": 0,
+    "live_time": "00:02:27",
+    "live_time_mmss": "02:27",
+    "live_minutes": 2,
     "live_A": "0",
     "live_B": "0",
     "live_timeouts_A": 0,
