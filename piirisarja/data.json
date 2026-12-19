@@ -1490,11 +1490,24 @@
       "time": "12.45",
       "home": "WFA YJ",
       "away": "SJK-j/kulta",
-      "score": null,
+      "score": [
+       [
+        0,
+        0
+       ]
+      ],
       "d": {
        "venue": "Veo Arena A"
       },
-      "pid": "4416470"
+      "pid": "4416470",
+      "live": "12.42",
+      "liveInfo": "1. jakso",
+      "liveClock": {
+       "s": 0,
+       "at": 1797676938627,
+       "on": false,
+       "max": 2100
+      }
      },
      {
       "date": "2026-12-20",
