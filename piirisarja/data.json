@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-16",
+ "updated": "2026-12-19",
  "source": "Palloliiton tulospalvelu",
  "teams": [
   {
@@ -1493,7 +1493,8 @@
       "score": null,
       "d": {
        "venue": "Veo Arena A"
-      }
+      },
+      "pid": "4416470"
      },
      {
       "date": "2026-12-20",
