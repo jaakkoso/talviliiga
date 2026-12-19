@@ -4,7 +4,7 @@
  "turnaukset": {},
  "live": {
   "4416470": {
-   "klo": "13.10",
+   "klo": "13.12",
    "status": "Live",
    "fs": [
     "3",
@@ -36,9 +36,9 @@
     "period_count_fixed": "0",
     "period_min": "35",
     "live_period": "1",
-    "live_time": "00:24:28",
-    "live_time_mmss": "24:28",
-    "live_minutes": 24,
+    "live_time": "00:26:28",
+    "live_time_mmss": "26:28",
+    "live_minutes": 26,
     "live_A": "3",
     "live_B": "1",
     "live_ps_A": "3",
@@ -76,9 +76,7 @@
     "00:00",
     "3 – 1",
     "SJK-j/kulta",
-    "Mettälä   18'",
-    "Ennuste",
-    "1°C"
+    "Mettälä   18'"
    ]
   }
  },
