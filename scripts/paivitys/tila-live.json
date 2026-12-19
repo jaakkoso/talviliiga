@@ -4,7 +4,7 @@
  "turnaukset": {},
  "live": {
   "4416470": {
-   "klo": "13.52",
+   "klo": "13.53",
    "status": "Live",
    "fs": [
     "7",
@@ -13,7 +13,7 @@
    "tulokset": [
     [
      7,
-     2
+     3
     ]
    ],
    "ohi": false,
@@ -61,7 +61,7 @@
     "Näin uusit Pelipassin kaudelle 2027 >>",
     "WFA YJ",
     "35:00",
-    "7 – 2",
+    "7 – 3",
     "SJK-j/kulta",
     "Länsi Jalkapallo 2027",
     "Ottelu 11721",
@@ -75,9 +75,10 @@
     "Nikkari   12' 52'",
     "Lappalainen   25' 43'",
     "35:00",
-    "7 – 2",
+    "7 – 3",
     "SJK-j/kulta",
-    "Mettälä   18' 55'"
+    "Mettälä   18' 55'",
+    "Esala   60'"
    ]
   }
  },
