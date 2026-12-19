@@ -4,7 +4,7 @@
  "turnaukset": {},
  "live": {
   "4416470": {
-   "klo": "14.02",
+   "klo": "14.04",
    "status": "Live",
    "fs": [
     "7",
@@ -16,7 +16,7 @@
      3
     ]
    ],
-   "ohi": false,
+   "ohi": true,
    "alkanut": true,
    "kentat": {
     "competition_status": "published",
@@ -37,9 +37,9 @@
     "period_count_fixed": "0",
     "period_min": "35",
     "live_period": "2",
-    "live_time": "00:33:46",
-    "live_time_mmss": "33:46",
-    "live_minutes": 68,
+    "live_time": "00:35:46",
+    "live_time_mmss": "35:46",
+    "live_minutes": 70,
     "live_A": "7",
     "live_B": "3",
     "live_ps_A": "3",
@@ -60,7 +60,6 @@
    "yla": [
     "Näin uusit Pelipassin kaudelle 2027 >>",
     "WFA YJ",
-    "35:00",
     "7 – 3",
     "SJK-j/kulta",
     "Länsi Jalkapallo 2027",
@@ -69,13 +68,13 @@
     "Veo Arena A, Vaasa",
     "P12 KARSINTA YKKÖSEEN",
     "LOHKO C2",
-    "2. PUOLIAIKA",
+    "PÄÄTTYNYT",
     "WFA YJ",
     "Määttä   4' 33' 56'",
     "Nikkari   12' 52'",
     "Lappalainen   25' 43'",
-    "35:00",
     "7 – 3",
+    "(4–1)",
     "SJK-j/kulta",
     "Mettälä   18' 55'",
     "Esala   60'"
