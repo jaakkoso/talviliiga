@@ -1527,11 +1527,11 @@
        ]
       },
       "pid": "4416470",
-      "live": "13.21",
-      "liveInfo": "1. jakso",
+      "live": "13.23",
+      "liveInfo": "2. jakso",
       "liveClock": {
        "s": 2100,
-       "at": 1797679305602,
+       "at": 1797679433276,
        "on": false,
        "max": 2100
       }
