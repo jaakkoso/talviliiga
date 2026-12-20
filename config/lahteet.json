@@ -176,6 +176,31 @@
     "joukkue": "SJK-j/musta",
     "joukkueId": "35138118"
    }
+  ],
+  "jatko": [
+   {
+    "sijat": [
+     1,
+     2
+    ],
+    "nimi": "P12 Ykkönen",
+    "tyyli": "ylos"
+   },
+   {
+    "sijat": [
+     3
+    ],
+    "nimi": "Ristiinkarsinta",
+    "tyyli": "karsinta"
+   },
+   {
+    "sijat": [
+     4,
+     5
+    ],
+    "nimi": "P12 Kakkonen",
+    "tyyli": "alas"
+   }
   ]
  }
 }

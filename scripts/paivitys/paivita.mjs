@@ -152,7 +152,7 @@ async function paivitaKarsinta(d) {
     groups.push({ name: l.nimi, team: l.joukkue, url, rows, matches });
     tila.piirisarjat[`Karsinta ${l.nimi}`] = { ottelut: matches.length, pelatut: matches.filter(m => m.score).length, taulukko: rows.length };
   }
-  d.karsinta = { name: k.nimi, season: k.kausi, url: k.kategoria + 'tables', groups };
+  d.karsinta = { name: k.nimi, season: k.kausi, url: k.kategoria + 'tables', ...(k.jatko ? { jatko: k.jatko } : {}), groups };
 }
 
 /* Ottelutiedot (aika, kenttä, puoliaikatulos, maalit pelinumeroina) otteluille, joilta ne puuttuvat */

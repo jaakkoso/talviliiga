@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=20261118a">
 <link rel="stylesheet" href="../assets/uusi-ilme.css?v=4">
-<link rel="stylesheet" href="../assets/tumma.css?v=6">
+<link rel="stylesheet" href="../assets/tumma.css?v=7">
 </head>
 <body class="kb kb-glow">
 <header class="kb-top">
@@ -23,7 +23,7 @@
 <main class="kb-page" id="view" aria-live="polite"><p class="note">Ladataan…</p></main>
 <footer id="foot">Lähde: Palloliiton tulospalvelu. Sivustolla ei ole pelaajien nimiä.</footer>
 <script src="../assets/logot/logot.js"></script>
-<script src="../assets/matches.js?v=20261206a"></script>
+<script src="../assets/matches.js?v=20261220a"></script>
 <script src="../assets/tumma.js?v=3"></script>
 <script>
 /* Sarjat: ensin lista (karsinnan lohkot ja kauden sarjat joukkueittain), kortin painallus avaa tiedot (#id). */
@@ -92,7 +92,7 @@
       + K.groups.map(g => {
         const ms = jarj(omat(g)), muut = jarj(g.matches.filter(m => !omat(g).includes(m))), avoimet = ms.filter(m => !m.date).length;
         return `<div class="kb-sech"><h3>${E(g.name)} · ${E(TK.lyh(g.team))}</h3></div>`
-          + withCap(P15.tableHTML({ name: `${K.name} · ${g.name}`, url: g.url, rows: g.rows }, { teamClick: true }), g.team, 'kausi ' + K.season)
+          + withCap(P15.tableHTML({ name: `${K.name} · ${g.name}`, url: g.url, rows: g.rows }, { teamClick: true, jatko: K.jatko }), g.team, 'kausi ' + K.season)
           + `<div data-group="${K.groups.indexOf(g)}"></div>`
           + TK.byDay(ms.map(m => ({ m, own: g.team, cap: TK.venue(m) })), 'Otteluohjelma julkaistaan myöhemmin.')
           + (avoimet ? `<p class="kb-note">Pelipäiviä ei ole vielä sovittu (${avoimet} ottelua). Ne päivittyvät tähän automaattisesti.</p>` : '')

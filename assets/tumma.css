@@ -356,3 +356,11 @@ button.kb-ic{border:0;cursor:pointer;color:var(--ink);padding:0}
 /* Etusivun välilehdet: otsikon yläpuolelle jää tilaa tarttuvan välilehtirivin alle, pehmeä vieritys */
 .kb-sec,.kb-first{scroll-margin-top:calc(84px + env(safe-area-inset-top,0px))}
 @media (prefers-reduced-motion:no-preference){html:has(body.kb){scroll-behavior:smooth}}
+/* Sarjataulukon jatkoon pääsy: vasen reunaviiva ja selite (vihreä ylös, kulta karsinta, punainen alas) */
+.tbl tr[class*="vy-"] td.pos{box-shadow:inset 3px 0 0 var(--vy)}
+.tbl tr.vy-ylos,.vy-selite .vy-ylos{--vy:#34c759}
+.tbl tr.vy-karsinta,.vy-selite .vy-karsinta{--vy:#d9c63a}
+.tbl tr.vy-alas,.vy-selite .vy-alas{--vy:#ff453a}
+.vy-selite{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 14px 12px;font-size:.76rem;color:var(--muted,#a1a1a8)}
+.vy-selite span{display:inline-flex;align-items:center;gap:6px}
+.vy-selite i{width:10px;height:10px;border-radius:3px;background:var(--vy)}
