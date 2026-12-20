@@ -26,6 +26,8 @@
   "tallenteet": 20,
   "liitetty": 0
  },
- "varoitukset": [],
+ "varoitukset": [
+  "Turnaus vps-talviturnaus-2026: haku palautti vähemmän pelattuja otteluita kuin ennen, vanhat säilytetty"
+ ],
  "diagnoosi": {}
 }
