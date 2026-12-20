@@ -4,16 +4,16 @@
  "turnaukset": {},
  "live": {
   "4416474": {
-   "klo": "19.27",
+   "klo": "19.30",
    "status": "Live",
    "fs": [
     "0",
-    "4"
+    "5"
    ],
    "tulokset": [
     [
      0,
-     4
+     5
     ]
    ],
    "ohi": false,
@@ -24,7 +24,7 @@
     "status": "Live",
     "matchcard_status": "Locked",
     "fs_A": "0",
-    "fs_B": "4",
+    "fs_B": "5",
     "can_start_live": 1,
     "lineups_filled": 1,
     "lineups_confirmed": 1,
@@ -36,13 +36,13 @@
     "period_count_fixed": "0",
     "period_min": "35",
     "live_period": "1",
-    "live_time": "00:10:45",
-    "live_time_mmss": "10:45",
-    "live_minutes": 10,
+    "live_time": "00:13:30",
+    "live_time_mmss": "13:30",
+    "live_minutes": 13,
     "live_A": "0",
-    "live_B": "4",
+    "live_B": "5",
     "live_ps_A": "0",
-    "live_ps_B": "4",
+    "live_ps_B": "5",
     "live_timeouts_A": 0,
     "live_timeouts_B": 0,
     "live_timeout_skip_A": 0,
@@ -60,7 +60,7 @@
     "Näin uusit Pelipassin kaudelle 2027 >>",
     "Sepsi-78/Sininen",
     "00:00",
-    "0 – 4",
+    "0 – 5",
     "SJK-j/kulta",
     "Länsi Jalkapallo 2027",
     "Ottelu 11725",
@@ -71,9 +71,9 @@
     "1. PUOLIAIKA",
     "Sepsi-78/Sininen",
     "00:00",
-    "0 – 4",
+    "0 – 5",
     "SJK-j/kulta",
-    "Hattula   1' 9' 11'",
+    "Hattula   1' 9' 11' 14'",
     "Oma maali   11'",
     "Ennuste",
     "0°C"
