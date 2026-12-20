@@ -1506,12 +1506,24 @@
       "time": "19.15",
       "home": "Sepsi-78/Sininen",
       "away": "SJK-j/kulta",
-      "score": null,
+      "score": [
+       [
+        0,
+        0
+       ]
+      ],
       "d": {
        "venue": "Elisa-Monitoimihalli TN"
       },
       "pid": "4416474",
-      "veo": "https://live.veo.co/matches/1c3f7320-63d0-448c-82f0-0c66c9695bd2@1797786642518"
+      "veo": "https://live.veo.co/matches/1c3f7320-63d0-448c-82f0-0c66c9695bd2@1797786642518",
+      "live": "19.16",
+      "liveClock": {
+       "s": 0,
+       "at": 1797786978981,
+       "on": false,
+       "max": 2100
+      }
      },
      {
       "date": "2027-01-03",

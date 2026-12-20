@@ -4,15 +4,20 @@
  "turnaukset": {},
  "live": {
   "4416474": {
-   "klo": "19.15",
+   "klo": "19.16",
    "status": "Fixture",
    "fs": [
     "0",
     "0"
    ],
-   "tulokset": [],
+   "tulokset": [
+    [
+     0,
+     0
+    ]
+   ],
    "ohi": false,
-   "alkanut": false,
+   "alkanut": true,
    "kentat": {
     "competition_status": "published",
     "category_live": "1",
@@ -46,8 +51,8 @@
    "yla": [
     "Näin uusit Pelipassin kaudelle 2027 >>",
     "Sepsi-78/Sininen",
-    "su 20.12.",
-    "19:15",
+    "00:00",
+    "0 – 0",
     "SJK-j/kulta",
     "Länsi Jalkapallo 2027",
     "Ottelu 11725",
@@ -55,9 +60,10 @@
     "Elisa-Monitoimihalli TN, Seinäjoki",
     "P12 KARSINTA YKKÖSEEN",
     "LOHKO C2",
-    "KLO",
+    "1. PUOLIAIKA",
     "Sepsi-78/Sininen",
-    "19:15",
+    "00:00",
+    "0 – 0",
     "SJK-j/kulta",
     "Ennuste",
     "0°C"
