@@ -4,7 +4,7 @@
  "turnaukset": {},
  "live": {
   "4416474": {
-   "klo": "19.32",
+   "klo": "19.33",
    "status": "Live",
    "fs": [
     "0",
@@ -13,7 +13,7 @@
    "tulokset": [
     [
      0,
-     5
+     6
     ]
    ],
    "ohi": false,
@@ -60,7 +60,7 @@
     "Näin uusit Pelipassin kaudelle 2027 >>",
     "Sepsi-78/Sininen",
     "00:00",
-    "0 – 5",
+    "0 – 6",
     "SJK-j/kulta",
     "Länsi Jalkapallo 2027",
     "Ottelu 11725",
@@ -71,10 +71,11 @@
     "1. PUOLIAIKA",
     "Sepsi-78/Sininen",
     "00:00",
-    "0 – 5",
+    "0 – 6",
     "SJK-j/kulta",
     "Hattula   1' 9' 11' 14'",
     "Oma maali   11'",
+    "Ilkka   15'",
     "Ennuste",
     "0°C"
    ]
