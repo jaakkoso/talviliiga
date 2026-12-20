@@ -36,6 +36,8 @@
   const K = data.karsinta && data.karsinta.groups && data.karsinta.groups.length ? data.karsinta : null;
   const title = s => String(s || '').toLowerCase().replace(/(^|\s)(\S)/g, (a, b, c) => b + c.toUpperCase()).replace(/\bP(\d+)/g, 'P$1');
   const ord = (a, b) => (a.date || '9999').localeCompare(b.date || '9999') || (a.time || '99').localeCompare(b.time || '99');
+  // Karsinnan listat: käynnissä ja pelatut ensin (uusin ylimpänä), sitten tulevat (lähin ensin), sopimattomat viimeisenä
+  const jarj = list => [...list.filter(m => m.live), ...list.filter(m => m.score && !m.live).sort((a, b) => ord(b, a)), ...list.filter(m => !m.score && !m.live).sort(ord)];
   const omat = g => g.matches.filter(m => m.home === g.team || m.away === g.team);
   const pos = (rows, team) => { const r = (rows || []).find(x => x.team === team); return r ? `${r.pos}./${rows.length}` : ''; };
   const alkanut = rows => (rows || []).some(r => r.o > 0);
@@ -88,7 +90,7 @@
         `<a class="kb-btn2 gold" href="${K.url}" target="_blank" rel="noopener">Palloliitto ↗</a>`)
       + TK.kausi(all)
       + K.groups.map(g => {
-        const ms = omat(g).sort(ord), muut = g.matches.filter(m => !ms.includes(m)).sort(ord), avoimet = ms.filter(m => !m.date).length;
+        const ms = jarj(omat(g)), muut = jarj(g.matches.filter(m => !omat(g).includes(m))), avoimet = ms.filter(m => !m.date).length;
         return `<div class="kb-sech"><h3>${E(g.name)} · ${E(TK.lyh(g.team))}</h3></div>`
           + withCap(P15.tableHTML({ name: `${K.name} · ${g.name}`, url: g.url, rows: g.rows }, { teamClick: true }), g.team, 'kausi ' + K.season)
           + `<div data-group="${K.groups.indexOf(g)}"></div>`
