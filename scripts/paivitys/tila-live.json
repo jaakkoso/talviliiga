@@ -4,7 +4,7 @@
  "turnaukset": {},
  "live": {
   "4416474": {
-   "klo": "19.13",
+   "klo": "19.15",
    "status": "Fixture",
    "fs": [
     "0",
@@ -22,9 +22,9 @@
     "fs_B": "0",
     "can_start_live": 1,
     "lineups_filled": 1,
-    "lineups_confirmed": 0,
+    "lineups_confirmed": 1,
     "lineups_confirmed_A": 1,
-    "lineups_confirmed_B": 0,
+    "lineups_confirmed_B": 1,
     "period_count": "2",
     "win_period_count": "2",
     "period_count_fixed": "0",
