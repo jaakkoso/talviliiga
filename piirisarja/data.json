@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "source": "Palloliiton tulospalvelu",
  "teams": [
   {
@@ -1509,7 +1509,8 @@
       "score": null,
       "d": {
        "venue": "Elisa-Monitoimihalli TN"
-      }
+      },
+      "pid": "4416474"
      },
      {
       "date": "2027-01-03",
