@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-20",
+ "updated": "2026-12-28",
  "source": "Palloliiton tulospalvelu",
  "teams": [
   {
@@ -1732,7 +1732,7 @@
      },
      {
       "date": "2027-01-06",
-      "time": "15.15",
+      "time": "18.15",
       "home": "VIFK/Blå",
       "away": "SJK-j/musta",
       "score": null,
