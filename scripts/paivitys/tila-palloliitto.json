@@ -1,8 +1,8 @@
 {
  "piirisarjat": {
   "SJK-j/musta -15": {
-   "ottelut": 2,
-   "pelatut": 0,
+   "ottelut": 4,
+   "pelatut": 2,
    "taulukot": 3
   },
   "SJK-j/kulta": {
@@ -58,13 +58,5 @@
   "SJK-j/musta -15: haku palautti vähemmän pelattuja otteluita kuin ennen, vanhat säilytetty",
   "SJK-j/kulta: haku palautti vähemmän pelattuja otteluita kuin ennen, vanhat säilytetty"
  ],
- "diagnoosi": {
-  "35138118": {
-   "url": "https://tulospalvelu.palloliitto.fi/team/35138118/results",
-   "otsikko": "palloliitto.fi | 525: SSL handshake failed",
-   "main": false,
-   "teksti": "SSL handshake failed Error code 525 Visit cloudflare.com for more information. 2026-12-29 12:04:04 UTC You Browser Working Stockholm Cloudflare Working tulospalvelu.palloliitto.fi Host Error What happened? The SSL/TLS handshake between Cloudflare and the origin web server failed. What can I do? If you're a visitor of this website: Please try again in a few minutes. If you're the owner of this website: Please refer to the Error 525 article: Verify a valid SSL certificate is installed on your orig",
-   "rest": []
-  }
- }
+ "diagnoosi": {}
 }
