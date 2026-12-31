@@ -1,23 +1,23 @@
 {
  "piirisarjat": {
   "SJK-j/musta -15": {
-   "ottelut": 0,
-   "pelatut": 0,
+   "ottelut": 4,
+   "pelatut": 2,
    "taulukot": 3
   },
   "SJK-j/kulta": {
-   "ottelut": 0,
-   "pelatut": 0,
+   "ottelut": 4,
+   "pelatut": 3,
    "taulukot": 0
   },
   "SJK-j/valkoinen": {
-   "ottelut": 0,
-   "pelatut": 0,
+   "ottelut": 20,
+   "pelatut": 20,
    "taulukot": 0
   },
   "SJK-j/oranssi": {
-   "ottelut": 0,
-   "pelatut": 0,
+   "ottelut": 20,
+   "pelatut": 20,
    "taulukot": 0
   },
   "Karsinta Lohko C2": {
@@ -56,174 +56,7 @@
  },
  "varoitukset": [
   "SJK-j/musta -15: haku palautti vähemmän pelattuja otteluita kuin ennen, vanhat säilytetty",
-  "SJK-j/kulta: haku palautti vähemmän pelattuja otteluita kuin ennen, vanhat säilytetty",
-  "SJK-j/valkoinen: haku palautti vähemmän pelattuja otteluita kuin ennen, vanhat säilytetty",
-  "SJK-j/oranssi: haku palautti vähemmän pelattuja otteluita kuin ennen, vanhat säilytetty"
+  "SJK-j/kulta: haku palautti vähemmän pelattuja otteluita kuin ennen, vanhat säilytetty"
  ],
- "diagnoosi": {
-  "35138117": {
-   "url": "https://tulospalvelu.palloliitto.fi/team/35138117/results",
-   "otsikko": "Tulospalvelu",
-   "main": true,
-   "teksti": "This website uses cookies We use cookies to personalise content and ads, to provide social media features and to analyse our traffic. We also share information about your use of our site with our social media, advertising and analytics partners who may combine it with other information that you’ve provided to them or that they’ve collected from your use of their services. Show details Allow all Customize Deny KAUPPA TULOSPALVELU OTTELUT SARJAT SEURAT KUNNAT KENTÄT KALENTERI TURNAUKSET KAUDET SUO",
-   "rest": [
-    {
-     "url": "https://spl.torneopal.net/taso/rest/getSite?hash=…",
-     "status": 200,
-     "koko": 10940,
-     "alku": "{\"call\":{\"parameters\":{},\"logged_in\":false,\"method\":\"getSite\",\"status\":\"ok\",\"stamp\":\"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwIiwiZXhwIjoxNzk4ODM3NDcwfQ.ADkvnNoQJPSV151ID0d21S1BRRCdpEnu8LQ0-85JbxM\",\"result_time\":0.386,\"apilevel\":\"1\",\"time_stamp\":1798751070},\"ads\":[{\"ad_id\":\"156454\",\"ad_place"
-    },
-    {
-     "url": "https://spl.torneopal.net/taso/rest/getCities?hash=…",
-     "status": 200,
-     "koko": 49439,
-     "alku": "{\"call\":{\"parameters\":{},\"logged_in\":false,\"method\":\"getCities\",\"status\":\"ok\",\"result_time\":0.407,\"apilevel\":\"1\",\"time_stamp\":1798750905},\"cities\":[{\"city_id\":\"20\",\"name\":\"Akaa\",\"area\":\"spllansi\",\"area_name\":\"L\\u00e4ntinen\",\"pitch_count\":{\"grass\":\"3\",\"artificial\":\"2\",\"gravel\":\"1\",\"indoorvenue\":\"0\",\""
-    },
-    {
-     "url": "https://spl.torneopal.net/taso/rest/getNewsItem?news_id=flash&hash=…",
-     "status": 200,
-     "koko": 142,
-     "alku": "{\"call\":{\"parameters\":{},\"logged_in\":false,\"method\":\"getNewsItem\",\"status\":\"error\",\"result_time\":0.22,\"apilevel\":\"1\",\"time_stamp\":1798751056}}"
-    },
-    {
-     "url": "https://spl.torneopal.net/taso/rest/getLocations?hash=…",
-     "status": 200,
-     "koko": 8222698,
-     "alku": "{\"call\":{\"parameters\":{},\"logged_in\":false,\"method\":\"getLocations\",\"status\":\"ok\",\"result_count\":1556,\"result_time\":1.039,\"apilevel\":\"1\",\"time_stamp\":1798751040},\"locations\":[{\"location_id\":\"3048\",\"location_name\":\"Aaltopuisto\",\"location_address\":\"Aaltopuisto\",\"location_zipcode\":\"65320\",\"location_city"
-    },
-    {
-     "url": "https://spl.torneopal.net/taso/rest/getClubs?hash=…",
-     "status": 200,
-     "koko": 1811691,
-     "alku": "{\"call\":{\"parameters\":{},\"logged_in\":false,\"method\":\"getClubs\",\"status\":\"ok\",\"result_count\":2440,\"result_time\":1.853,\"apilevel\":\"1\",\"time_stamp\":1798751109},\"clubs\":[{\"club_id\":\"5432\",\"club_sport_id\":\"Aallon Maalarit\",\"name\":\"Aallon Maalarit\",\"abbrevation\":\"Aallon Maalarit\",\"www\":\"\",\"club_country\":\""
-    }
-   ]
-  },
-  "35138118": {
-   "url": "https://tulospalvelu.palloliitto.fi/team/35138118/results",
-   "otsikko": "Tulospalvelu",
-   "main": true,
-   "teksti": "This website uses cookies We use cookies to personalise content and ads, to provide social media features and to analyse our traffic. We also share information about your use of our site with our social media, advertising and analytics partners who may combine it with other information that you’ve provided to them or that they’ve collected from your use of their services. Show details Allow all Customize Deny KAUPPA TULOSPALVELU OTTELUT SARJAT SEURAT KUNNAT KENTÄT KALENTERI TURNAUKSET KAUDET SUO",
-   "rest": [
-    {
-     "url": "https://spl.torneopal.net/taso/rest/getSite?hash=…",
-     "status": 200,
-     "koko": 14959,
-     "alku": "{\"call\":{\"parameters\":{},\"logged_in\":false,\"method\":\"getSite\",\"status\":\"ok\",\"stamp\":\"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwIiwiZXhwIjoxNzk4ODM3MDcxfQ.0hxlBYIz0toNv6rJXLVhfJ9t5bE6BVBMuDPqfo7a8kc\",\"result_time\":0.324,\"apilevel\":\"1\",\"time_stamp\":1798750671},\"ads\":[{\"ad_id\":\"156454\",\"ad_place"
-    },
-    {
-     "url": "https://spl.torneopal.net/taso/rest/getCities?hash=…",
-     "status": 200,
-     "koko": 49439,
-     "alku": "{\"call\":{\"parameters\":{},\"logged_in\":false,\"method\":\"getCities\",\"status\":\"ok\",\"result_time\":0.407,\"apilevel\":\"1\",\"time_stamp\":1798750905},\"cities\":[{\"city_id\":\"20\",\"name\":\"Akaa\",\"area\":\"spllansi\",\"area_name\":\"L\\u00e4ntinen\",\"pitch_count\":{\"grass\":\"3\",\"artificial\":\"2\",\"gravel\":\"1\",\"indoorvenue\":\"0\",\""
-    },
-    {
-     "url": "https://spl.torneopal.net/taso/rest/getNewsItem?news_id=flash&hash=…",
-     "status": 200,
-     "koko": 143,
-     "alku": "{\"call\":{\"parameters\":{},\"logged_in\":false,\"method\":\"getNewsItem\",\"status\":\"error\",\"result_time\":0.201,\"apilevel\":\"1\",\"time_stamp\":1798750853}}"
-    },
-    {
-     "url": "https://spl.torneopal.net/taso/rest/getClubs?hash=…",
-     "status": 200,
-     "koko": 1811691,
-     "alku": "{\"call\":{\"parameters\":{},\"logged_in\":false,\"method\":\"getClubs\",\"status\":\"ok\",\"result_count\":2440,\"result_time\":1.133,\"apilevel\":\"1\",\"time_stamp\":1798750751},\"clubs\":[{\"club_id\":\"5432\",\"club_sport_id\":\"Aallon Maalarit\",\"name\":\"Aallon Maalarit\",\"abbrevation\":\"Aallon Maalarit\",\"www\":\"\",\"club_country\":\""
-    },
-    {
-     "url": "https://spl.torneopal.net/taso/rest/getCategories?season_id=2026-27,2027&hash=…",
-     "status": 200,
-     "koko": 3716608,
-     "alku": "{\"call\":{\"parameters\":{\"season_id\":\"2026-27,2027\"},\"logged_in\":false,\"method\":\"getCategories\",\"status\":\"ok\",\"result_count\":1558,\"result_time\":0.599,\"apilevel\":\"1\",\"time_stamp\":1798750760},\"categories\":[{\"competition_id\":\"maafs2026-2027\",\"competition_name\":\"Maaottelut Futsal 2026-2027\",\"season_id\":\"2"
-    },
-    {
-     "url": "https://spl.torneopal.net/taso/rest/getLocations?hash=…",
-     "status": 200,
-     "koko": 8222697,
-     "alku": "{\"call\":{\"parameters\":{},\"logged_in\":false,\"method\":\"getLocations\",\"status\":\"ok\",\"result_count\":1556,\"result_time\":1.23,\"apilevel\":\"1\",\"time_stamp\":1798750771},\"locations\":[{\"location_id\":\"3048\",\"location_name\":\"Aaltopuisto\",\"location_address\":\"Aaltopuisto\",\"location_zipcode\":\"65320\",\"location_city\""
-    }
-   ]
-  },
-  "35138119": {
-   "url": "https://tulospalvelu.palloliitto.fi/team/35138119/results",
-   "otsikko": "Tulospalvelu",
-   "main": true,
-   "teksti": "This website uses cookies We use cookies to personalise content and ads, to provide social media features and to analyse our traffic. We also share information about your use of our site with our social media, advertising and analytics partners who may combine it with other information that you’ve provided to them or that they’ve collected from your use of their services. Show details Allow all Customize Deny KAUPPA TULOSPALVELU OTTELUT SARJAT SEURAT KUNNAT KENTÄT KALENTERI TURNAUKSET KAUDET SUO",
-   "rest": [
-    {
-     "url": "https://spl.torneopal.net/taso/rest/getCities?hash=…",
-     "status": 200,
-     "koko": 49439,
-     "alku": "{\"call\":{\"parameters\":{},\"logged_in\":false,\"method\":\"getCities\",\"status\":\"ok\",\"result_time\":0.407,\"apilevel\":\"1\",\"time_stamp\":1798750905},\"cities\":[{\"city_id\":\"20\",\"name\":\"Akaa\",\"area\":\"spllansi\",\"area_name\":\"L\\u00e4ntinen\",\"pitch_count\":{\"grass\":\"3\",\"artificial\":\"2\",\"gravel\":\"1\",\"indoorvenue\":\"0\",\""
-    },
-    {
-     "url": "https://spl.torneopal.net/taso/rest/getNewsItem?news_id=flash&hash=…",
-     "status": 200,
-     "koko": 143,
-     "alku": "{\"call\":{\"parameters\":{},\"logged_in\":false,\"method\":\"getNewsItem\",\"status\":\"error\",\"result_time\":0.235,\"apilevel\":\"1\",\"time_stamp\":1798750983}}"
-    },
-    {
-     "url": "https://spl.torneopal.net/taso/rest/getClubs?hash=…",
-     "status": 200,
-     "koko": 1811691,
-     "alku": "{\"call\":{\"parameters\":{},\"logged_in\":false,\"method\":\"getClubs\",\"status\":\"ok\",\"result_count\":2440,\"result_time\":1.133,\"apilevel\":\"1\",\"time_stamp\":1798750751},\"clubs\":[{\"club_id\":\"5432\",\"club_sport_id\":\"Aallon Maalarit\",\"name\":\"Aallon Maalarit\",\"abbrevation\":\"Aallon Maalarit\",\"www\":\"\",\"club_country\":\""
-    },
-    {
-     "url": "https://spl.torneopal.net/taso/rest/getCategories?season_id=2026-27,2027&hash=…",
-     "status": 200,
-     "koko": 3716608,
-     "alku": "{\"call\":{\"parameters\":{\"season_id\":\"2026-27,2027\"},\"logged_in\":false,\"method\":\"getCategories\",\"status\":\"ok\",\"result_count\":1558,\"result_time\":0.599,\"apilevel\":\"1\",\"time_stamp\":1798750760},\"categories\":[{\"competition_id\":\"maafs2026-2027\",\"competition_name\":\"Maaottelut Futsal 2026-2027\",\"season_id\":\"2"
-    },
-    {
-     "url": "https://spl.torneopal.net/taso/rest/getLocations?hash=…",
-     "status": 200,
-     "koko": 8222697,
-     "alku": "{\"call\":{\"parameters\":{},\"logged_in\":false,\"method\":\"getLocations\",\"status\":\"ok\",\"result_count\":1556,\"result_time\":1.23,\"apilevel\":\"1\",\"time_stamp\":1798750771},\"locations\":[{\"location_id\":\"3048\",\"location_name\":\"Aaltopuisto\",\"location_address\":\"Aaltopuisto\",\"location_zipcode\":\"65320\",\"location_city\""
-    },
-    {
-     "url": "https://spl.torneopal.net/taso/rest/getSite?hash=…",
-     "status": 200,
-     "koko": 14959,
-     "alku": "{\"call\":{\"parameters\":{},\"logged_in\":false,\"method\":\"getSite\",\"status\":\"ok\",\"stamp\":\"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwIiwiZXhwIjoxNzk4ODM3MTU5fQ.qFiE4zy9sxpLyliZsC-y588cvqwz8UqVHnF5VT3Vq0o\",\"result_time\":0.307,\"apilevel\":\"1\",\"time_stamp\":1798750759},\"ads\":[{\"ad_id\":\"156454\",\"ad_place"
-    }
-   ]
-  },
-  "35140758": {
-   "url": "https://tulospalvelu.palloliitto.fi/team/35140758/results",
-   "otsikko": "Tulospalvelu",
-   "main": true,
-   "teksti": "This website uses cookies We use cookies to personalise content and ads, to provide social media features and to analyse our traffic. We also share information about your use of our site with our social media, advertising and analytics partners who may combine it with other information that you’ve provided to them or that they’ve collected from your use of their services. Show details Allow all Customize Deny KAUPPA TULOSPALVELU OTTELUT SARJAT SEURAT KUNNAT KENTÄT KALENTERI TURNAUKSET KAUDET SUO",
-   "rest": [
-    {
-     "url": "https://spl.torneopal.net/taso/rest/getCities?hash=…",
-     "status": 200,
-     "koko": 49439,
-     "alku": "{\"call\":{\"parameters\":{},\"logged_in\":false,\"method\":\"getCities\",\"status\":\"ok\",\"result_time\":0.407,\"apilevel\":\"1\",\"time_stamp\":1798750905},\"cities\":[{\"city_id\":\"20\",\"name\":\"Akaa\",\"area\":\"spllansi\",\"area_name\":\"L\\u00e4ntinen\",\"pitch_count\":{\"grass\":\"3\",\"artificial\":\"2\",\"gravel\":\"1\",\"indoorvenue\":\"0\",\""
-    },
-    {
-     "url": "https://spl.torneopal.net/taso/rest/getSite?hash=…",
-     "status": 200,
-     "koko": 14959,
-     "alku": "{\"call\":{\"parameters\":{},\"logged_in\":false,\"method\":\"getSite\",\"status\":\"ok\",\"stamp\":\"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIwIiwiZXhwIjoxNzk4ODM3MTU5fQ.qFiE4zy9sxpLyliZsC-y588cvqwz8UqVHnF5VT3Vq0o\",\"result_time\":0.307,\"apilevel\":\"1\",\"time_stamp\":1798750759},\"ads\":[{\"ad_id\":\"156454\",\"ad_place"
-    },
-    {
-     "url": "https://spl.torneopal.net/taso/rest/getCategories?season_id=2026-27,2027&hash=…",
-     "status": 200,
-     "koko": 3716608,
-     "alku": "{\"call\":{\"parameters\":{\"season_id\":\"2026-27,2027\"},\"logged_in\":false,\"method\":\"getCategories\",\"status\":\"ok\",\"result_count\":1558,\"result_time\":0.599,\"apilevel\":\"1\",\"time_stamp\":1798750760},\"categories\":[{\"competition_id\":\"maafs2026-2027\",\"competition_name\":\"Maaottelut Futsal 2026-2027\",\"season_id\":\"2"
-    },
-    {
-     "url": "https://spl.torneopal.net/taso/rest/getLocations?hash=…",
-     "status": 200,
-     "koko": 8222697,
-     "alku": "{\"call\":{\"parameters\":{},\"logged_in\":false,\"method\":\"getLocations\",\"status\":\"ok\",\"result_count\":1556,\"result_time\":1.23,\"apilevel\":\"1\",\"time_stamp\":1798750771},\"locations\":[{\"location_id\":\"3048\",\"location_name\":\"Aaltopuisto\",\"location_address\":\"Aaltopuisto\",\"location_zipcode\":\"65320\",\"location_city\""
-    },
-    {
-     "url": "https://spl.torneopal.net/taso/rest/getNewsItem?news_id=flash&hash=…",
-     "status": 200,
-     "koko": 142,
-     "alku": "{\"call\":{\"parameters\":{},\"logged_in\":false,\"method\":\"getNewsItem\",\"status\":\"error\",\"result_time\":0.22,\"apilevel\":\"1\",\"time_stamp\":1798751056}}"
-    }
-   ]
-  }
- }
+ "diagnoosi": {}
 }
