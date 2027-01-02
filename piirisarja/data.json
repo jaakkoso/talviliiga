@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "updated": "2026-12-28",
+ "updated": "2027-01-02",
  "source": "Palloliiton tulospalvelu",
  "teams": [
   {
@@ -1603,13 +1603,13 @@
      {
       "pos": 1,
       "team": "WFA 2016 YJ3",
-      "o": 2,
-      "v": 2,
+      "o": 3,
+      "v": 3,
       "t": 0,
       "h": 0,
-      "gf": 30,
-      "ga": 2,
-      "p": 6
+      "gf": 45,
+      "ga": 3,
+      "p": 9
      },
      {
       "pos": 2,
@@ -1636,12 +1636,12 @@
      {
       "pos": 4,
       "team": "VIFK/Blå",
-      "o": 0,
+      "o": 1,
       "v": 0,
       "t": 0,
-      "h": 0,
-      "gf": 0,
-      "ga": 0,
+      "h": 1,
+      "gf": 1,
+      "ga": 15,
       "p": 0
      },
      {
@@ -1725,7 +1725,12 @@
       "time": "17.15",
       "home": "VIFK/Blå",
       "away": "WFA 2016 YJ3",
-      "score": null,
+      "score": [
+       [
+        1,
+        15
+       ]
+      ],
       "d": {
        "venue": "Veo Arena A"
       }
